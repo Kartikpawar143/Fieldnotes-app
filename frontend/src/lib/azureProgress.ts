@@ -64,12 +64,6 @@ export function writeAz900Progress(progress: Az900Progress): void {
   try { window.localStorage.setItem(AZ900_PROGRESS_KEY, JSON.stringify(progress)) } catch { /* Storage can be unavailable in private or restricted browser contexts. */ }
 }
 
-export function evaluateAz900Answers(questions: Az900PracticeQuestion[], answers: Record<string, number>) {
-  const correct = questions.filter((question) => answers[question.id] === question.answer).length
-  const skipped = questions.filter((question) => answers[question.id] === undefined).length
-  return { correct, incorrect: questions.length - correct - skipped, skipped, total: questions.length, percentage: questions.length ? Math.round((correct / questions.length) * 100) : 0 }
-}
-
 export function pickAz900Questions(questions: Az900PracticeQuestion[], count: number, random = Math.random): Az900PracticeQuestion[] {
   const shuffled = [...questions]
   for (let index = shuffled.length - 1; index > 0; index -= 1) {

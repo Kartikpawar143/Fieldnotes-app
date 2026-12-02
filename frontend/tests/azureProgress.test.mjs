@@ -16,9 +16,11 @@ test('course data provides navigable sections and lessons with the required lear
   assert.equal(course.sections[0].lessons[0].id, 'az900-introduction-lesson-1')
 })
 
-test('all 100 original practice questions have valid answers and explanations', () => {
-  assert.equal(questions.length, 100)
-  assert.ok(questions.every((item) => item.choices.length === 4 && item.answer >= 0 && item.answer < 4 && item.explanation && item.tags.length))
+test('AZ-900 questions use the validated single/multiple-answer schema', () => {
+  assert.equal(questions.length, 101)
+  assert.ok(questions.every((item) => item.options.length >= 2 && item.correct_answers.length > 0 && item.explanation && item.tags.length && item.department && item.topic && item.marks > 0))
+  assert.ok(questions.some((item) => item.question_type === 'single'))
+  assert.ok(questions.some((item) => item.question_type === 'multiple' && item.correct_answers.length > 1))
 })
 
 test('progress parsing safely resets malformed and outdated browser data', () => {
@@ -47,15 +49,9 @@ test('browser progress storage round-trips bookmarks and tolerates unavailable s
   assert.deepEqual(progress.readAz900Progress(), progress.emptyAz900Progress())
 })
 
-test('answer evaluation reports correct, incorrect, skipped, and percentage values', () => {
-  const sample = questions.slice(0, 4)
-  const result = progress.evaluateAz900Answers(sample, { [sample[0].id]: sample[0].answer, [sample[1].id]: (sample[1].answer + 1) % 4 })
-  assert.deepEqual(result, { correct: 1, incorrect: 1, skipped: 2, total: 4, percentage: 25 })
-})
-
 test('question picker honors bounds and timer formatting handles expiry', () => {
   assert.equal(progress.pickAz900Questions(questions, 12, () => 0.5).length, 12)
-  assert.equal(progress.pickAz900Questions(questions, 500).length, 100)
+  assert.equal(progress.pickAz900Questions(questions, 500).length, 101)
   assert.equal(progress.formatRemainingTime(3661), '61:01')
   assert.equal(progress.formatRemainingTime(-2), '00:00')
   assert.equal(progress.nextExamSecond(2), 1)

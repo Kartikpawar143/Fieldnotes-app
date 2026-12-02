@@ -181,6 +181,7 @@
 .az900-options{display:grid;gap:5px;margin-top:9px}.az900-options label{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:1px solid #2a353e;border-radius:3px;background:#11171c;color:#b6dbe2;font-size:13px;line-height:1.55;cursor:pointer}
 .az900-options label:hover{border-color:#4a707b;background:#151f24}.az900-options label input{margin:4px 0 0;accent-color:#83d5e8}.az900-options label>span{flex:none;color:#73939d;font:12px var(--mono)}
 .az900-options label.correct{border-color:#2a4438;background:#15231e;color:#c3e5d2}.az900-options label.incorrect{border-color:#4b3035;background:#281c20;color:#e2bebe}
+.az900-question-instruction{margin:8px 0 0;color:#91c9d4;font:11px var(--mono);letter-spacing:.35px}
 .az900-explanation{margin:9px 0 0;padding:12px 13px;border:1px solid #26323a;border-radius:3px;background:#10161b;color:#a3adb5;font-size:13px;line-height:1.75}
 .az900-quiz-result{display:flex;align-items:center;gap:7px;margin-top:10px;color:#85c2a4;font-size:13px}.az900-quiz-result button{display:flex;align-items:center;gap:5px;margin-left:auto;padding:7px 9px;border:1px solid #2a4438;border-radius:3px;background:#15231e;color:#c3e5d2;font-size:12px;cursor:pointer}
 .az900-lesson-nav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:9px;margin-top:24px;padding-top:15px;border-top:1px solid #202830}
@@ -471,6 +472,7 @@
 .azvisual-quiz-options button:hover:not(:disabled){border-color:#607d87;background:#141f24;color:#e1e9ec}
 .azvisual-quiz-options button.correct{border-color:#487a65;background:#13221c;color:#c3e5d2}
 .azvisual-quiz-options button.incorrect{border-color:#754b4b;background:#241718;color:#e2bebe}
+.azvisual-quiz-options button[aria-pressed="true"]:not(.correct):not(.incorrect){border-color:#638d98;background:#152027;color:#d4edf1}
 .azvisual-feedback{margin:8px 0 0;padding:8px;border-left:2px solid #628e7a;background:#14201b;color:#b9d8c7;font-size:10px;line-height:1.55}
 .azvisual-feedback.is-incorrect{border-color:#9b6666;background:#211718;color:#d9baba}
 .azure-visual-page .azvisual-practice{min-width:0;margin:17px 0;padding:18px;border:1px solid #2a363e;border-radius:4px;background:#10171b}

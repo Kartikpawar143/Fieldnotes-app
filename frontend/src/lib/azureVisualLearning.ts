@@ -17,7 +17,3 @@ export function getNodeQuestions(diagram: Az900VisualDiagram, nodeId: string, qu
     return question ? [question] : []
   })
 }
-
-export function scoreAz900VisualQuiz(diagram: Az900VisualDiagram, questions: Az900PracticeQuestion[], answers: Record<string, number>): number {
-  return getDiagramQuestions(diagram, questions).filter((question) => answers[`${diagram.id}:${question.id}`] === question.answer).length
-}

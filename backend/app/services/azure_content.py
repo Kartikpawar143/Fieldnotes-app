@@ -30,3 +30,7 @@ def get_questions() -> tuple[AzurePracticeQuestion, ...]:
     if unknown:
         raise ValueError(f"practice questions reference unknown sections: {unknown}")
     return questions
+
+
+def get_question(question_id: str) -> AzurePracticeQuestion | None:
+    return next((question for question in get_questions() if question.id == question_id), None)

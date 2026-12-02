@@ -4,8 +4,9 @@ import type { ReactNode } from 'react'
 import type { AwsTopic, AwsTroubleshootingLab, AwsVisualDiagram } from '../../types/aws'
 import type { Navigate } from '../../lib/navigation'
 import { Brand } from '../Brand'
+import { WorkspaceNavigation, workspaceIcons, type WorkspaceGroup } from '../WorkspaceNavigation'
 
-export function AwsLayout({ children, topics, diagrams, labs, activeDiagramId, activeLabId, activeTopic, activeItem = 'overview', navigate }: {
+export function AwsLayout({ children, topics, diagrams, labs, activeDiagramId, activeLabId, activeTopic, activeItem = 'overview', navigate, practiceAction }: {
   children: ReactNode
   topics: AwsTopic[]
   diagrams?: AwsVisualDiagram[]
@@ -15,6 +16,7 @@ export function AwsLayout({ children, topics, diagrams, labs, activeDiagramId, a
   activeTopic?: string
   activeItem?: 'overview' | 'questions' | 'visual' | 'troubleshooting'
   navigate: Navigate
+  practiceAction?: () => void
 }) {
   const [menuOpen, setMenuOpen] = useState(false)
   useEffect(() => {
@@ -25,7 +27,21 @@ export function AwsLayout({ children, topics, diagrams, labs, activeDiagramId, a
   }, [menuOpen])
   const go = (path: string) => { setMenuOpen(false); navigate(path) }
 
-  return <div className="learn-app"><header className="learn-header">
+  const groups: WorkspaceGroup[] = [
+    { id: 'aws-learning', label: 'AWS LEARNING', items: [
+      { id: 'overview', label: 'Overview', icon: workspaceIcons.BookOpen, href: '/aws', active: activeItem === 'overview' && !activeTopic },
+      { id: 'questions', label: 'Browse questions', icon: workspaceIcons.Search, href: '/aws/questions', active: activeItem === 'questions' },
+    ] },
+    { id: 'aws-topics', label: 'TOPICS', items: topics.map((topic) => ({ id: `topic-${topic.id}`, label: topic.name, icon: workspaceIcons.BookOpen, href: `/aws/topics/${encodeURIComponent(topic.slug)}`, active: activeTopic === topic.id })) },
+    { id: 'aws-reference', label: 'REFERENCE', items: [
+      { id: 'visual', label: 'Visual learning', icon: workspaceIcons.Network, href: '/aws/visual-learning', active: activeItem === 'visual' },
+      { id: 'labs', label: 'Troubleshooting labs', icon: workspaceIcons.ShieldAlert, href: '/aws/troubleshooting', active: activeItem === 'troubleshooting' },
+    ] },
+    ...(activeItem === 'visual' && diagrams?.length ? [{ id: 'aws-diagrams', label: 'VISUAL DIAGRAMS', items: diagrams.map((diagram) => ({ id: `diagram-${diagram.id}`, label: diagram.title, icon: workspaceIcons.Network, href: `/aws/visual-learning?diagram=${encodeURIComponent(diagram.id)}`, active: activeDiagramId === diagram.id })) }] : []),
+    ...(activeItem === 'troubleshooting' && labs?.length ? [{ id: 'aws-labs', label: 'TROUBLESHOOTING LABS', items: labs.map((lab) => ({ id: `lab-${lab.id}`, label: lab.title, icon: workspaceIcons.ShieldAlert, href: `/aws/troubleshooting/${encodeURIComponent(lab.slug)}`, active: activeLabId === lab.id })) }] : []),
+  ]
+
+  return <WorkspaceNavigation department="AWS Cloud" subtitle="CLOUD LEARNING WORKSPACE" navigate={navigate} groups={groups} visualPath="/aws/visual-learning" questionsPath="/aws/questions" practiceAction={practiceAction}><div className="learn-app"><header className="learn-header">
     <Brand variant="learn" onClick={() => go('/')} />
     <div className="learn-header-label"><span className="header-status-dot" /> TECHNICAL LEARNING / AWS CLOUD</div>
     <button className="learn-home-link" onClick={() => go('/')}><ArrowLeft size={14} /> Home</button>
@@ -42,5 +58,5 @@ export function AwsLayout({ children, topics, diagrams, labs, activeDiagramId, a
       <button className={activeItem === 'questions' ? 'is-active' : ''} aria-current={activeItem === 'questions' ? 'page' : undefined} onClick={() => go('/aws/questions')}><Search size={15} /> Question library</button>
     </nav>{children}</main>
   </div>
-  </div>
+  </div></WorkspaceNavigation>
 }

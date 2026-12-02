@@ -1,17 +1,35 @@
 [
   {
     "id": "az900-introduction-q01",
-    "section_id": "az900-introduction",
-    "type": "multiple_choice",
-    "prompt": "A team compares cloud deployment models. Which model combines on-premises infrastructure with public cloud services?",
-    "choices": [
-      "Public cloud",
-      "Private cloud",
-      "Software as a service",
-      "Hybrid cloud"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "AZ-900 Certification Introduction",
+    "question": "A team compares cloud deployment models. Which model combines on-premises infrastructure with public cloud services?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Public cloud"
+      },
+      {
+        "id": "B",
+        "text": "Private cloud"
+      },
+      {
+        "id": "C",
+        "text": "Software as a service"
+      },
+      {
+        "id": "D",
+        "text": "Hybrid cloud"
+      }
     ],
-    "answer": 3,
+    "correct_answers": [
+      "D"
+    ],
     "explanation": "Hybrid cloud connects private/on-premises environments with public cloud resources.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "az900-introduction",
     "tags": [
       "Orientation",
       "AZ-900 Certification Introduction"
@@ -19,17 +37,35 @@
   },
   {
     "id": "az900-introduction-q02",
-    "section_id": "az900-introduction",
-    "type": "multiple_choice",
-    "prompt": "Which cloud service model gives the customer the most control over the guest operating system?",
-    "choices": [
-      "Software as a service (SaaS)",
-      "Function as a service",
-      "Infrastructure as a service (IaaS)",
-      "Platform as a service (PaaS)"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "AZ-900 Certification Introduction",
+    "question": "Which cloud service model gives the customer the most control over the guest operating system?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Software as a service (SaaS)"
+      },
+      {
+        "id": "B",
+        "text": "Function as a service"
+      },
+      {
+        "id": "C",
+        "text": "Infrastructure as a service (IaaS)"
+      },
+      {
+        "id": "D",
+        "text": "Platform as a service (PaaS)"
+      }
     ],
-    "answer": 2,
+    "correct_answers": [
+      "C"
+    ],
     "explanation": "IaaS leaves the customer responsible for the guest OS and more of the software stack.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "az900-introduction",
     "tags": [
       "Orientation",
       "AZ-900 Certification Introduction"
@@ -37,17 +73,35 @@
   },
   {
     "id": "az900-introduction-q03",
-    "section_id": "az900-introduction",
-    "type": "multiple_choice",
-    "prompt": "What does a consumption-based cloud model generally charge for?",
-    "choices": [
-      "A certification exam result",
-      "Measured resource use",
-      "A fixed perpetual license only",
-      "The number of on-premises racks"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "AZ-900 Certification Introduction",
+    "question": "What does a consumption-based cloud model generally charge for?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "A certification exam result"
+      },
+      {
+        "id": "B",
+        "text": "Measured resource use"
+      },
+      {
+        "id": "C",
+        "text": "A fixed perpetual license only"
+      },
+      {
+        "id": "D",
+        "text": "The number of on-premises racks"
+      }
     ],
-    "answer": 1,
+    "correct_answers": [
+      "B"
+    ],
     "explanation": "Consumption pricing is based on metered service usage, subject to service terms.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "az900-introduction",
     "tags": [
       "Orientation",
       "AZ-900 Certification Introduction"
@@ -55,17 +109,35 @@
   },
   {
     "id": "az900-introduction-q04",
-    "section_id": "az900-introduction",
-    "type": "multiple_choice",
-    "prompt": "A business wants to use a finished email application without managing its runtime. Which model fits best?",
-    "choices": [
-      "Software as a service (SaaS)",
-      "Infrastructure as a service (IaaS)",
-      "A private datacenter",
-      "A virtual network"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "AZ-900 Certification Introduction",
+    "question": "A business wants to use a finished email application without managing its runtime. Which model fits best?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Software as a service (SaaS)"
+      },
+      {
+        "id": "B",
+        "text": "Infrastructure as a service (IaaS)"
+      },
+      {
+        "id": "C",
+        "text": "A private datacenter"
+      },
+      {
+        "id": "D",
+        "text": "A virtual network"
+      }
     ],
-    "answer": 0,
+    "correct_answers": [
+      "A"
+    ],
     "explanation": "SaaS provides a ready-to-use application managed by its provider.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "az900-introduction",
     "tags": [
       "Orientation",
       "AZ-900 Certification Introduction"
@@ -73,17 +145,35 @@
   },
   {
     "id": "az900-introduction-q05",
-    "section_id": "az900-introduction",
-    "type": "multiple_choice",
-    "prompt": "Which statement about serverless computing is accurate?",
-    "choices": [
-      "Applications run without any physical servers.",
-      "Customers must patch every host operating system.",
-      "It is another name for a private cloud.",
-      "The provider manages much of the infrastructure and scaling; servers still exist."
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "AZ-900 Certification Introduction",
+    "question": "Which statement about serverless computing is accurate?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Applications run without any physical servers."
+      },
+      {
+        "id": "B",
+        "text": "Customers must patch every host operating system."
+      },
+      {
+        "id": "C",
+        "text": "It is another name for a private cloud."
+      },
+      {
+        "id": "D",
+        "text": "The provider manages much of the infrastructure and scaling; servers still exist."
+      }
     ],
-    "answer": 3,
+    "correct_answers": [
+      "D"
+    ],
     "explanation": "Serverless abstracts infrastructure operations; it does not mean there are no servers.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "az900-introduction",
     "tags": [
       "Orientation",
       "AZ-900 Certification Introduction"
@@ -91,17 +181,35 @@
   },
   {
     "id": "cloud-azure-start-q01",
-    "section_id": "cloud-azure-start",
-    "type": "multiple_choice",
-    "prompt": "A company needs full control of its VM operating system. Which service model is the closest fit?",
-    "choices": [
-      "PaaS",
-      "A public endpoint",
-      "IaaS",
-      "SaaS"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Getting Started with Cloud and Microsoft Azure",
+    "question": "A company needs full control of its VM operating system. Which service model is the closest fit?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "PaaS"
+      },
+      {
+        "id": "B",
+        "text": "A public endpoint"
+      },
+      {
+        "id": "C",
+        "text": "IaaS"
+      },
+      {
+        "id": "D",
+        "text": "SaaS"
+      }
     ],
-    "answer": 2,
+    "correct_answers": [
+      "C"
+    ],
     "explanation": "IaaS gives customers broad control over the operating system and applications.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "cloud-azure-start",
     "tags": [
       "Cloud concepts",
       "Getting Started with Cloud and Microsoft Azure"
@@ -109,17 +217,35 @@
   },
   {
     "id": "cloud-azure-start-q02",
-    "section_id": "cloud-azure-start",
-    "type": "multiple_choice",
-    "prompt": "Which cloud model is dedicated to one organization?",
-    "choices": [
-      "Consumption cloud",
-      "Private cloud",
-      "Public cloud",
-      "Hybrid cloud"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Getting Started with Cloud and Microsoft Azure",
+    "question": "Which cloud model is dedicated to one organization?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Consumption cloud"
+      },
+      {
+        "id": "B",
+        "text": "Private cloud"
+      },
+      {
+        "id": "C",
+        "text": "Public cloud"
+      },
+      {
+        "id": "D",
+        "text": "Hybrid cloud"
+      }
     ],
-    "answer": 1,
+    "correct_answers": [
+      "B"
+    ],
     "explanation": "A private cloud is dedicated to a single organization.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "cloud-azure-start",
     "tags": [
       "Cloud concepts",
       "Getting Started with Cloud and Microsoft Azure"
@@ -127,17 +253,35 @@
   },
   {
     "id": "cloud-azure-start-q03",
-    "section_id": "cloud-azure-start",
-    "type": "multiple_choice",
-    "prompt": "Which benefit describes automatically adjusting capacity as demand changes?",
-    "choices": [
-      "Elasticity",
-      "Data residency",
-      "Resource locking",
-      "Authentication"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Getting Started with Cloud and Microsoft Azure",
+    "question": "Which benefit describes automatically adjusting capacity as demand changes?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Elasticity"
+      },
+      {
+        "id": "B",
+        "text": "Data residency"
+      },
+      {
+        "id": "C",
+        "text": "Resource locking"
+      },
+      {
+        "id": "D",
+        "text": "Authentication"
+      }
     ],
-    "answer": 0,
+    "correct_answers": [
+      "A"
+    ],
     "explanation": "Elasticity is the ability to scale capacity with demand.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "cloud-azure-start",
     "tags": [
       "Cloud concepts",
       "Getting Started with Cloud and Microsoft Azure"
@@ -145,17 +289,35 @@
   },
   {
     "id": "cloud-azure-start-q04",
-    "section_id": "cloud-azure-start",
-    "type": "multiple_choice",
-    "prompt": "A developer wants to focus on application code while the platform handles OS maintenance. Which model is most appropriate?",
-    "choices": [
-      "IaaS",
-      "Private cloud",
-      "Local disk storage",
-      "PaaS"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Getting Started with Cloud and Microsoft Azure",
+    "question": "A developer wants to focus on application code while the platform handles OS maintenance. Which model is most appropriate?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "IaaS"
+      },
+      {
+        "id": "B",
+        "text": "Private cloud"
+      },
+      {
+        "id": "C",
+        "text": "Local disk storage"
+      },
+      {
+        "id": "D",
+        "text": "PaaS"
+      }
     ],
-    "answer": 3,
+    "correct_answers": [
+      "D"
+    ],
     "explanation": "PaaS manages more of the application platform than IaaS.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "cloud-azure-start",
     "tags": [
       "Cloud concepts",
       "Getting Started with Cloud and Microsoft Azure"
@@ -163,17 +325,35 @@
   },
   {
     "id": "cloud-azure-start-q05",
-    "section_id": "cloud-azure-start",
-    "type": "multiple_choice",
-    "prompt": "Under shared responsibility, what is generally true?",
-    "choices": [
-      "The customer is responsible for the cloud datacenter building.",
-      "Responsibility never changes between IaaS and SaaS.",
-      "Responsibility is divided between provider and customer based on service type.",
-      "The provider is responsible for every customer setting."
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Getting Started with Cloud and Microsoft Azure",
+    "question": "Under shared responsibility, what is generally true?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "The customer is responsible for the cloud datacenter building."
+      },
+      {
+        "id": "B",
+        "text": "Responsibility never changes between IaaS and SaaS."
+      },
+      {
+        "id": "C",
+        "text": "Responsibility is divided between provider and customer based on service type."
+      },
+      {
+        "id": "D",
+        "text": "The provider is responsible for every customer setting."
+      }
     ],
-    "answer": 2,
+    "correct_answers": [
+      "C"
+    ],
     "explanation": "The exact division depends on the service model and customer configuration.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "cloud-azure-start",
     "tags": [
       "Cloud concepts",
       "Getting Started with Cloud and Microsoft Azure"
@@ -181,17 +361,35 @@
   },
   {
     "id": "regions-zones-q01",
-    "section_id": "regions-zones",
-    "type": "multiple_choice",
-    "prompt": "What is an Azure region?",
-    "choices": [
-      "A deployment template",
-      "A geographic area containing one or more datacenters",
-      "A single subscription billing record",
-      "A subnet inside a virtual network"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure Regions and Availability Zones",
+    "question": "What is an Azure region?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "A deployment template"
+      },
+      {
+        "id": "B",
+        "text": "A geographic area containing one or more datacenters"
+      },
+      {
+        "id": "C",
+        "text": "A single subscription billing record"
+      },
+      {
+        "id": "D",
+        "text": "A subnet inside a virtual network"
+      }
     ],
-    "answer": 1,
+    "correct_answers": [
+      "B"
+    ],
     "explanation": "Regions are geographic deployment areas made up of datacenters.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "regions-zones",
     "tags": [
       "Azure architecture and services",
       "Azure Regions and Availability Zones"
@@ -199,17 +397,35 @@
   },
   {
     "id": "regions-zones-q02",
-    "section_id": "regions-zones",
-    "type": "multiple_choice",
-    "prompt": "What do availability zones provide within a region?",
-    "choices": [
-      "Physically separate datacenter locations",
-      "A method to group subscriptions",
-      "A private identity directory",
-      "A storage access tier"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure Regions and Availability Zones",
+    "question": "What do availability zones provide within a region?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Physically separate datacenter locations"
+      },
+      {
+        "id": "B",
+        "text": "A method to group subscriptions"
+      },
+      {
+        "id": "C",
+        "text": "A private identity directory"
+      },
+      {
+        "id": "D",
+        "text": "A storage access tier"
+      }
     ],
-    "answer": 0,
+    "correct_answers": [
+      "A"
+    ],
     "explanation": "Availability zones separate infrastructure within a region.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "regions-zones",
     "tags": [
       "Azure architecture and services",
       "Azure Regions and Availability Zones"
@@ -217,17 +433,35 @@
   },
   {
     "id": "regions-zones-q03",
-    "section_id": "regions-zones",
-    "type": "multiple_choice",
-    "prompt": "A workload has strict data residency needs. What should its designer verify first?",
-    "choices": [
-      "Whether the VM has a larger size",
-      "Whether the resource group name is unique",
-      "Whether it uses a public endpoint",
-      "Whether required services are available in an allowed region"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure Regions and Availability Zones",
+    "question": "A workload has strict data residency needs. What should its designer verify first?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Whether the VM has a larger size"
+      },
+      {
+        "id": "B",
+        "text": "Whether the resource group name is unique"
+      },
+      {
+        "id": "C",
+        "text": "Whether it uses a public endpoint"
+      },
+      {
+        "id": "D",
+        "text": "Whether required services are available in an allowed region"
+      }
     ],
-    "answer": 3,
+    "correct_answers": [
+      "D"
+    ],
     "explanation": "Service availability and residency must be checked for the chosen region.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "regions-zones",
     "tags": [
       "Azure architecture and services",
       "Azure Regions and Availability Zones"
@@ -235,17 +469,35 @@
   },
   {
     "id": "regions-zones-q04",
-    "section_id": "regions-zones",
-    "type": "multiple_choice",
-    "prompt": "What is a region pair?",
-    "choices": [
-      "Two subnets in one VNet",
-      "A pair of user accounts",
-      "A selected relationship between Azure regions used by some platform recovery scenarios",
-      "Two VNets joined by peering"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure Regions and Availability Zones",
+    "question": "What is a region pair?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Two subnets in one VNet"
+      },
+      {
+        "id": "B",
+        "text": "A pair of user accounts"
+      },
+      {
+        "id": "C",
+        "text": "A selected relationship between Azure regions used by some platform recovery scenarios"
+      },
+      {
+        "id": "D",
+        "text": "Two VNets joined by peering"
+      }
     ],
-    "answer": 2,
+    "correct_answers": [
+      "C"
+    ],
     "explanation": "Region pairs are a platform relationship, but do not automatically make every workload resilient.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "regions-zones",
     "tags": [
       "Azure architecture and services",
       "Azure Regions and Availability Zones"
@@ -253,17 +505,35 @@
   },
   {
     "id": "regions-zones-q05",
-    "section_id": "regions-zones",
-    "type": "multiple_choice",
-    "prompt": "Which design uses multiple zones for improved datacenter failure tolerance?",
-    "choices": [
-      "Adding a tag to the VM",
-      "Deploying supported application components across zones and configuring them for resilience",
-      "Putting all components in one zone and assuming replication",
-      "Creating two resource groups in the same zone"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure Regions and Availability Zones",
+    "question": "Which design uses multiple zones for improved datacenter failure tolerance?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Adding a tag to the VM"
+      },
+      {
+        "id": "B",
+        "text": "Deploying supported application components across zones and configuring them for resilience"
+      },
+      {
+        "id": "C",
+        "text": "Putting all components in one zone and assuming replication"
+      },
+      {
+        "id": "D",
+        "text": "Creating two resource groups in the same zone"
+      }
     ],
-    "answer": 1,
+    "correct_answers": [
+      "B"
+    ],
     "explanation": "Applications must be deployed and configured to take advantage of zones.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "regions-zones",
     "tags": [
       "Azure architecture and services",
       "Azure Regions and Availability Zones"
@@ -271,17 +541,35 @@
   },
   {
     "id": "virtual-machines-q01",
-    "section_id": "virtual-machines",
-    "type": "multiple_choice",
-    "prompt": "Which choice is a core Azure VM configuration decision?",
-    "choices": [
-      "Selecting an image, size, disks, and network configuration",
-      "Selecting a SaaS tenant theme",
-      "Choosing a table partition key only",
-      "Choosing an exam objective"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure Virtual Machines",
+    "question": "Which choice is a core Azure VM configuration decision?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Selecting an image, size, disks, and network configuration"
+      },
+      {
+        "id": "B",
+        "text": "Selecting a SaaS tenant theme"
+      },
+      {
+        "id": "C",
+        "text": "Choosing a table partition key only"
+      },
+      {
+        "id": "D",
+        "text": "Choosing an exam objective"
+      }
     ],
-    "answer": 0,
+    "correct_answers": [
+      "A"
+    ],
     "explanation": "VM capability depends on image, size, disks, region, and network setup.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "virtual-machines",
     "tags": [
       "Azure architecture and services",
       "Azure Virtual Machines"
@@ -289,17 +577,35 @@
   },
   {
     "id": "virtual-machines-q02",
-    "section_id": "virtual-machines",
-    "type": "multiple_choice",
-    "prompt": "What is the main role of a VM scale set?",
-    "choices": [
-      "Provide a cloud identity directory",
-      "Store object blobs",
-      "Apply compliance classifications",
-      "Manage and scale a group of similar virtual machines"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure Virtual Machines",
+    "question": "What is the main role of a VM scale set?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Provide a cloud identity directory"
+      },
+      {
+        "id": "B",
+        "text": "Store object blobs"
+      },
+      {
+        "id": "C",
+        "text": "Apply compliance classifications"
+      },
+      {
+        "id": "D",
+        "text": "Manage and scale a group of similar virtual machines"
+      }
     ],
-    "answer": 3,
+    "correct_answers": [
+      "D"
+    ],
     "explanation": "Scale sets manage groups of similar VMs and support scaling.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "virtual-machines",
     "tags": [
       "Azure architecture and services",
       "Azure Virtual Machines"
@@ -307,17 +613,35 @@
   },
   {
     "id": "virtual-machines-q03",
-    "section_id": "virtual-machines",
-    "type": "multiple_choice",
-    "prompt": "Which option is designed to deliver virtual desktops and remote apps?",
-    "choices": [
-      "Azure Policy",
-      "Azure DNS",
-      "Azure Virtual Desktop",
-      "Azure Files"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure Virtual Machines",
+    "question": "Which option is designed to deliver virtual desktops and remote apps?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Azure Policy"
+      },
+      {
+        "id": "B",
+        "text": "Azure DNS"
+      },
+      {
+        "id": "C",
+        "text": "Azure Virtual Desktop"
+      },
+      {
+        "id": "D",
+        "text": "Azure Files"
+      }
     ],
-    "answer": 2,
+    "correct_answers": [
+      "C"
+    ],
     "explanation": "Azure Virtual Desktop delivers virtual desktop and remote application experiences.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "virtual-machines",
     "tags": [
       "Azure architecture and services",
       "Azure Virtual Machines"
@@ -325,17 +649,35 @@
   },
   {
     "id": "virtual-machines-q04",
-    "section_id": "virtual-machines",
-    "type": "multiple_choice",
-    "prompt": "What do availability sets help reduce?",
-    "choices": [
-      "The number of Azure regions",
-      "The chance that all placed VMs are affected by a localized hardware or maintenance event",
-      "The cost of every network transfer",
-      "The need for identity verification"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure Virtual Machines",
+    "question": "What do availability sets help reduce?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "The number of Azure regions"
+      },
+      {
+        "id": "B",
+        "text": "The chance that all placed VMs are affected by a localized hardware or maintenance event"
+      },
+      {
+        "id": "C",
+        "text": "The cost of every network transfer"
+      },
+      {
+        "id": "D",
+        "text": "The need for identity verification"
+      }
     ],
-    "answer": 1,
+    "correct_answers": [
+      "B"
+    ],
     "explanation": "Availability sets distribute VMs across fault and update domains.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "virtual-machines",
     "tags": [
       "Azure architecture and services",
       "Azure Virtual Machines"
@@ -343,17 +685,35 @@
   },
   {
     "id": "virtual-machines-q05",
-    "section_id": "virtual-machines",
-    "type": "multiple_choice",
-    "prompt": "Who generally patches the guest operating system on a standard IaaS VM?",
-    "choices": [
-      "The customer",
-      "Microsoft in all cases",
-      "The domain registrar",
-      "The DNS resolver"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure Virtual Machines",
+    "question": "Who generally patches the guest operating system on a standard IaaS VM?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "The customer"
+      },
+      {
+        "id": "B",
+        "text": "Microsoft in all cases"
+      },
+      {
+        "id": "C",
+        "text": "The domain registrar"
+      },
+      {
+        "id": "D",
+        "text": "The DNS resolver"
+      }
     ],
-    "answer": 0,
+    "correct_answers": [
+      "A"
+    ],
     "explanation": "In IaaS, customers retain responsibility for guest OS maintenance.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "virtual-machines",
     "tags": [
       "Azure architecture and services",
       "Azure Virtual Machines"
@@ -361,17 +721,35 @@
   },
   {
     "id": "managed-compute-q01",
-    "section_id": "managed-compute",
-    "type": "multiple_choice",
-    "prompt": "A short task runs when a queue message arrives. Which compute option is a natural fit?",
-    "choices": [
-      "Azure Virtual Desktop",
-      "Azure Files",
-      "Availability set",
-      "Azure Functions"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Managed Compute Services",
+    "question": "A short task runs when a queue message arrives. Which compute option is a natural fit?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Azure Virtual Desktop"
+      },
+      {
+        "id": "B",
+        "text": "Azure Files"
+      },
+      {
+        "id": "C",
+        "text": "Availability set"
+      },
+      {
+        "id": "D",
+        "text": "Azure Functions"
+      }
     ],
-    "answer": 3,
+    "correct_answers": [
+      "D"
+    ],
     "explanation": "Functions are suited to event-driven code.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "managed-compute",
     "tags": [
       "Azure architecture and services",
       "Managed Compute Services"
@@ -379,17 +757,35 @@
   },
   {
     "id": "managed-compute-q02",
-    "section_id": "managed-compute",
-    "type": "multiple_choice",
-    "prompt": "What does a container package to support consistent application deployment?",
-    "choices": [
-      "A region pair",
-      "A billing agreement",
-      "An application and its dependencies",
-      "A complete Azure subscription hierarchy"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Managed Compute Services",
+    "question": "What does a container package to support consistent application deployment?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "A region pair"
+      },
+      {
+        "id": "B",
+        "text": "A billing agreement"
+      },
+      {
+        "id": "C",
+        "text": "An application and its dependencies"
+      },
+      {
+        "id": "D",
+        "text": "A complete Azure subscription hierarchy"
+      }
     ],
-    "answer": 2,
+    "correct_answers": [
+      "C"
+    ],
     "explanation": "Containers package applications with their runtime dependencies.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "managed-compute",
     "tags": [
       "Azure architecture and services",
       "Managed Compute Services"
@@ -397,17 +793,35 @@
   },
   {
     "id": "managed-compute-q03",
-    "section_id": "managed-compute",
-    "type": "multiple_choice",
-    "prompt": "Which service is commonly used to host managed web applications?",
-    "choices": [
-      "Azure Data Box",
-      "Azure App Service",
-      "Azure Resource Manager",
-      "Azure Policy"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Managed Compute Services",
+    "question": "Which service is commonly used to host managed web applications?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Azure Data Box"
+      },
+      {
+        "id": "B",
+        "text": "Azure App Service"
+      },
+      {
+        "id": "C",
+        "text": "Azure Resource Manager"
+      },
+      {
+        "id": "D",
+        "text": "Azure Policy"
+      }
     ],
-    "answer": 1,
+    "correct_answers": [
+      "B"
+    ],
     "explanation": "App Service hosts web applications while abstracting much of the infrastructure.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "managed-compute",
     "tags": [
       "Azure architecture and services",
       "Managed Compute Services"
@@ -415,17 +829,35 @@
   },
   {
     "id": "managed-compute-q04",
-    "section_id": "managed-compute",
-    "type": "multiple_choice",
-    "prompt": "Is every container deployment serverless?",
-    "choices": [
-      "No; orchestration and infrastructure management depend on the chosen service.",
-      "Yes; containers never use servers.",
-      "Yes; containers always scale to zero.",
-      "No; containers cannot run in Azure."
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Managed Compute Services",
+    "question": "Is every container deployment serverless?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "No; orchestration and infrastructure management depend on the chosen service."
+      },
+      {
+        "id": "B",
+        "text": "Yes; containers never use servers."
+      },
+      {
+        "id": "C",
+        "text": "Yes; containers always scale to zero."
+      },
+      {
+        "id": "D",
+        "text": "No; containers cannot run in Azure."
+      }
     ],
-    "answer": 0,
+    "correct_answers": [
+      "A"
+    ],
     "explanation": "Container services have different management models; containers themselves do not imply serverless.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "managed-compute",
     "tags": [
       "Azure architecture and services",
       "Managed Compute Services"
@@ -433,17 +865,35 @@
   },
   {
     "id": "managed-compute-q05",
-    "section_id": "managed-compute",
-    "type": "multiple_choice",
-    "prompt": "A team needs broad control of the operating system. Which compute option best supports that requirement?",
-    "choices": [
-      "Managed web app",
-      "Event-triggered function",
-      "SaaS email service",
-      "Virtual machine"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Managed Compute Services",
+    "question": "A team needs broad control of the operating system. Which compute option best supports that requirement?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Managed web app"
+      },
+      {
+        "id": "B",
+        "text": "Event-triggered function"
+      },
+      {
+        "id": "C",
+        "text": "SaaS email service"
+      },
+      {
+        "id": "D",
+        "text": "Virtual machine"
+      }
     ],
-    "answer": 3,
+    "correct_answers": [
+      "D"
+    ],
     "explanation": "VMs provide the broadest control of the operating system among these choices.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "managed-compute",
     "tags": [
       "Azure architecture and services",
       "Managed Compute Services"
@@ -451,17 +901,35 @@
   },
   {
     "id": "azure-storage-q01",
-    "section_id": "azure-storage",
-    "type": "multiple_choice",
-    "prompt": "Which Azure Storage service is best aligned with object data such as images and backups?",
-    "choices": [
-      "Queue Storage",
-      "Azure DNS",
-      "Blob Storage",
-      "Azure Files"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure Storage",
+    "question": "Which Azure Storage service is best aligned with object data such as images and backups?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Queue Storage"
+      },
+      {
+        "id": "B",
+        "text": "Azure DNS"
+      },
+      {
+        "id": "C",
+        "text": "Blob Storage"
+      },
+      {
+        "id": "D",
+        "text": "Azure Files"
+      }
     ],
-    "answer": 2,
+    "correct_answers": [
+      "C"
+    ],
     "explanation": "Blob Storage is designed for object data.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "azure-storage",
     "tags": [
       "Azure architecture and services",
       "Azure Storage"
@@ -469,17 +937,35 @@
   },
   {
     "id": "azure-storage-q02",
-    "section_id": "azure-storage",
-    "type": "multiple_choice",
-    "prompt": "Which access tier is intended for rarely accessed data with higher retrieval trade-offs?",
-    "choices": [
-      "Zone redundant",
-      "Archive",
-      "Hot",
-      "Premium SSD"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure Storage",
+    "question": "Which access tier is intended for rarely accessed data with higher retrieval trade-offs?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Zone redundant"
+      },
+      {
+        "id": "B",
+        "text": "Archive"
+      },
+      {
+        "id": "C",
+        "text": "Hot"
+      },
+      {
+        "id": "D",
+        "text": "Premium SSD"
+      }
     ],
-    "answer": 1,
+    "correct_answers": [
+      "B"
+    ],
     "explanation": "Archive is intended for long-term infrequently accessed blob data.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "azure-storage",
     "tags": [
       "Azure architecture and services",
       "Azure Storage"
@@ -487,17 +973,35 @@
   },
   {
     "id": "azure-storage-q03",
-    "section_id": "azure-storage",
-    "type": "multiple_choice",
-    "prompt": "Which redundancy option spreads storage copies across availability zones in a region?",
-    "choices": [
-      "ZRS",
-      "LRS",
-      "GRS",
-      "Locally cached only"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure Storage",
+    "question": "Which redundancy option spreads storage copies across availability zones in a region?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "ZRS"
+      },
+      {
+        "id": "B",
+        "text": "LRS"
+      },
+      {
+        "id": "C",
+        "text": "GRS"
+      },
+      {
+        "id": "D",
+        "text": "Locally cached only"
+      }
     ],
-    "answer": 0,
+    "correct_answers": [
+      "A"
+    ],
     "explanation": "ZRS stores copies across zones in a region.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "azure-storage",
     "tags": [
       "Azure architecture and services",
       "Azure Storage"
@@ -505,17 +1009,35 @@
   },
   {
     "id": "azure-storage-q04",
-    "section_id": "azure-storage",
-    "type": "multiple_choice",
-    "prompt": "Which tool is a command-line utility for transferring Azure Storage data?",
-    "choices": [
-      "Azure Policy",
-      "Azure Advisor",
-      "Azure Arc",
-      "AzCopy"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure Storage",
+    "question": "Which tool is a command-line utility for transferring Azure Storage data?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Azure Policy"
+      },
+      {
+        "id": "B",
+        "text": "Azure Advisor"
+      },
+      {
+        "id": "C",
+        "text": "Azure Arc"
+      },
+      {
+        "id": "D",
+        "text": "AzCopy"
+      }
     ],
-    "answer": 3,
+    "correct_answers": [
+      "D"
+    ],
     "explanation": "AzCopy is a command-line tool for copying data to and from Azure Storage.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "azure-storage",
     "tags": [
       "Azure architecture and services",
       "Azure Storage"
@@ -523,17 +1045,35 @@
   },
   {
     "id": "azure-storage-q05",
-    "section_id": "azure-storage",
-    "type": "multiple_choice",
-    "prompt": "A large dataset must be imported where network bandwidth is limited. Which option may help?",
-    "choices": [
-      "Azure RBAC",
-      "Availability set",
-      "Azure Data Box",
-      "Azure DNS"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure Storage",
+    "question": "A large dataset must be imported where network bandwidth is limited. Which option may help?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Azure RBAC"
+      },
+      {
+        "id": "B",
+        "text": "Availability set"
+      },
+      {
+        "id": "C",
+        "text": "Azure Data Box"
+      },
+      {
+        "id": "D",
+        "text": "Azure DNS"
+      }
     ],
-    "answer": 2,
+    "correct_answers": [
+      "C"
+    ],
     "explanation": "Data Box supports offline data transfer for large datasets.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "azure-storage",
     "tags": [
       "Azure architecture and services",
       "Azure Storage"
@@ -541,17 +1081,35 @@
   },
   {
     "id": "azure-databases-q01",
-    "section_id": "azure-databases",
-    "type": "multiple_choice",
-    "prompt": "A workload depends on joins and relational constraints. Which data model is a natural starting point?",
-    "choices": [
-      "Key/value table only",
-      "Relational database",
-      "Blob object store",
-      "Queue"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure Databases",
+    "question": "A workload depends on joins and relational constraints. Which data model is a natural starting point?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Key/value table only"
+      },
+      {
+        "id": "B",
+        "text": "Relational database"
+      },
+      {
+        "id": "C",
+        "text": "Blob object store"
+      },
+      {
+        "id": "D",
+        "text": "Queue"
+      }
     ],
-    "answer": 1,
+    "correct_answers": [
+      "B"
+    ],
     "explanation": "Relational databases model structured tables and relationships.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "azure-databases",
     "tags": [
       "Azure architecture and services",
       "Azure Databases"
@@ -559,17 +1117,35 @@
   },
   {
     "id": "azure-databases-q02",
-    "section_id": "azure-databases",
-    "type": "multiple_choice",
-    "prompt": "Which Azure service is a globally distributed NoSQL database offering?",
-    "choices": [
-      "Azure Cosmos DB",
-      "Azure Files",
-      "Azure DNS",
-      "Azure Policy"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure Databases",
+    "question": "Which Azure service is a globally distributed NoSQL database offering?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Azure Cosmos DB"
+      },
+      {
+        "id": "B",
+        "text": "Azure Files"
+      },
+      {
+        "id": "C",
+        "text": "Azure DNS"
+      },
+      {
+        "id": "D",
+        "text": "Azure Policy"
+      }
     ],
-    "answer": 0,
+    "correct_answers": [
+      "A"
+    ],
     "explanation": "Cosmos DB is a globally distributed database service with multiple APIs and consistency choices.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "azure-databases",
     "tags": [
       "Azure architecture and services",
       "Azure Databases"
@@ -577,17 +1153,35 @@
   },
   {
     "id": "azure-databases-q03",
-    "section_id": "azure-databases",
-    "type": "multiple_choice",
-    "prompt": "Does using a managed database remove the customer’s responsibility for data access design?",
-    "choices": [
-      "Yes; Microsoft controls all customer access.",
-      "Yes; the database has no schema.",
-      "No; managed databases cannot be used for production.",
-      "No; customers still manage data design, access, and workload choices."
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure Databases",
+    "question": "Does using a managed database remove the customer’s responsibility for data access design?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Yes; Microsoft controls all customer access."
+      },
+      {
+        "id": "B",
+        "text": "Yes; the database has no schema."
+      },
+      {
+        "id": "C",
+        "text": "No; managed databases cannot be used for production."
+      },
+      {
+        "id": "D",
+        "text": "No; customers still manage data design, access, and workload choices."
+      }
     ],
-    "answer": 3,
+    "correct_answers": [
+      "D"
+    ],
     "explanation": "Managed services reduce infrastructure tasks but do not remove customer data responsibilities.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "azure-databases",
     "tags": [
       "Azure architecture and services",
       "Azure Databases"
@@ -595,17 +1189,35 @@
   },
   {
     "id": "azure-databases-q04",
-    "section_id": "azure-databases",
-    "type": "multiple_choice",
-    "prompt": "Which factor should guide database selection?",
-    "choices": [
-      "The number of resource groups alone",
-      "Whether the app uses CSS",
-      "Data model, query pattern, consistency, scale, and compatibility",
-      "The icon color in the portal"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure Databases",
+    "question": "Which factor should guide database selection?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "The number of resource groups alone"
+      },
+      {
+        "id": "B",
+        "text": "Whether the app uses CSS"
+      },
+      {
+        "id": "C",
+        "text": "Data model, query pattern, consistency, scale, and compatibility"
+      },
+      {
+        "id": "D",
+        "text": "The icon color in the portal"
+      }
     ],
-    "answer": 2,
+    "correct_answers": [
+      "C"
+    ],
     "explanation": "Database choices should match workload characteristics and compatibility needs.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "azure-databases",
     "tags": [
       "Azure architecture and services",
       "Azure Databases"
@@ -613,17 +1225,35 @@
   },
   {
     "id": "azure-databases-q05",
-    "section_id": "azure-databases",
-    "type": "multiple_choice",
-    "prompt": "A team must preserve compatibility with an existing SQL application. What should it do before migration?",
-    "choices": [
-      "Move the database to Archive tier",
-      "Validate required SQL features and tooling against the target service",
-      "Assume all features work identically",
-      "Delete the schema"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure Databases",
+    "question": "A team must preserve compatibility with an existing SQL application. What should it do before migration?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Move the database to Archive tier"
+      },
+      {
+        "id": "B",
+        "text": "Validate required SQL features and tooling against the target service"
+      },
+      {
+        "id": "C",
+        "text": "Assume all features work identically"
+      },
+      {
+        "id": "D",
+        "text": "Delete the schema"
+      }
     ],
-    "answer": 1,
+    "correct_answers": [
+      "B"
+    ],
     "explanation": "Compatibility should be checked before moving a workload to a managed database.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "azure-databases",
     "tags": [
       "Azure architecture and services",
       "Azure Databases"
@@ -631,17 +1261,35 @@
   },
   {
     "id": "azure-networking-q01",
-    "section_id": "azure-networking",
-    "type": "multiple_choice",
-    "prompt": "What is a subnet inside an Azure VNet?",
-    "choices": [
-      "A subdivision of the VNet address space",
-      "A billing scope above subscriptions",
-      "A public DNS record",
-      "A storage redundancy option"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Networking in Azure",
+    "question": "What is a subnet inside an Azure VNet?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "A subdivision of the VNet address space"
+      },
+      {
+        "id": "B",
+        "text": "A billing scope above subscriptions"
+      },
+      {
+        "id": "C",
+        "text": "A public DNS record"
+      },
+      {
+        "id": "D",
+        "text": "A storage redundancy option"
+      }
     ],
-    "answer": 0,
+    "correct_answers": [
+      "A"
+    ],
     "explanation": "Subnets divide a VNet address space into smaller network ranges.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "azure-networking",
     "tags": [
       "Azure architecture and services",
       "Networking in Azure"
@@ -649,17 +1297,35 @@
   },
   {
     "id": "azure-networking-q02",
-    "section_id": "azure-networking",
-    "type": "multiple_choice",
-    "prompt": "Which service commonly provides encrypted site-to-site connectivity over the internet?",
-    "choices": [
-      "ExpressRoute",
-      "Azure Files",
-      "Azure Policy",
-      "VPN Gateway"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Networking in Azure",
+    "question": "Which service commonly provides encrypted site-to-site connectivity over the internet?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "ExpressRoute"
+      },
+      {
+        "id": "B",
+        "text": "Azure Files"
+      },
+      {
+        "id": "C",
+        "text": "Azure Policy"
+      },
+      {
+        "id": "D",
+        "text": "VPN Gateway"
+      }
     ],
-    "answer": 3,
+    "correct_answers": [
+      "D"
+    ],
     "explanation": "VPN Gateway can connect networks through encrypted VPN tunnels over the internet.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "azure-networking",
     "tags": [
       "Azure architecture and services",
       "Networking in Azure"
@@ -667,17 +1333,35 @@
   },
   {
     "id": "azure-networking-q03",
-    "section_id": "azure-networking",
-    "type": "multiple_choice",
-    "prompt": "Which connectivity option uses a private connection through a connectivity provider?",
-    "choices": [
-      "Azure DNS",
-      "Storage Explorer",
-      "ExpressRoute",
-      "Public endpoint"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Networking in Azure",
+    "question": "Which connectivity option uses a private connection through a connectivity provider?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Azure DNS"
+      },
+      {
+        "id": "B",
+        "text": "Storage Explorer"
+      },
+      {
+        "id": "C",
+        "text": "ExpressRoute"
+      },
+      {
+        "id": "D",
+        "text": "Public endpoint"
+      }
     ],
-    "answer": 2,
+    "correct_answers": [
+      "C"
+    ],
     "explanation": "ExpressRoute provides private connectivity through a connectivity provider.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "azure-networking",
     "tags": [
       "Azure architecture and services",
       "Networking in Azure"
@@ -685,17 +1369,35 @@
   },
   {
     "id": "azure-networking-q04",
-    "section_id": "azure-networking",
-    "type": "multiple_choice",
-    "prompt": "What does VNet peering connect?",
-    "choices": [
-      "An Azure region to a subscription",
-      "Two virtual networks using private connectivity",
-      "A tenant to a passwordless method",
-      "A blob to an archive tier"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Networking in Azure",
+    "question": "What does VNet peering connect?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "An Azure region to a subscription"
+      },
+      {
+        "id": "B",
+        "text": "Two virtual networks using private connectivity"
+      },
+      {
+        "id": "C",
+        "text": "A tenant to a passwordless method"
+      },
+      {
+        "id": "D",
+        "text": "A blob to an archive tier"
+      }
     ],
-    "answer": 1,
+    "correct_answers": [
+      "B"
+    ],
     "explanation": "VNet peering connects virtual networks.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "azure-networking",
     "tags": [
       "Azure architecture and services",
       "Networking in Azure"
@@ -703,17 +1405,35 @@
   },
   {
     "id": "azure-networking-q05",
-    "section_id": "azure-networking",
-    "type": "multiple_choice",
-    "prompt": "What does a private endpoint provide for a supported service?",
-    "choices": [
-      "A private IP address in a virtual network for service access",
-      "A public website URL",
-      "A new subscription",
-      "A VM image"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Networking in Azure",
+    "question": "What does a private endpoint provide for a supported service?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "A private IP address in a virtual network for service access"
+      },
+      {
+        "id": "B",
+        "text": "A public website URL"
+      },
+      {
+        "id": "C",
+        "text": "A new subscription"
+      },
+      {
+        "id": "D",
+        "text": "A VM image"
+      }
     ],
-    "answer": 0,
+    "correct_answers": [
+      "A"
+    ],
     "explanation": "Private endpoints map supported services to private IPs in a VNet.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "azure-networking",
     "tags": [
       "Azure architecture and services",
       "Networking in Azure"
@@ -721,17 +1441,35 @@
   },
   {
     "id": "hybrid-cloud-q01",
-    "section_id": "hybrid-cloud",
-    "type": "multiple_choice",
-    "prompt": "Which statement describes a hybrid cloud?",
-    "choices": [
-      "It means using two public DNS providers.",
-      "It is an Azure storage tier.",
-      "It means operating only from a public cloud.",
-      "It integrates private or on-premises environments with public cloud services."
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Hybrid Cloud with Azure",
+    "question": "Which statement describes a hybrid cloud?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "It means using two public DNS providers."
+      },
+      {
+        "id": "B",
+        "text": "It is an Azure storage tier."
+      },
+      {
+        "id": "C",
+        "text": "It means operating only from a public cloud."
+      },
+      {
+        "id": "D",
+        "text": "It integrates private or on-premises environments with public cloud services."
+      }
     ],
-    "answer": 3,
+    "correct_answers": [
+      "D"
+    ],
     "explanation": "Hybrid cloud combines connected private/on-premises and public cloud environments.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "hybrid-cloud",
     "tags": [
       "Enrichment: hybrid and migration context",
       "Hybrid Cloud with Azure"
@@ -739,17 +1477,35 @@
   },
   {
     "id": "hybrid-cloud-q02",
-    "section_id": "hybrid-cloud",
-    "type": "multiple_choice",
-    "prompt": "What is Azure Arc primarily used for?",
-    "choices": [
-      "Replacing all identity providers",
-      "Creating an exam schedule",
-      "Managing supported resources across Azure, on-premises, and other environments",
-      "Copying large files on physical appliances only"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Hybrid Cloud with Azure",
+    "question": "What is Azure Arc primarily used for?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Replacing all identity providers"
+      },
+      {
+        "id": "B",
+        "text": "Creating an exam schedule"
+      },
+      {
+        "id": "C",
+        "text": "Managing supported resources across Azure, on-premises, and other environments"
+      },
+      {
+        "id": "D",
+        "text": "Copying large files on physical appliances only"
+      }
     ],
-    "answer": 2,
+    "correct_answers": [
+      "C"
+    ],
     "explanation": "Azure Arc extends Azure management and governance to supported resources outside Azure.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "hybrid-cloud",
     "tags": [
       "Enrichment: hybrid and migration context",
       "Hybrid Cloud with Azure"
@@ -757,17 +1513,35 @@
   },
   {
     "id": "hybrid-cloud-q03",
-    "section_id": "hybrid-cloud",
-    "type": "multiple_choice",
-    "prompt": "Which service helps assess and plan workload migration to Azure?",
-    "choices": [
-      "Azure DNS",
-      "Azure Migrate",
-      "Azure Files",
-      "Azure Monitor alerts"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Hybrid Cloud with Azure",
+    "question": "Which service helps assess and plan workload migration to Azure?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Azure DNS"
+      },
+      {
+        "id": "B",
+        "text": "Azure Migrate"
+      },
+      {
+        "id": "C",
+        "text": "Azure Files"
+      },
+      {
+        "id": "D",
+        "text": "Azure Monitor alerts"
+      }
     ],
-    "answer": 1,
+    "correct_answers": [
+      "B"
+    ],
     "explanation": "Azure Migrate helps assess and plan migrations.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "hybrid-cloud",
     "tags": [
       "Enrichment: hybrid and migration context",
       "Hybrid Cloud with Azure"
@@ -775,17 +1549,35 @@
   },
   {
     "id": "hybrid-cloud-q04",
-    "section_id": "hybrid-cloud",
-    "type": "multiple_choice",
-    "prompt": "Which tool is useful for physically transferring large data volumes?",
-    "choices": [
-      "Azure Data Box",
-      "Azure RBAC",
-      "Azure Policy",
-      "Application Insights"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Hybrid Cloud with Azure",
+    "question": "Which tool is useful for physically transferring large data volumes?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Azure Data Box"
+      },
+      {
+        "id": "B",
+        "text": "Azure RBAC"
+      },
+      {
+        "id": "C",
+        "text": "Azure Policy"
+      },
+      {
+        "id": "D",
+        "text": "Application Insights"
+      }
     ],
-    "answer": 0,
+    "correct_answers": [
+      "A"
+    ],
     "explanation": "Data Box supports offline transfer when network transfer is impractical.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "hybrid-cloud",
     "tags": [
       "Enrichment: hybrid and migration context",
       "Hybrid Cloud with Azure"
@@ -793,17 +1585,35 @@
   },
   {
     "id": "hybrid-cloud-q05",
-    "section_id": "hybrid-cloud",
-    "type": "multiple_choice",
-    "prompt": "A factory must keep control systems local for latency while analyzing summaries in cloud. Which pattern fits?",
-    "choices": [
-      "SaaS-only architecture",
-      "Single-region archive",
-      "Public endpoint only",
-      "Hybrid architecture"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Hybrid Cloud with Azure",
+    "question": "A factory must keep control systems local for latency while analyzing summaries in cloud. Which pattern fits?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "SaaS-only architecture"
+      },
+      {
+        "id": "B",
+        "text": "Single-region archive"
+      },
+      {
+        "id": "C",
+        "text": "Public endpoint only"
+      },
+      {
+        "id": "D",
+        "text": "Hybrid architecture"
+      }
     ],
-    "answer": 3,
+    "correct_answers": [
+      "D"
+    ],
     "explanation": "Hybrid patterns can keep latency-sensitive systems local and integrate cloud analytics.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "hybrid-cloud",
     "tags": [
       "Enrichment: hybrid and migration context",
       "Hybrid Cloud with Azure"
@@ -811,17 +1621,35 @@
   },
   {
     "id": "resource-hierarchy-q01",
-    "section_id": "resource-hierarchy",
-    "type": "multiple_choice",
-    "prompt": "Which is the correct Azure resource hierarchy order from broad to specific?",
-    "choices": [
-      "Subscriptions → resources → management groups → resource groups",
-      "Resource groups → management groups → resources → subscriptions",
-      "Management groups → subscriptions → resource groups → resources",
-      "Resources → resource groups → subscriptions → management groups"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure Resource Hierarchy",
+    "question": "Which is the correct Azure resource hierarchy order from broad to specific?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Subscriptions → resources → management groups → resource groups"
+      },
+      {
+        "id": "B",
+        "text": "Resource groups → management groups → resources → subscriptions"
+      },
+      {
+        "id": "C",
+        "text": "Management groups → subscriptions → resource groups → resources"
+      },
+      {
+        "id": "D",
+        "text": "Resources → resource groups → subscriptions → management groups"
+      }
     ],
-    "answer": 2,
+    "correct_answers": [
+      "C"
+    ],
     "explanation": "Management groups can contain subscriptions, which contain resource groups and resources.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "resource-hierarchy",
     "tags": [
       "Azure architecture and services",
       "Azure Resource Hierarchy"
@@ -829,17 +1657,35 @@
   },
   {
     "id": "resource-hierarchy-q02",
-    "section_id": "resource-hierarchy",
-    "type": "multiple_choice",
-    "prompt": "What commonly defines a billing and access boundary?",
-    "choices": [
-      "Blob container",
-      "Subscription",
-      "Availability zone",
-      "Subnet"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure Resource Hierarchy",
+    "question": "What commonly defines a billing and access boundary?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Blob container"
+      },
+      {
+        "id": "B",
+        "text": "Subscription"
+      },
+      {
+        "id": "C",
+        "text": "Availability zone"
+      },
+      {
+        "id": "D",
+        "text": "Subnet"
+      }
     ],
-    "answer": 1,
+    "correct_answers": [
+      "B"
+    ],
     "explanation": "Subscriptions are commonly used as billing and access boundaries.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "resource-hierarchy",
     "tags": [
       "Azure architecture and services",
       "Azure Resource Hierarchy"
@@ -847,17 +1693,35 @@
   },
   {
     "id": "resource-hierarchy-q03",
-    "section_id": "resource-hierarchy",
-    "type": "multiple_choice",
-    "prompt": "What is a common purpose of a resource group?",
-    "choices": [
-      "Organize related resources for lifecycle and management",
-      "Provide a separate datacenter",
-      "Authenticate external users",
-      "Store DNS zones only"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure Resource Hierarchy",
+    "question": "What is a common purpose of a resource group?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Organize related resources for lifecycle and management"
+      },
+      {
+        "id": "B",
+        "text": "Provide a separate datacenter"
+      },
+      {
+        "id": "C",
+        "text": "Authenticate external users"
+      },
+      {
+        "id": "D",
+        "text": "Store DNS zones only"
+      }
     ],
-    "answer": 0,
+    "correct_answers": [
+      "A"
+    ],
     "explanation": "Resource groups are logical containers for related resources.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "resource-hierarchy",
     "tags": [
       "Azure architecture and services",
       "Azure Resource Hierarchy"
@@ -865,17 +1729,35 @@
   },
   {
     "id": "resource-hierarchy-q04",
-    "section_id": "resource-hierarchy",
-    "type": "multiple_choice",
-    "prompt": "What happens when an Azure resource group is deleted?",
-    "choices": [
-      "Only its tags are removed.",
-      "Its subscription is deleted.",
-      "Nothing; resource groups cannot be deleted.",
-      "Its contained resources are also deleted."
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure Resource Hierarchy",
+    "question": "What happens when an Azure resource group is deleted?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Only its tags are removed."
+      },
+      {
+        "id": "B",
+        "text": "Its subscription is deleted."
+      },
+      {
+        "id": "C",
+        "text": "Nothing; resource groups cannot be deleted."
+      },
+      {
+        "id": "D",
+        "text": "Its contained resources are also deleted."
+      }
     ],
-    "answer": 3,
+    "correct_answers": [
+      "D"
+    ],
     "explanation": "Deleting a resource group deletes its contained resources.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "resource-hierarchy",
     "tags": [
       "Azure architecture and services",
       "Azure Resource Hierarchy"
@@ -883,17 +1765,35 @@
   },
   {
     "id": "resource-hierarchy-q05",
-    "section_id": "resource-hierarchy",
-    "type": "multiple_choice",
-    "prompt": "At which scope can an organization apply a broad governance baseline across multiple subscriptions?",
-    "choices": [
-      "Subnet only",
-      "Storage access tier",
-      "Management group",
-      "VM disk"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure Resource Hierarchy",
+    "question": "At which scope can an organization apply a broad governance baseline across multiple subscriptions?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Subnet only"
+      },
+      {
+        "id": "B",
+        "text": "Storage access tier"
+      },
+      {
+        "id": "C",
+        "text": "Management group"
+      },
+      {
+        "id": "D",
+        "text": "VM disk"
+      }
     ],
-    "answer": 2,
+    "correct_answers": [
+      "C"
+    ],
     "explanation": "Management groups organize subscriptions and support governance at broader scope.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "resource-hierarchy",
     "tags": [
       "Azure architecture and services",
       "Azure Resource Hierarchy"
@@ -901,17 +1801,35 @@
   },
   {
     "id": "identity-management-q01",
-    "section_id": "identity-management",
-    "type": "multiple_choice",
-    "prompt": "What does authentication establish?",
-    "choices": [
-      "A region pair",
-      "The identity of a user or workload",
-      "The permitted actions on a resource",
-      "The storage access tier"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Identity Management",
+    "question": "What does authentication establish?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "A region pair"
+      },
+      {
+        "id": "B",
+        "text": "The identity of a user or workload"
+      },
+      {
+        "id": "C",
+        "text": "The permitted actions on a resource"
+      },
+      {
+        "id": "D",
+        "text": "The storage access tier"
+      }
     ],
-    "answer": 1,
+    "correct_answers": [
+      "B"
+    ],
     "explanation": "Authentication verifies identity; authorization determines what that identity can do.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "identity-management",
     "tags": [
       "Azure architecture and services",
       "Identity Management"
@@ -919,17 +1837,35 @@
   },
   {
     "id": "identity-management-q02",
-    "section_id": "identity-management",
-    "type": "multiple_choice",
-    "prompt": "What does Azure RBAC control?",
-    "choices": [
-      "Which actions an identity can perform on Azure resources at a scope",
-      "How a password is hashed in every SaaS app",
-      "Which region has availability zones",
-      "How much a VM costs"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Identity Management",
+    "question": "What does Azure RBAC control?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Which actions an identity can perform on Azure resources at a scope"
+      },
+      {
+        "id": "B",
+        "text": "How a password is hashed in every SaaS app"
+      },
+      {
+        "id": "C",
+        "text": "Which region has availability zones"
+      },
+      {
+        "id": "D",
+        "text": "How much a VM costs"
+      }
     ],
-    "answer": 0,
+    "correct_answers": [
+      "A"
+    ],
     "explanation": "RBAC assigns permissions to identities at Azure scopes.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "identity-management",
     "tags": [
       "Azure architecture and services",
       "Identity Management"
@@ -937,17 +1873,35 @@
   },
   {
     "id": "identity-management-q03",
-    "section_id": "identity-management",
-    "type": "multiple_choice",
-    "prompt": "What does MFA add to sign-in?",
-    "choices": [
-      "A second subscription",
-      "A resource lock",
-      "A storage replica",
-      "One or more additional verification factors"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Identity Management",
+    "question": "What does MFA add to sign-in?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "A second subscription"
+      },
+      {
+        "id": "B",
+        "text": "A resource lock"
+      },
+      {
+        "id": "C",
+        "text": "A storage replica"
+      },
+      {
+        "id": "D",
+        "text": "One or more additional verification factors"
+      }
     ],
-    "answer": 3,
+    "correct_answers": [
+      "D"
+    ],
     "explanation": "MFA adds verification beyond a single factor.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "identity-management",
     "tags": [
       "Azure architecture and services",
       "Identity Management"
@@ -955,17 +1909,35 @@
   },
   {
     "id": "identity-management-q04",
-    "section_id": "identity-management",
-    "type": "multiple_choice",
-    "prompt": "What can Microsoft Entra Conditional Access evaluate?",
-    "choices": [
-      "VM image size only",
-      "Resource group name length",
-      "Signals such as user, device, location, and risk",
-      "Blob access tier only"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Identity Management",
+    "question": "What can Microsoft Entra Conditional Access evaluate?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "VM image size only"
+      },
+      {
+        "id": "B",
+        "text": "Resource group name length"
+      },
+      {
+        "id": "C",
+        "text": "Signals such as user, device, location, and risk"
+      },
+      {
+        "id": "D",
+        "text": "Blob access tier only"
+      }
     ],
-    "answer": 2,
+    "correct_answers": [
+      "C"
+    ],
     "explanation": "Conditional Access evaluates sign-in context and applies access requirements.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "identity-management",
     "tags": [
       "Azure architecture and services",
       "Identity Management"
@@ -973,17 +1945,35 @@
   },
   {
     "id": "identity-management-q05",
-    "section_id": "identity-management",
-    "type": "multiple_choice",
-    "prompt": "A contractor needs access to one project resource group. Which approach follows least privilege?",
-    "choices": [
-      "Disable authentication",
-      "Grant a narrowly scoped role for the required tasks",
-      "Assign global administrator permanently",
-      "Share an owner password"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Identity Management",
+    "question": "A contractor needs access to one project resource group. Which approach follows least privilege?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Disable authentication"
+      },
+      {
+        "id": "B",
+        "text": "Grant a narrowly scoped role for the required tasks"
+      },
+      {
+        "id": "C",
+        "text": "Assign global administrator permanently"
+      },
+      {
+        "id": "D",
+        "text": "Share an owner password"
+      }
     ],
-    "answer": 1,
+    "correct_answers": [
+      "B"
+    ],
     "explanation": "A narrowly scoped role limits permissions to the needed resources and actions.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "identity-management",
     "tags": [
       "Azure architecture and services",
       "Identity Management"
@@ -991,17 +1981,35 @@
   },
   {
     "id": "security-services-q01",
-    "section_id": "security-services",
-    "type": "multiple_choice",
-    "prompt": "Which principle is central to Zero Trust?",
-    "choices": [
-      "Verify explicitly and use least privilege",
-      "Trust all internal network traffic",
-      "Disable logging",
-      "Use one shared administrator account"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Other Azure Security Services",
+    "question": "Which principle is central to Zero Trust?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Verify explicitly and use least privilege"
+      },
+      {
+        "id": "B",
+        "text": "Trust all internal network traffic"
+      },
+      {
+        "id": "C",
+        "text": "Disable logging"
+      },
+      {
+        "id": "D",
+        "text": "Use one shared administrator account"
+      }
     ],
-    "answer": 0,
+    "correct_answers": [
+      "A"
+    ],
     "explanation": "Zero Trust includes verifying explicitly, least privilege, and assuming breach.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "security-services",
     "tags": [
       "Azure architecture and services",
       "Other Azure Security Services"
@@ -1009,17 +2017,35 @@
   },
   {
     "id": "security-services-q02",
-    "section_id": "security-services",
-    "type": "multiple_choice",
-    "prompt": "What is the purpose of defense in depth?",
-    "choices": [
-      "Replace all monitoring with one firewall",
-      "Guarantee zero incidents",
-      "Move every service to a private subnet",
-      "Layer safeguards so one failed control does not expose everything"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Other Azure Security Services",
+    "question": "What is the purpose of defense in depth?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Replace all monitoring with one firewall"
+      },
+      {
+        "id": "B",
+        "text": "Guarantee zero incidents"
+      },
+      {
+        "id": "C",
+        "text": "Move every service to a private subnet"
+      },
+      {
+        "id": "D",
+        "text": "Layer safeguards so one failed control does not expose everything"
+      }
     ],
-    "answer": 3,
+    "correct_answers": [
+      "D"
+    ],
     "explanation": "Defense in depth layers controls across the system.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "security-services",
     "tags": [
       "Azure architecture and services",
       "Other Azure Security Services"
@@ -1027,17 +2053,35 @@
   },
   {
     "id": "security-services-q03",
-    "section_id": "security-services",
-    "type": "multiple_choice",
-    "prompt": "What is a role of Microsoft Defender for Cloud?",
-    "choices": [
-      "Replace all network security rules",
-      "Host domain registrations",
-      "Assess security posture and provide workload protection capabilities",
-      "Issue exam certifications"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Other Azure Security Services",
+    "question": "What is a role of Microsoft Defender for Cloud?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Replace all network security rules"
+      },
+      {
+        "id": "B",
+        "text": "Host domain registrations"
+      },
+      {
+        "id": "C",
+        "text": "Assess security posture and provide workload protection capabilities"
+      },
+      {
+        "id": "D",
+        "text": "Issue exam certifications"
+      }
     ],
-    "answer": 2,
+    "correct_answers": [
+      "C"
+    ],
     "explanation": "Defender for Cloud supports security posture and workload protection.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "security-services",
     "tags": [
       "Azure architecture and services",
       "Other Azure Security Services"
@@ -1045,17 +2089,35 @@
   },
   {
     "id": "security-services-q04",
-    "section_id": "security-services",
-    "type": "multiple_choice",
-    "prompt": "A VM is exposed to broad inbound management traffic. What is a sensible first response?",
-    "choices": [
-      "Move it to Archive tier",
-      "Review and restrict access to the required sources",
-      "Add a cost tag only",
-      "Increase its disk size"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Other Azure Security Services",
+    "question": "A VM is exposed to broad inbound management traffic. What is a sensible first response?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Move it to Archive tier"
+      },
+      {
+        "id": "B",
+        "text": "Review and restrict access to the required sources"
+      },
+      {
+        "id": "C",
+        "text": "Add a cost tag only"
+      },
+      {
+        "id": "D",
+        "text": "Increase its disk size"
+      }
     ],
-    "answer": 1,
+    "correct_answers": [
+      "B"
+    ],
     "explanation": "Reducing unnecessary management exposure is a high-value security action.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "security-services",
     "tags": [
       "Azure architecture and services",
       "Other Azure Security Services"
@@ -1063,17 +2125,35 @@
   },
   {
     "id": "security-services-q05",
-    "section_id": "security-services",
-    "type": "multiple_choice",
-    "prompt": "Does one Defender for Cloud recommendation prove an environment is secure?",
-    "choices": [
-      "No; findings need context and multiple controls remain necessary.",
-      "Yes; recommendations certify compliance.",
-      "Yes; it disables all public endpoints.",
-      "No; Defender for Cloud cannot show posture information."
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Other Azure Security Services",
+    "question": "Does one Defender for Cloud recommendation prove an environment is secure?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "No; findings need context and multiple controls remain necessary."
+      },
+      {
+        "id": "B",
+        "text": "Yes; recommendations certify compliance."
+      },
+      {
+        "id": "C",
+        "text": "Yes; it disables all public endpoints."
+      },
+      {
+        "id": "D",
+        "text": "No; Defender for Cloud cannot show posture information."
+      }
     ],
-    "answer": 0,
+    "correct_answers": [
+      "A"
+    ],
     "explanation": "A posture tool helps identify issues but does not prove overall security.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "security-services",
     "tags": [
       "Azure architecture and services",
       "Other Azure Security Services"
@@ -1081,17 +2161,35 @@
   },
   {
     "id": "support-guarantees-q01",
-    "section_id": "support-guarantees",
-    "type": "multiple_choice",
-    "prompt": "What does a service SLA describe?",
-    "choices": [
-      "A guarantee that every architecture has zero downtime",
-      "A customer’s exam score",
-      "A VNet address range",
-      "A provider commitment under defined service conditions"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure Support and Service Guarantees",
+    "question": "What does a service SLA describe?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "A guarantee that every architecture has zero downtime"
+      },
+      {
+        "id": "B",
+        "text": "A customer’s exam score"
+      },
+      {
+        "id": "C",
+        "text": "A VNet address range"
+      },
+      {
+        "id": "D",
+        "text": "A provider commitment under defined service conditions"
+      }
     ],
-    "answer": 3,
+    "correct_answers": [
+      "D"
+    ],
     "explanation": "SLAs define commitments and conditions for specific services.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "support-guarantees",
     "tags": [
       "Enrichment: support and service commitments",
       "Azure Support and Service Guarantees"
@@ -1099,17 +2197,35 @@
   },
   {
     "id": "support-guarantees-q02",
-    "section_id": "support-guarantees",
-    "type": "multiple_choice",
-    "prompt": "Where should an operator check subscription-specific service incidents and maintenance?",
-    "choices": [
-      "Azure Data Box",
-      "Azure Files",
-      "Azure Service Health",
-      "Pricing Calculator"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure Support and Service Guarantees",
+    "question": "Where should an operator check subscription-specific service incidents and maintenance?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Azure Data Box"
+      },
+      {
+        "id": "B",
+        "text": "Azure Files"
+      },
+      {
+        "id": "C",
+        "text": "Azure Service Health"
+      },
+      {
+        "id": "D",
+        "text": "Pricing Calculator"
+      }
     ],
-    "answer": 2,
+    "correct_answers": [
+      "C"
+    ],
     "explanation": "Service Health provides information relevant to affected services and subscriptions.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "support-guarantees",
     "tags": [
       "Enrichment: support and service commitments",
       "Azure Support and Service Guarantees"
@@ -1117,17 +2233,35 @@
   },
   {
     "id": "support-guarantees-q03",
-    "section_id": "support-guarantees",
-    "type": "multiple_choice",
-    "prompt": "Does a high SLA for one component guarantee the same end-to-end application availability?",
-    "choices": [
-      "No; SLAs apply only to subscriptions.",
-      "No; dependencies and architecture affect composite availability.",
-      "Yes; all component SLAs are identical.",
-      "Yes; if the app uses a resource group."
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure Support and Service Guarantees",
+    "question": "Does a high SLA for one component guarantee the same end-to-end application availability?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "No; SLAs apply only to subscriptions."
+      },
+      {
+        "id": "B",
+        "text": "No; dependencies and architecture affect composite availability."
+      },
+      {
+        "id": "C",
+        "text": "Yes; all component SLAs are identical."
+      },
+      {
+        "id": "D",
+        "text": "Yes; if the app uses a resource group."
+      }
     ],
-    "answer": 1,
+    "correct_answers": [
+      "B"
+    ],
     "explanation": "End-to-end availability depends on the components and their failure relationships.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "support-guarantees",
     "tags": [
       "Enrichment: support and service commitments",
       "Azure Support and Service Guarantees"
@@ -1135,17 +2269,35 @@
   },
   {
     "id": "support-guarantees-q04",
-    "section_id": "support-guarantees",
-    "type": "multiple_choice",
-    "prompt": "What should a team review before relying on an SLA?",
-    "choices": [
-      "The service-specific conditions, exclusions, and configuration requirements",
-      "Only the service icon",
-      "The cost tag spelling",
-      "The number of lesson bookmarks"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure Support and Service Guarantees",
+    "question": "What should a team review before relying on an SLA?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "The service-specific conditions, exclusions, and configuration requirements"
+      },
+      {
+        "id": "B",
+        "text": "Only the service icon"
+      },
+      {
+        "id": "C",
+        "text": "The cost tag spelling"
+      },
+      {
+        "id": "D",
+        "text": "The number of lesson bookmarks"
+      }
     ],
-    "answer": 0,
+    "correct_answers": [
+      "A"
+    ],
     "explanation": "SLA terms are service-specific and have defined conditions.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "support-guarantees",
     "tags": [
       "Enrichment: support and service commitments",
       "Azure Support and Service Guarantees"
@@ -1153,17 +2305,35 @@
   },
   {
     "id": "support-guarantees-q05",
-    "section_id": "support-guarantees",
-    "type": "multiple_choice",
-    "prompt": "What do support plans generally define?",
-    "choices": [
-      "VM guest OS patches in every service model",
-      "A guarantee against all incidents",
-      "Data redundancy settings",
-      "Support channels and response commitments"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure Support and Service Guarantees",
+    "question": "What do support plans generally define?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "VM guest OS patches in every service model"
+      },
+      {
+        "id": "B",
+        "text": "A guarantee against all incidents"
+      },
+      {
+        "id": "C",
+        "text": "Data redundancy settings"
+      },
+      {
+        "id": "D",
+        "text": "Support channels and response commitments"
+      }
     ],
-    "answer": 3,
+    "correct_answers": [
+      "D"
+    ],
     "explanation": "Support plans describe available support options and response commitments.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "support-guarantees",
     "tags": [
       "Enrichment: support and service commitments",
       "Azure Support and Service Guarantees"
@@ -1171,17 +2341,35 @@
   },
   {
     "id": "compliance-governance-q01",
-    "section_id": "compliance-governance",
-    "type": "multiple_choice",
-    "prompt": "What is Azure Policy used for?",
-    "choices": [
-      "Replicating data across regions automatically",
-      "Replacing a backup system",
-      "Auditing or enforcing resource configuration rules",
-      "Preventing every user from signing in"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Compliance, Privacy and Governance",
+    "question": "What is Azure Policy used for?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Replicating data across regions automatically"
+      },
+      {
+        "id": "B",
+        "text": "Replacing a backup system"
+      },
+      {
+        "id": "C",
+        "text": "Auditing or enforcing resource configuration rules"
+      },
+      {
+        "id": "D",
+        "text": "Preventing every user from signing in"
+      }
     ],
-    "answer": 2,
+    "correct_answers": [
+      "C"
+    ],
     "explanation": "Azure Policy can audit, deny, or deploy configurations according to definitions.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "compliance-governance",
     "tags": [
       "Azure management and governance",
       "Compliance, Privacy and Governance"
@@ -1189,17 +2377,35 @@
   },
   {
     "id": "compliance-governance-q02",
-    "section_id": "compliance-governance",
-    "type": "multiple_choice",
-    "prompt": "What is the purpose of a resource lock?",
-    "choices": [
-      "Guarantee regional failover",
-      "Help prevent accidental deletion or modification",
-      "Encrypt all network traffic",
-      "Replace RBAC"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Compliance, Privacy and Governance",
+    "question": "What is the purpose of a resource lock?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Guarantee regional failover"
+      },
+      {
+        "id": "B",
+        "text": "Help prevent accidental deletion or modification"
+      },
+      {
+        "id": "C",
+        "text": "Encrypt all network traffic"
+      },
+      {
+        "id": "D",
+        "text": "Replace RBAC"
+      }
     ],
-    "answer": 1,
+    "correct_answers": [
+      "B"
+    ],
     "explanation": "Locks help protect resources from accidental deletion or modification.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "compliance-governance",
     "tags": [
       "Azure management and governance",
       "Compliance, Privacy and Governance"
@@ -1207,17 +2413,35 @@
   },
   {
     "id": "compliance-governance-q03",
-    "section_id": "compliance-governance",
-    "type": "multiple_choice",
-    "prompt": "What is Microsoft Purview associated with?",
-    "choices": [
-      "Data governance capabilities",
-      "VM scale-out",
-      "Private network routing",
-      "Cloud billing identities"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Compliance, Privacy and Governance",
+    "question": "What is Microsoft Purview associated with?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Data governance capabilities"
+      },
+      {
+        "id": "B",
+        "text": "VM scale-out"
+      },
+      {
+        "id": "C",
+        "text": "Private network routing"
+      },
+      {
+        "id": "D",
+        "text": "Cloud billing identities"
+      }
     ],
-    "answer": 0,
+    "correct_answers": [
+      "A"
+    ],
     "explanation": "Purview supports data governance.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "compliance-governance",
     "tags": [
       "Azure management and governance",
       "Compliance, Privacy and Governance"
@@ -1225,17 +2449,35 @@
   },
   {
     "id": "compliance-governance-q04",
-    "section_id": "compliance-governance",
-    "type": "multiple_choice",
-    "prompt": "Do compliance attestations remove an organization’s responsibility to configure services correctly?",
-    "choices": [
-      "Yes; all compliance becomes Microsoft’s responsibility.",
-      "Yes; no access controls are required.",
-      "No; Azure has no compliance programs.",
-      "No; customers still have configuration and compliance responsibilities."
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Compliance, Privacy and Governance",
+    "question": "Do compliance attestations remove an organization’s responsibility to configure services correctly?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Yes; all compliance becomes Microsoft’s responsibility."
+      },
+      {
+        "id": "B",
+        "text": "Yes; no access controls are required."
+      },
+      {
+        "id": "C",
+        "text": "No; Azure has no compliance programs."
+      },
+      {
+        "id": "D",
+        "text": "No; customers still have configuration and compliance responsibilities."
+      }
     ],
-    "answer": 3,
+    "correct_answers": [
+      "D"
+    ],
     "explanation": "Cloud compliance is shared; customer responsibilities remain.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "compliance-governance",
     "tags": [
       "Azure management and governance",
       "Compliance, Privacy and Governance"
@@ -1243,17 +2485,35 @@
   },
   {
     "id": "compliance-governance-q05",
-    "section_id": "compliance-governance",
-    "type": "multiple_choice",
-    "prompt": "What should be considered when data residency is required?",
-    "choices": [
-      "The VM’s hostname",
-      "Whether the user has a bookmark",
-      "Whether each service and configuration supports the required geography",
-      "Only the Azure portal theme"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Compliance, Privacy and Governance",
+    "question": "What should be considered when data residency is required?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "The VM’s hostname"
+      },
+      {
+        "id": "B",
+        "text": "Whether the user has a bookmark"
+      },
+      {
+        "id": "C",
+        "text": "Whether each service and configuration supports the required geography"
+      },
+      {
+        "id": "D",
+        "text": "Only the Azure portal theme"
+      }
     ],
-    "answer": 2,
+    "correct_answers": [
+      "C"
+    ],
     "explanation": "Residency needs must be checked against service-specific regional availability and terms.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "compliance-governance",
     "tags": [
       "Azure management and governance",
       "Compliance, Privacy and Governance"
@@ -1261,17 +2521,35 @@
   },
   {
     "id": "managing-costs-q01",
-    "section_id": "managing-costs",
-    "type": "multiple_choice",
-    "prompt": "Which tool estimates Azure workload pricing before deployment?",
-    "choices": [
-      "Microsoft Entra ID",
-      "Azure Pricing Calculator",
-      "Azure Policy",
-      "Azure Service Health"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Managing Costs",
+    "question": "Which tool estimates Azure workload pricing before deployment?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Microsoft Entra ID"
+      },
+      {
+        "id": "B",
+        "text": "Azure Pricing Calculator"
+      },
+      {
+        "id": "C",
+        "text": "Azure Policy"
+      },
+      {
+        "id": "D",
+        "text": "Azure Service Health"
+      }
     ],
-    "answer": 1,
+    "correct_answers": [
+      "B"
+    ],
     "explanation": "Pricing Calculator helps estimate service costs based on configured assumptions.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "managing-costs",
     "tags": [
       "Azure management and governance",
       "Managing Costs"
@@ -1279,17 +2557,35 @@
   },
   {
     "id": "managing-costs-q02",
-    "section_id": "managing-costs",
-    "type": "multiple_choice",
-    "prompt": "Which factor can increase compute cost?",
-    "choices": [
-      "Running a larger VM for more hours",
-      "Changing a bookmark label",
-      "Using a shorter resource group name",
-      "Adding a knowledge check"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Managing Costs",
+    "question": "Which factor can increase compute cost?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Running a larger VM for more hours"
+      },
+      {
+        "id": "B",
+        "text": "Changing a bookmark label"
+      },
+      {
+        "id": "C",
+        "text": "Using a shorter resource group name"
+      },
+      {
+        "id": "D",
+        "text": "Adding a knowledge check"
+      }
     ],
-    "answer": 0,
+    "correct_answers": [
+      "A"
+    ],
     "explanation": "VM size and runtime can affect compute charges.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "managing-costs",
     "tags": [
       "Azure management and governance",
       "Managing Costs"
@@ -1297,17 +2593,35 @@
   },
   {
     "id": "managing-costs-q03",
-    "section_id": "managing-costs",
-    "type": "multiple_choice",
-    "prompt": "What are Azure resource tags useful for?",
-    "choices": [
-      "Encrypting network traffic",
-      "Granting permission to delete resources",
-      "Creating availability zones",
-      "Organizing resources and reporting costs by dimensions such as owner or environment"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Managing Costs",
+    "question": "What are Azure resource tags useful for?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Encrypting network traffic"
+      },
+      {
+        "id": "B",
+        "text": "Granting permission to delete resources"
+      },
+      {
+        "id": "C",
+        "text": "Creating availability zones"
+      },
+      {
+        "id": "D",
+        "text": "Organizing resources and reporting costs by dimensions such as owner or environment"
+      }
     ],
-    "answer": 3,
+    "correct_answers": [
+      "D"
+    ],
     "explanation": "Tags can organize resources and support cost analysis/reporting.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "managing-costs",
     "tags": [
       "Azure management and governance",
       "Managing Costs"
@@ -1315,17 +2629,35 @@
   },
   {
     "id": "managing-costs-q04",
-    "section_id": "managing-costs",
-    "type": "multiple_choice",
-    "prompt": "What can Azure Cost Management help teams do?",
-    "choices": [
-      "Create a private endpoint automatically",
-      "Move archives to Data Box",
-      "Analyze spending and manage budgets",
-      "Authenticate applications"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Managing Costs",
+    "question": "What can Azure Cost Management help teams do?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Create a private endpoint automatically"
+      },
+      {
+        "id": "B",
+        "text": "Move archives to Data Box"
+      },
+      {
+        "id": "C",
+        "text": "Analyze spending and manage budgets"
+      },
+      {
+        "id": "D",
+        "text": "Authenticate applications"
+      }
     ],
-    "answer": 2,
+    "correct_answers": [
+      "C"
+    ],
     "explanation": "Cost Management provides cost analysis and budget capabilities.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "managing-costs",
     "tags": [
       "Azure management and governance",
       "Managing Costs"
@@ -1333,17 +2665,35 @@
   },
   {
     "id": "managing-costs-q05",
-    "section_id": "managing-costs",
-    "type": "multiple_choice",
-    "prompt": "When should a team consider a compute reservation or savings plan?",
-    "choices": [
-      "To avoid setting a budget",
-      "When stable eligible usage makes a commitment worthwhile",
-      "Whenever usage is unknown and short-lived",
-      "To encrypt a database"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Managing Costs",
+    "question": "When should a team consider a compute reservation or savings plan?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "To avoid setting a budget"
+      },
+      {
+        "id": "B",
+        "text": "When stable eligible usage makes a commitment worthwhile"
+      },
+      {
+        "id": "C",
+        "text": "Whenever usage is unknown and short-lived"
+      },
+      {
+        "id": "D",
+        "text": "To encrypt a database"
+      }
     ],
-    "answer": 1,
+    "correct_answers": [
+      "B"
+    ],
     "explanation": "Commitment discounts should be evaluated against usage patterns and terms.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "managing-costs",
     "tags": [
       "Azure management and governance",
       "Managing Costs"
@@ -1351,17 +2701,35 @@
   },
   {
     "id": "misc-fundamentals-q01",
-    "section_id": "misc-fundamentals",
-    "type": "multiple_choice",
-    "prompt": "What is Azure Cloud Shell?",
-    "choices": [
-      "A browser-accessible shell for Azure CLI or Azure PowerShell",
-      "A private cloud region",
-      "A storage redundancy option",
-      "A database schema"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Miscellaneous Azure Fundamentals",
+    "question": "What is Azure Cloud Shell?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "A browser-accessible shell for Azure CLI or Azure PowerShell"
+      },
+      {
+        "id": "B",
+        "text": "A private cloud region"
+      },
+      {
+        "id": "C",
+        "text": "A storage redundancy option"
+      },
+      {
+        "id": "D",
+        "text": "A database schema"
+      }
     ],
-    "answer": 0,
+    "correct_answers": [
+      "A"
+    ],
     "explanation": "Cloud Shell provides a browser-accessible command environment with Azure tools.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "misc-fundamentals",
     "tags": [
       "Azure management and governance",
       "Miscellaneous Azure Fundamentals"
@@ -1369,17 +2737,35 @@
   },
   {
     "id": "misc-fundamentals-q02",
-    "section_id": "misc-fundamentals",
-    "type": "multiple_choice",
-    "prompt": "What does Azure Resource Manager provide?",
-    "choices": [
-      "A relational database engine",
-      "An identity verification factor",
-      "A file transfer appliance",
-      "The management layer for deploying and organizing Azure resources"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Miscellaneous Azure Fundamentals",
+    "question": "What does Azure Resource Manager provide?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "A relational database engine"
+      },
+      {
+        "id": "B",
+        "text": "An identity verification factor"
+      },
+      {
+        "id": "C",
+        "text": "A file transfer appliance"
+      },
+      {
+        "id": "D",
+        "text": "The management layer for deploying and organizing Azure resources"
+      }
     ],
-    "answer": 3,
+    "correct_answers": [
+      "D"
+    ],
     "explanation": "ARM is Azure’s management and deployment layer.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "misc-fundamentals",
     "tags": [
       "Azure management and governance",
       "Miscellaneous Azure Fundamentals"
@@ -1387,17 +2773,35 @@
   },
   {
     "id": "misc-fundamentals-q03",
-    "section_id": "misc-fundamentals",
-    "type": "multiple_choice",
-    "prompt": "What is a benefit of infrastructure as code?",
-    "choices": [
-      "Automatic removal of all resource costs",
-      "Elimination of network design",
-      "Repeatable, reviewable infrastructure deployments",
-      "No need to protect deployment credentials"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Miscellaneous Azure Fundamentals",
+    "question": "What is a benefit of infrastructure as code?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Automatic removal of all resource costs"
+      },
+      {
+        "id": "B",
+        "text": "Elimination of network design"
+      },
+      {
+        "id": "C",
+        "text": "Repeatable, reviewable infrastructure deployments"
+      },
+      {
+        "id": "D",
+        "text": "No need to protect deployment credentials"
+      }
     ],
-    "answer": 2,
+    "correct_answers": [
+      "C"
+    ],
     "explanation": "IaC definitions can be versioned, reviewed, and deployed consistently.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "misc-fundamentals",
     "tags": [
       "Azure management and governance",
       "Miscellaneous Azure Fundamentals"
@@ -1405,17 +2809,35 @@
   },
   {
     "id": "misc-fundamentals-q04",
-    "section_id": "misc-fundamentals",
-    "type": "multiple_choice",
-    "prompt": "Which interface is graphical and browser based?",
-    "choices": [
-      "A JSON ARM template",
-      "Azure portal",
-      "Azure CLI",
-      "Azure PowerShell module"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Miscellaneous Azure Fundamentals",
+    "question": "Which interface is graphical and browser based?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "A JSON ARM template"
+      },
+      {
+        "id": "B",
+        "text": "Azure portal"
+      },
+      {
+        "id": "C",
+        "text": "Azure CLI"
+      },
+      {
+        "id": "D",
+        "text": "Azure PowerShell module"
+      }
     ],
-    "answer": 1,
+    "correct_answers": [
+      "B"
+    ],
     "explanation": "The Azure portal is the graphical browser interface.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "misc-fundamentals",
     "tags": [
       "Azure management and governance",
       "Miscellaneous Azure Fundamentals"
@@ -1423,17 +2845,35 @@
   },
   {
     "id": "misc-fundamentals-q05",
-    "section_id": "misc-fundamentals",
-    "type": "multiple_choice",
-    "prompt": "What is Azure Arc used for in a management context?",
-    "choices": [
-      "Extending Azure management to supported resources outside Azure",
-      "Replacing all cloud models",
-      "Creating passwordless credentials",
-      "Providing blob archive retrieval"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Miscellaneous Azure Fundamentals",
+    "question": "What is Azure Arc used for in a management context?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Extending Azure management to supported resources outside Azure"
+      },
+      {
+        "id": "B",
+        "text": "Replacing all cloud models"
+      },
+      {
+        "id": "C",
+        "text": "Creating passwordless credentials"
+      },
+      {
+        "id": "D",
+        "text": "Providing blob archive retrieval"
+      }
     ],
-    "answer": 0,
+    "correct_answers": [
+      "A"
+    ],
     "explanation": "Arc extends Azure management and governance beyond Azure-native resources.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "misc-fundamentals",
     "tags": [
       "Azure management and governance",
       "Miscellaneous Azure Fundamentals"
@@ -1441,17 +2881,35 @@
   },
   {
     "id": "devops-fundamentals-q01",
-    "section_id": "devops-fundamentals",
-    "type": "multiple_choice",
-    "prompt": "What does continuous integration commonly do?",
-    "choices": [
-      "Guarantees production has no incidents",
-      "Creates a new Azure region",
-      "Replaces source control",
-      "Builds and validates code changes frequently"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure DevOps Fundamentals",
+    "question": "What does continuous integration commonly do?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Guarantees production has no incidents"
+      },
+      {
+        "id": "B",
+        "text": "Creates a new Azure region"
+      },
+      {
+        "id": "C",
+        "text": "Replaces source control"
+      },
+      {
+        "id": "D",
+        "text": "Builds and validates code changes frequently"
+      }
     ],
-    "answer": 3,
+    "correct_answers": [
+      "D"
+    ],
     "explanation": "CI automates integration checks and builds for code changes.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "devops-fundamentals",
     "tags": [
       "Enrichment: delivery workflow",
       "Azure DevOps Fundamentals"
@@ -1459,17 +2917,35 @@
   },
   {
     "id": "devops-fundamentals-q02",
-    "section_id": "devops-fundamentals",
-    "type": "multiple_choice",
-    "prompt": "Why version infrastructure definitions with application code?",
-    "choices": [
-      "To remove the need for testing",
-      "To guarantee all regions have identical services",
-      "To review and reproduce environment changes consistently",
-      "To make tags act as passwords"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure DevOps Fundamentals",
+    "question": "Why version infrastructure definitions with application code?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "To remove the need for testing"
+      },
+      {
+        "id": "B",
+        "text": "To guarantee all regions have identical services"
+      },
+      {
+        "id": "C",
+        "text": "To review and reproduce environment changes consistently"
+      },
+      {
+        "id": "D",
+        "text": "To make tags act as passwords"
+      }
     ],
-    "answer": 2,
+    "correct_answers": [
+      "C"
+    ],
     "explanation": "Versioning infrastructure definitions improves traceability and repeatability.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "devops-fundamentals",
     "tags": [
       "Enrichment: delivery workflow",
       "Azure DevOps Fundamentals"
@@ -1477,17 +2953,35 @@
   },
   {
     "id": "devops-fundamentals-q03",
-    "section_id": "devops-fundamentals",
-    "type": "multiple_choice",
-    "prompt": "What is an artifact in a software delivery pipeline?",
-    "choices": [
-      "A support plan",
-      "A packaged output produced by a build",
-      "A subscription boundary",
-      "A DNS zone"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure DevOps Fundamentals",
+    "question": "What is an artifact in a software delivery pipeline?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "A support plan"
+      },
+      {
+        "id": "B",
+        "text": "A packaged output produced by a build"
+      },
+      {
+        "id": "C",
+        "text": "A subscription boundary"
+      },
+      {
+        "id": "D",
+        "text": "A DNS zone"
+      }
     ],
-    "answer": 1,
+    "correct_answers": [
+      "B"
+    ],
     "explanation": "A build artifact is a packaged output that can be tested or deployed.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "devops-fundamentals",
     "tags": [
       "Enrichment: delivery workflow",
       "Azure DevOps Fundamentals"
@@ -1495,17 +2989,35 @@
   },
   {
     "id": "devops-fundamentals-q04",
-    "section_id": "devops-fundamentals",
-    "type": "multiple_choice",
-    "prompt": "Why should deployment identities use least privilege?",
-    "choices": [
-      "To limit damage if credentials are misused",
-      "To make deployments run without authentication",
-      "To increase VM size",
-      "To disable approval gates"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure DevOps Fundamentals",
+    "question": "Why should deployment identities use least privilege?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "To limit damage if credentials are misused"
+      },
+      {
+        "id": "B",
+        "text": "To make deployments run without authentication"
+      },
+      {
+        "id": "C",
+        "text": "To increase VM size"
+      },
+      {
+        "id": "D",
+        "text": "To disable approval gates"
+      }
     ],
-    "answer": 0,
+    "correct_answers": [
+      "A"
+    ],
     "explanation": "Least privilege limits what a deployment identity can change.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "devops-fundamentals",
     "tags": [
       "Enrichment: delivery workflow",
       "Azure DevOps Fundamentals"
@@ -1513,17 +3025,35 @@
   },
   {
     "id": "devops-fundamentals-q05",
-    "section_id": "devops-fundamentals",
-    "type": "multiple_choice",
-    "prompt": "What is a common purpose of a staging environment?",
-    "choices": [
-      "Store long-term backup blobs only",
-      "Manage Microsoft Entra tenants",
-      "Provide region-pair failover automatically",
-      "Validate a release in a production-like setting before promotion"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Azure DevOps Fundamentals",
+    "question": "What is a common purpose of a staging environment?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Store long-term backup blobs only"
+      },
+      {
+        "id": "B",
+        "text": "Manage Microsoft Entra tenants"
+      },
+      {
+        "id": "C",
+        "text": "Provide region-pair failover automatically"
+      },
+      {
+        "id": "D",
+        "text": "Validate a release in a production-like setting before promotion"
+      }
     ],
-    "answer": 3,
+    "correct_answers": [
+      "D"
+    ],
     "explanation": "Staging allows validation before a release reaches production.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "devops-fundamentals",
     "tags": [
       "Enrichment: delivery workflow",
       "Azure DevOps Fundamentals"
@@ -1531,17 +3061,35 @@
   },
   {
     "id": "quick-review-q01",
-    "section_id": "quick-review",
-    "type": "multiple_choice",
-    "prompt": "Which objective domain has the largest stated AZ-900 weight range in the current guide?",
-    "choices": [
-      "Describe Azure management and governance",
-      "None; all are identical",
-      "Describe Azure architecture and services",
-      "Describe cloud concepts"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Quick Review",
+    "question": "Which objective domain has the largest stated AZ-900 weight range in the current guide?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Describe Azure management and governance"
+      },
+      {
+        "id": "B",
+        "text": "None; all are identical"
+      },
+      {
+        "id": "C",
+        "text": "Describe Azure architecture and services"
+      },
+      {
+        "id": "D",
+        "text": "Describe cloud concepts"
+      }
     ],
-    "answer": 2,
+    "correct_answers": [
+      "C"
+    ],
     "explanation": "The current study guide lists architecture and services at 35–40%.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "quick-review",
     "tags": [
       "Review",
       "Quick Review"
@@ -1549,17 +3097,35 @@
   },
   {
     "id": "quick-review-q02",
-    "section_id": "quick-review",
-    "type": "multiple_choice",
-    "prompt": "Which pair is commonly confused but distinct: identity verification vs permissions?",
-    "choices": [
-      "Budget vs tag",
-      "Authentication vs authorization",
-      "Region vs subscription",
-      "Blob vs queue"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Quick Review",
+    "question": "Which pair is commonly confused but distinct: identity verification vs permissions?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Budget vs tag"
+      },
+      {
+        "id": "B",
+        "text": "Authentication vs authorization"
+      },
+      {
+        "id": "C",
+        "text": "Region vs subscription"
+      },
+      {
+        "id": "D",
+        "text": "Blob vs queue"
+      }
     ],
-    "answer": 1,
+    "correct_answers": [
+      "B"
+    ],
     "explanation": "Authentication establishes identity; authorization determines permissions.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "quick-review",
     "tags": [
       "Review",
       "Quick Review"
@@ -1567,17 +3133,35 @@
   },
   {
     "id": "quick-review-q03",
-    "section_id": "quick-review",
-    "type": "multiple_choice",
-    "prompt": "What is the difference between an availability zone and region pair?",
-    "choices": [
-      "A zone is a separate datacenter location within a region; a region pair links two regions.",
-      "Both mean two subnets in one VNet.",
-      "A region pair is a storage tier; a zone is an identity method.",
-      "They are identical terms."
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Quick Review",
+    "question": "What is the difference between an availability zone and region pair?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "A zone is a separate datacenter location within a region; a region pair links two regions."
+      },
+      {
+        "id": "B",
+        "text": "Both mean two subnets in one VNet."
+      },
+      {
+        "id": "C",
+        "text": "A region pair is a storage tier; a zone is an identity method."
+      },
+      {
+        "id": "D",
+        "text": "They are identical terms."
+      }
     ],
-    "answer": 0,
+    "correct_answers": [
+      "A"
+    ],
     "explanation": "Zones are within a region; region pairs connect two regions for certain platform scenarios.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "quick-review",
     "tags": [
       "Review",
       "Quick Review"
@@ -1585,17 +3169,35 @@
   },
   {
     "id": "quick-review-q04",
-    "section_id": "quick-review",
-    "type": "multiple_choice",
-    "prompt": "Which statement about resource groups is correct?",
-    "choices": [
-      "They are always identical to a region.",
-      "They are the top level above management groups.",
-      "They are authentication providers.",
-      "They organize resources and can serve as a lifecycle boundary."
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Quick Review",
+    "question": "Which statement about resource groups is correct?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "They are always identical to a region."
+      },
+      {
+        "id": "B",
+        "text": "They are the top level above management groups."
+      },
+      {
+        "id": "C",
+        "text": "They are authentication providers."
+      },
+      {
+        "id": "D",
+        "text": "They organize resources and can serve as a lifecycle boundary."
+      }
     ],
-    "answer": 3,
+    "correct_answers": [
+      "D"
+    ],
     "explanation": "Resource groups logically contain resources and have lifecycle implications.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "quick-review",
     "tags": [
       "Review",
       "Quick Review"
@@ -1603,17 +3205,35 @@
   },
   {
     "id": "quick-review-q05",
-    "section_id": "quick-review",
-    "type": "multiple_choice",
-    "prompt": "What is a reliable way to use a missed practice question?",
-    "choices": [
-      "Assume it appeared on the actual exam.",
-      "Ignore the explanation.",
-      "Review the concept and explain why each option is right or wrong.",
-      "Memorize the option letter only."
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Quick Review",
+    "question": "What is a reliable way to use a missed practice question?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Assume it appeared on the actual exam."
+      },
+      {
+        "id": "B",
+        "text": "Ignore the explanation."
+      },
+      {
+        "id": "C",
+        "text": "Review the concept and explain why each option is right or wrong."
+      },
+      {
+        "id": "D",
+        "text": "Memorize the option letter only."
+      }
     ],
-    "answer": 2,
+    "correct_answers": [
+      "C"
+    ],
     "explanation": "Concept review and distractor analysis build transfer beyond memorized choices.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "quick-review",
     "tags": [
       "Review",
       "Quick Review"
@@ -1621,17 +3241,35 @@
   },
   {
     "id": "exam-readiness-q01",
-    "section_id": "exam-readiness",
-    "type": "multiple_choice",
-    "prompt": "Which source should be checked for current official AZ-900 skill objectives?",
-    "choices": [
-      "An old saved screenshot",
-      "Microsoft Learn AZ-900 study guide",
-      "A third-party course outline only",
-      "A social media post"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Getting Ready for the AZ-900 Exam",
+    "question": "Which source should be checked for current official AZ-900 skill objectives?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "An old saved screenshot"
+      },
+      {
+        "id": "B",
+        "text": "Microsoft Learn AZ-900 study guide"
+      },
+      {
+        "id": "C",
+        "text": "A third-party course outline only"
+      },
+      {
+        "id": "D",
+        "text": "A social media post"
+      }
     ],
-    "answer": 1,
+    "correct_answers": [
+      "B"
+    ],
     "explanation": "Microsoft Learn publishes the official study guide and updates.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "exam-readiness",
     "tags": [
       "Exam readiness",
       "Getting Ready for the AZ-900 Exam"
@@ -1639,17 +3277,35 @@
   },
   {
     "id": "exam-readiness-q02",
-    "section_id": "exam-readiness",
-    "type": "multiple_choice",
-    "prompt": "What is a practice score best used for?",
-    "choices": [
-      "Finding knowledge gaps and pacing issues",
-      "Guaranteeing a certification result",
-      "Predicting the exact exam questions",
-      "Replacing official registration details"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Getting Ready for the AZ-900 Exam",
+    "question": "What is a practice score best used for?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Finding knowledge gaps and pacing issues"
+      },
+      {
+        "id": "B",
+        "text": "Guaranteeing a certification result"
+      },
+      {
+        "id": "C",
+        "text": "Predicting the exact exam questions"
+      },
+      {
+        "id": "D",
+        "text": "Replacing official registration details"
+      }
     ],
-    "answer": 0,
+    "correct_answers": [
+      "A"
+    ],
     "explanation": "Practice results can guide review but cannot guarantee an exam outcome.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "exam-readiness",
     "tags": [
       "Exam readiness",
       "Getting Ready for the AZ-900 Exam"
@@ -1657,17 +3313,35 @@
   },
   {
     "id": "exam-readiness-q03",
-    "section_id": "exam-readiness",
-    "type": "multiple_choice",
-    "prompt": "Where should candidates verify current exam scheduling and accommodations?",
-    "choices": [
-      "The Fieldnotes mock score panel",
-      "An Azure resource group",
-      "The pricing calculator",
-      "Microsoft certification resources and exam-provider instructions"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Getting Ready for the AZ-900 Exam",
+    "question": "Where should candidates verify current exam scheduling and accommodations?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "The Fieldnotes mock score panel"
+      },
+      {
+        "id": "B",
+        "text": "An Azure resource group"
+      },
+      {
+        "id": "C",
+        "text": "The pricing calculator"
+      },
+      {
+        "id": "D",
+        "text": "Microsoft certification resources and exam-provider instructions"
+      }
     ],
-    "answer": 3,
+    "correct_answers": [
+      "D"
+    ],
     "explanation": "Official certification and exam-provider pages provide current logistics.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "exam-readiness",
     "tags": [
       "Exam readiness",
       "Getting Ready for the AZ-900 Exam"
@@ -1675,17 +3349,35 @@
   },
   {
     "id": "exam-readiness-q04",
-    "section_id": "exam-readiness",
-    "type": "multiple_choice",
-    "prompt": "What can the Microsoft exam sandbox help a candidate understand?",
-    "choices": [
-      "Azure VM pricing",
-      "How to configure their own subscription",
-      "The exam interface and interaction style",
-      "The exact future exam questions"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Getting Ready for the AZ-900 Exam",
+    "question": "What can the Microsoft exam sandbox help a candidate understand?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Azure VM pricing"
+      },
+      {
+        "id": "B",
+        "text": "How to configure their own subscription"
+      },
+      {
+        "id": "C",
+        "text": "The exam interface and interaction style"
+      },
+      {
+        "id": "D",
+        "text": "The exact future exam questions"
+      }
     ],
-    "answer": 2,
+    "correct_answers": [
+      "C"
+    ],
     "explanation": "The sandbox demonstrates the exam environment, not the live question set.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "exam-readiness",
     "tags": [
       "Exam readiness",
       "Getting Ready for the AZ-900 Exam"
@@ -1693,17 +3385,35 @@
   },
   {
     "id": "exam-readiness-q05",
-    "section_id": "exam-readiness",
-    "type": "multiple_choice",
-    "prompt": "A candidate repeatedly misses storage questions. What is a useful next step?",
-    "choices": [
-      "Buy a cloud subscription immediately.",
-      "Review the storage lessons and retest with different practice items.",
-      "Repeat only the same question until memorized.",
-      "Skip all storage objectives."
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Getting Ready for the AZ-900 Exam",
+    "question": "A candidate repeatedly misses storage questions. What is a useful next step?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Buy a cloud subscription immediately."
+      },
+      {
+        "id": "B",
+        "text": "Review the storage lessons and retest with different practice items."
+      },
+      {
+        "id": "C",
+        "text": "Repeat only the same question until memorized."
+      },
+      {
+        "id": "D",
+        "text": "Skip all storage objectives."
+      }
     ],
-    "answer": 1,
+    "correct_answers": [
+      "B"
+    ],
     "explanation": "Targeted concept review followed by fresh retrieval checks is more useful.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "exam-readiness",
     "tags": [
       "Exam readiness",
       "Getting Ready for the AZ-900 Exam"
@@ -1711,17 +3421,35 @@
   },
   {
     "id": "practice-test-q01",
-    "section_id": "practice-test",
-    "type": "multiple_choice",
-    "prompt": "Are Fieldnotes AZ-900 practice questions actual Microsoft exam questions?",
-    "choices": [
-      "No; they are original independent practice material.",
-      "Yes; they are copied from live exam forms.",
-      "Yes; Microsoft approved each item.",
-      "They are Udemy course transcripts."
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "AZ-900 Practice Test",
+    "question": "Are Fieldnotes AZ-900 practice questions actual Microsoft exam questions?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "No; they are original independent practice material."
+      },
+      {
+        "id": "B",
+        "text": "Yes; they are copied from live exam forms."
+      },
+      {
+        "id": "C",
+        "text": "Yes; Microsoft approved each item."
+      },
+      {
+        "id": "D",
+        "text": "They are Udemy course transcripts."
+      }
     ],
-    "answer": 0,
+    "correct_answers": [
+      "A"
+    ],
     "explanation": "The bank is original Fieldnotes practice material and is not actual exam content.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "practice-test",
     "tags": [
       "Practice assessment",
       "AZ-900 Practice Test"
@@ -1729,17 +3457,35 @@
   },
   {
     "id": "practice-test-q02",
-    "section_id": "practice-test",
-    "type": "multiple_choice",
-    "prompt": "How is a practice percentage calculated in this mock?",
-    "choices": [
-      "Skipped answers divided by elapsed minutes",
-      "Correct answers plus skipped answers",
-      "Time remaining divided by section count",
-      "Correct answers divided by the number of questions in the attempt"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "AZ-900 Practice Test",
+    "question": "How is a practice percentage calculated in this mock?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Skipped answers divided by elapsed minutes"
+      },
+      {
+        "id": "B",
+        "text": "Correct answers plus skipped answers"
+      },
+      {
+        "id": "C",
+        "text": "Time remaining divided by section count"
+      },
+      {
+        "id": "D",
+        "text": "Correct answers divided by the number of questions in the attempt"
+      }
     ],
-    "answer": 3,
+    "correct_answers": [
+      "D"
+    ],
     "explanation": "The score uses correct responses over the full selected question count.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "practice-test",
     "tags": [
       "Practice assessment",
       "AZ-900 Practice Test"
@@ -1747,17 +3493,35 @@
   },
   {
     "id": "practice-test-q03",
-    "section_id": "practice-test",
-    "type": "multiple_choice",
-    "prompt": "What should happen to an unanswered question at submission?",
-    "choices": [
-      "It is removed from the denominator.",
-      "It changes the exam duration.",
-      "It is counted as skipped and shown for review.",
-      "It is silently marked correct."
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "AZ-900 Practice Test",
+    "question": "What should happen to an unanswered question at submission?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "It is removed from the denominator."
+      },
+      {
+        "id": "B",
+        "text": "It changes the exam duration."
+      },
+      {
+        "id": "C",
+        "text": "It is counted as skipped and shown for review."
+      },
+      {
+        "id": "D",
+        "text": "It is silently marked correct."
+      }
     ],
-    "answer": 2,
+    "correct_answers": [
+      "C"
+    ],
     "explanation": "Skipped items remain visible and count as unanswered in the result review.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "practice-test",
     "tags": [
       "Practice assessment",
       "AZ-900 Practice Test"
@@ -1765,17 +3529,35 @@
   },
   {
     "id": "practice-test-q04",
-    "section_id": "practice-test",
-    "type": "multiple_choice",
-    "prompt": "How should recommended revision topics be generated?",
-    "choices": [
-      "From Azure resource usage",
-      "From incorrect and skipped questions’ section/topic tags",
-      "From the learner’s name",
-      "From the selected timer duration alone"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "AZ-900 Practice Test",
+    "question": "How should recommended revision topics be generated?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "From Azure resource usage"
+      },
+      {
+        "id": "B",
+        "text": "From incorrect and skipped questions’ section/topic tags"
+      },
+      {
+        "id": "C",
+        "text": "From the learner’s name"
+      },
+      {
+        "id": "D",
+        "text": "From the selected timer duration alone"
+      }
     ],
-    "answer": 1,
+    "correct_answers": [
+      "B"
+    ],
     "explanation": "Review recommendations should point to the concepts represented by missed items.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "practice-test",
     "tags": [
       "Practice assessment",
       "AZ-900 Practice Test"
@@ -1783,20 +3565,76 @@
   },
   {
     "id": "practice-test-q05",
-    "section_id": "practice-test",
-    "type": "multiple_choice",
-    "prompt": "What does a configurable mock exam allow the learner to choose?",
-    "choices": [
-      "Question count and time limit for a practice attempt",
-      "The official exam outcome",
-      "Microsoft certification price",
-      "The public IP address of a VM"
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "AZ-900 Practice Test",
+    "question": "What does a configurable mock exam allow the learner to choose?",
+    "question_type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Question count and time limit for a practice attempt"
+      },
+      {
+        "id": "B",
+        "text": "The official exam outcome"
+      },
+      {
+        "id": "C",
+        "text": "Microsoft certification price"
+      },
+      {
+        "id": "D",
+        "text": "The public IP address of a VM"
+      }
     ],
-    "answer": 0,
+    "correct_answers": [
+      "A"
+    ],
     "explanation": "The mock allows local configuration of attempt length and question count.",
+    "difficulty": "medium",
+    "marks": 1,
+    "section_id": "practice-test",
     "tags": [
       "Practice assessment",
       "AZ-900 Practice Test"
+    ]
+  },
+  {
+    "id": "az900-cloud-benefits-multi-001",
+    "department": "Microsoft Azure / AZ-900",
+    "topic": "Cloud concepts",
+    "question": "Which are common benefits of cloud computing?",
+    "question_type": "multiple",
+    "options": [
+      {
+        "id": "A",
+        "text": "On-demand resource provisioning"
+      },
+      {
+        "id": "B",
+        "text": "Consumption-based pricing"
+      },
+      {
+        "id": "C",
+        "text": "Removing every security responsibility from the customer"
+      },
+      {
+        "id": "D",
+        "text": "Elastic scaling of resources"
+      }
+    ],
+    "correct_answers": [
+      "A",
+      "B",
+      "D"
+    ],
+    "explanation": "Cloud platforms commonly provide on-demand provisioning, metered pricing, and elasticity. Customers still share responsibility for security.",
+    "difficulty": "medium",
+    "marks": 2,
+    "section_id": "az900-introduction",
+    "tags": [
+      "Cloud concepts",
+      "AZ-900 Certification Introduction"
     ]
   }
 ]

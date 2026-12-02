@@ -12,7 +12,8 @@ def test_az900_json_has_twenty_sections_forty_lessons_and_one_hundred_questions(
     questions = get_questions()
     assert len(course.sections) == 20
     assert sum(len(section.lessons) for section in course.sections) == 40
-    assert len(questions) == 100
+    assert len(questions) == 101
+    assert all(question.department and question.topic and question.question and question.question_type in {"single", "multiple"} for question in questions)
     assert all(len(section.objectives) and len(section.terminology) and len(section.revision_notes) for section in course.sections)
     assert {question.section_id for question in questions} == {section.id for section in course.sections}
 
@@ -27,8 +28,11 @@ def test_az900_api_serves_course_section_and_filtered_original_questions() -> No
     assert len(section_data['lessons']) == 2
 
     section_questions = questions_endpoint(section_id)
-    assert len(section_questions) == 5
-    assert all(len(item.choices) == 4 for item in section_questions)
+    assert len(section_questions) == 6
+    assert all(len(item.options) == 4 for item in section_questions)
+    public_items = [item.model_dump() for item in section_questions]
+    assert all("correct_answers" not in item and "explanation" not in item for item in public_items)
+    assert "/api/azure/az-900/tests/submit" in app.openapi()["paths"]
     paths = set(app.openapi()['paths'])
     assert '/api/azure/az-900/course' in paths
     assert '/api/azure/az-900/sections/{section_id}' in paths

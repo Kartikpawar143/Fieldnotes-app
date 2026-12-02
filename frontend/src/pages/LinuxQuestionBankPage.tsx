@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowLeft, ChevronRight, LoaderCircle, Search, X } from 'lucide-react'
 import { LinuxLayout } from '../components/linux/LinuxLayout'
+import { QuestionBookmarkButton } from '../components/QuestionBookmarkButton'
 import { getLinuxQuestions, getLinuxTopics, searchLinuxQuestions } from '../lib/api'
 import type { Difficulty, LinuxQuestion, LinuxTopic } from '../types/linux'
 import type { Navigate } from '../lib/navigation'
@@ -12,9 +13,13 @@ function DifficultyBadge({ level }: { level: Difficulty }) {
 }
 
 function QuestionRow({ question, navigate }: { question: LinuxQuestion; navigate: Navigate }) {
-  return <button className="question-row" type="button" onClick={() => navigate(`/linux/questions/${encodeURIComponent(question.slug)}`)}>
-    <div className="question-row-main"><div className="question-row-meta"><span>{question.topic}</span><span className="meta-divider">/</span><span>{question.experience_level}</span></div><h3>{question.question}</h3><p>{question.short_answer}</p></div><div className="question-row-end"><DifficultyBadge level={question.difficulty} /><ChevronRight size={17} /></div>
-  </button>
+  const href = `/linux/questions/${encodeURIComponent(question.slug)}`
+  return <div className="question-row-with-bookmark">
+    <button className="question-row" type="button" onClick={() => navigate(href)}>
+      <div className="question-row-main"><div className="question-row-meta"><span>{question.topic}</span><span className="meta-divider">/</span><span>{question.experience_level}</span></div><h3>{question.question}</h3><p>{question.short_answer}</p></div><div className="question-row-end"><DifficultyBadge level={question.difficulty} /><ChevronRight size={17} /></div>
+    </button>
+    <QuestionBookmarkButton department="linux" questionId={question.id} question={question.question} topic={question.topic} href={href} compact />
+  </div>
 }
 
 export function LinuxQuestionBankPage({ navigate, topicFilter }: { navigate: Navigate; topicFilter?: string }) {

@@ -5,6 +5,7 @@ import type { Az900Section } from '../../types/azure'
 import type { Navigate } from '../../lib/navigation'
 import { AzureTopNavigation } from './AzureTopNavigation'
 import { Brand } from '../Brand'
+import { WorkspaceNavigation, workspaceIcons, type WorkspaceGroup } from '../WorkspaceNavigation'
 
 export function AzureLayout({ children, sections, activeSectionId, navigate, openSection, openOverview, openExam }: {
   children: ReactNode
@@ -25,8 +26,15 @@ export function AzureLayout({ children, sections, activeSectionId, navigate, ope
 
   const home = () => { setMenuOpen(false); navigate('/') }
   const overview = () => { setMenuOpen(false); openOverview() }
+  const groups: WorkspaceGroup[] = [
+    { id: 'az900-learning', label: 'AZ-900 CERTIFICATION', items: [
+      { id: 'overview', label: 'Course overview', icon: workspaceIcons.BookOpen, active: !activeSectionId, onSelect: overview },
+      { id: 'practice-exam', label: 'Timed practice exam', icon: workspaceIcons.BriefcaseBusiness, onSelect: openExam },
+    ] },
+    { id: 'course-sections', label: 'COURSE SECTIONS', items: sections.map((section) => ({ id: `section-${section.id}`, label: section.title, icon: workspaceIcons.Layers3, count: section.number, active: activeSectionId === section.id, onSelect: () => openSection(section) })) },
+  ]
 
-  return <div className="learn-app"><header className="learn-header">
+  return <WorkspaceNavigation department="AZ-900" subtitle="MICROSOFT AZURE FUNDAMENTALS" navigate={navigate} groups={groups} visualPath="/azure/visual-learning" questionsPath="/azure/questions" practiceAction={openExam}><div className="learn-app"><header className="learn-header">
     <Brand variant="learn" onClick={home} />
     <div className="learn-header-label"><span className="header-status-dot" /> TECHNICAL INTERVIEW PREP</div>
     <button className="learn-home-link" onClick={home}><ArrowLeft size={14} /> Home</button>
@@ -44,5 +52,5 @@ export function AzureLayout({ children, sections, activeSectionId, navigate, ope
     </aside>
     <main className="learn-main azure-admin-main"><AzureTopNavigation active="az900" navigate={(path) => { setMenuOpen(false); navigate(path) }} />{children}</main>
   </div>
-  </div>
+  </div></WorkspaceNavigation>
 }

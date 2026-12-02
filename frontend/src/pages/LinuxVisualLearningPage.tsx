@@ -11,7 +11,7 @@ import type { LinuxQuestion, LinuxTopic } from '../types/linux'
 
 const NODE_W = 142
 const NODE_H = 64
-type TimelineController = { add: (targets: string | Element | Element[], parameters: Record<string, unknown>, position?: number | string) => TimelineController; call: (callback: () => void, position?: number | string) => TimelineController; play: () => TimelineController; pause: () => TimelineController; restart: () => TimelineController; reset: () => TimelineController; cancel: () => TimelineController }
+type TimelineController = ReturnType<typeof createTimeline>
 
 function edgePath(from: {x:number;y:number}, to: {x:number;y:number}) {
   const dx = to.x + NODE_W / 2 - (from.x + NODE_W / 2)

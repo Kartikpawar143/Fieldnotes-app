@@ -1,0 +1,65 @@
+FIELDNOTES CODEX SKILLS AND TOOLS — INSTALLATION HANDOFF
+========================================================
+
+GOAL
+Install the Codex skills, developer references, and MotionSites MCP connection listed below in the user's Codex environment. This file is an instruction brief for an AI that can inspect and configure the target computer.
+
+IMPORTANT CLASSIFICATION
+Not every GitHub repository below is a Codex skill. First inspect each repository's README and find all SKILL.md files. Install folders that contain a valid SKILL.md as Codex skills. Treat programming libraries, component collections, and model-training software as reference repositories or project dependencies instead of copying them into the Codex skills directory. Do not install project dependencies globally or change any application unless the user separately asks.
+
+INSTALLATION PROCESS
+1. Determine the target operating system and Codex home directory. Use CODEX_HOME when it is set. Otherwise, use the normal Codex home directory (typically %USERPROFILE%\.codex on Windows or ~/.codex on macOS/Linux).
+2. Install user-level skills under %CODEX_HOME%\skills (or ~/.codex/skills when CODEX_HOME is unset). Keep each skill in its own directory and preserve its complete folder, including any supporting files it references.
+3. Prefer the Codex skill installer if available. Otherwise, clone or download the repositories to a temporary location, inspect them, and copy only the individual skill folders containing SKILL.md into the Codex skills directory. Do not copy an entire library repository into the skills directory unless it is itself structured as a skill and includes the required instructions.
+4. Read each installed SKILL.md and follow its setup instructions. Do not run an unfamiliar install script without first inspecting it. Avoid overwriting existing skills; compare folders and merge only when safe.
+5. Configure the MotionSites MCP connection with the Codex MCP command shown below. Verify the registered server and explain if a restart or sign-in is required.
+6. Report which skill folders were installed, which repositories were treated as libraries/references, the MCP connection status, and any items blocked by permissions or network access.
+
+REQUESTED REPOSITORIES AND PURPOSES
+
+1. Hallmark — website design skill/reference.
+   https://github.com/Nutlope/hallmark
+
+2. Emil Kowalski skills — design engineering and animation guidance. Inspect the repository for its individual skill folders.
+   https://github.com/emilkowalski/skills
+
+3. React Bits — React components and visual effects. Inspect for any Codex skill folder; otherwise retain as a component/reference library and do not install it globally.
+   https://github.com/DavidHDev/react-bits
+
+4. UI UX Pro Max — UI/UX design guidance. Inspect and install its Codex skill folder(s), if present.
+   https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+
+5. Make Interfaces Feel Better — frontend design engineering and interaction polish. Inspect and install its Codex skill folder(s), if present.
+   https://github.com/jakubkrehel/make-interfaces-feel-better
+
+6. Unsloth — language-model fine-tuning software, not presumed to be a Codex skill. Do not install Python packages or change projects as part of this skills setup; keep as a reference unless the user separately requests software installation.
+   https://github.com/unslothai/unsloth
+
+7. Watermelon Platform — React UI components and platform resources. Inspect for a Codex skill folder; otherwise keep as a component/reference library.
+   https://github.com/WatermelonCorp/watermelon-platform
+
+8. Three.js — JavaScript 3D graphics library, not a Codex skill by itself. Keep as a reference; add it to a project only when specifically needed.
+   https://github.com/mrdoob/three.js
+
+9. GSAP — JavaScript animation library, not a Codex skill by itself. Keep as a reference; add it to a project only when specifically needed.
+   https://github.com/greensock/GSAP
+
+10. Lenis — smooth-scrolling library, not a Codex skill by itself. Keep as a reference; add it to a project only when specifically needed.
+    https://github.com/darkroomengineering/lenis
+
+11. Unslop — writing-style and prose-review skill/reference. Inspect and install its Codex skill folder(s), if present.
+    https://github.com/theclaymethod/unslop
+
+MOTIONSITES MCP
+Register the MotionSites MCP server in Codex using:
+
+    codex mcp add motionsites --url https://studio.motionsites.ai/api/mcp
+
+Then verify with:
+
+    codex mcp list
+
+If this Codex version uses a different MCP configuration command, use its documented equivalent and report the exact change. Do not ask the user to repeat the endpoint; it is supplied above.
+
+FINAL CHECK
+After installation, confirm that Codex can discover the installed skills (a restart may be needed). Keep skill installation separate from installing libraries into application projects. Report the exact skill names found in each repository rather than assuming a repository name equals a skill name.

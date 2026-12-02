@@ -44,9 +44,8 @@ test('diagram node references and quizzes reuse the AZ-900 question bank', () =>
   const nodeQuestions = helpers.getNodeQuestions(diagram, diagram.nodes[0].id, questions)
   assert.deepEqual(quiz.map((question) => question.id), diagram.quiz_question_ids)
   assert.deepEqual(nodeQuestions.map((question) => question.id), diagram.nodes[0].question_ids)
-  const answered = Object.fromEntries(quiz.map((question) => [`${diagram.id}:${question.id}`, question.answer]))
-  assert.equal(helpers.scoreAz900VisualQuiz(diagram, questions, answered), quiz.length)
-  assert.equal(helpers.scoreAz900VisualQuiz(diagram, questions, {}), 0)
+  assert.ok(quiz.every((question) => question.options.length > 1 && ['single', 'multiple'].includes(question.question_type)))
+  assert.ok(quiz.every((question) => Array.isArray(question.correct_answers)))
 })
 
 test('Azure visual learning is part of administration and keeps diagram interaction controls', async () => {
@@ -54,7 +53,7 @@ test('Azure visual learning is part of administration and keeps diagram interact
     readFile(new URL('../src/App.tsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/pages/AzureVisualLearningPage.tsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/components/azure/AzureAdministrationLayout.tsx', import.meta.url), 'utf8'),
-    readFile(new URL('../src/pages/HomePage.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('../src/pages/FieldnotesHomePage.tsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/components/azure/AzureLayout.tsx', import.meta.url), 'utf8'),
   ])
   assert.ok(app.includes("pathname === '/azure/visual-learning'"))
@@ -71,12 +70,11 @@ test('Azure visual learning is part of administration and keeps diagram interact
 })
 
 test('homepage presents Linux, AWS, Azure administration, and AZ-900 learning pathways', async () => {
-  const home = await readFile(new URL('../src/pages/HomePage.tsx', import.meta.url), 'utf8')
-  const department = await readFile(new URL('../src/components/DepartmentCard.tsx', import.meta.url), 'utf8')
-  for (const link of ['href="/linux"', 'href="/aws"', 'href="/azure/az-900"', 'href="/azure"', 'href="/azure/visual-learning"']) assert.ok(home.includes(link))
-  assert.ok(home.includes('Linux administration &amp; technical interviews'))
-  assert.ok(home.includes('Microsoft Azure Fundamentals'))
-  assert.ok(home.includes('Azure operations &amp; interviews'))
-  assert.ok(department.includes("department.id === 'aws' ? '/aws'"))
-  assert.ok(department.includes('COMING SOON'))
+  const [home, visual] = await Promise.all([
+    readFile(new URL('../src/pages/FieldnotesHomePage.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('../src/pages/HomeVisualShowcase.tsx', import.meta.url), 'utf8'),
+  ])
+  for (const link of ["href: '/linux'", "href: '/aws'", "href: '/azure/az-900'", "href: '/azure'"]) assert.ok(home.includes(link))
+  for (const title of ['Linux administration and interview preparation', 'AWS Cloud architecture and operations', 'Microsoft Azure Fundamentals', 'Azure administration and technical interviews']) assert.ok(home.includes(title))
+  for (const route of ["linux: '/linux/visual-learning'", "aws: '/aws/visual-learning'", "azure: '/azure/visual-learning'"]) assert.ok(visual.includes(route))
 })

@@ -9,6 +9,7 @@ from app.routes.azure import router as azure_router
 from app.routes.azure_admin import router as azure_admin_router
 from app.routes.azure_visual import router as azure_visual_router
 from app.routes.aws import router as aws_router
+from app.routes.department_tests import router as department_tests_router
 
 app = FastAPI(
     title="Fieldnotes API",
@@ -19,7 +20,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
-    allow_methods=["GET"],
+    allow_methods=["GET", "POST"],
     allow_headers=["Accept", "Content-Type"],
 )
 
@@ -31,3 +32,4 @@ app.include_router(azure_router, prefix="/api")
 app.include_router(azure_admin_router, prefix="/api")
 app.include_router(azure_visual_router, prefix="/api")
 app.include_router(aws_router, prefix="/api")
+app.include_router(department_tests_router, prefix="/api")

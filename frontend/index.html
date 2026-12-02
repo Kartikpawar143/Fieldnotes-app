@@ -14,6 +14,13 @@
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:image" content="/images/fieldnotes-logo.svg" />
     <title>Fieldnotes — Technical Interview Preparation</title>
+    <style>
+      .boot-screen{min-height:100vh;display:grid;place-items:center;background:#090b0e;color:#dce7eb;font:500 14px/1.5 system-ui,sans-serif}
+      .boot-screen-inner{display:flex;align-items:center;gap:12px}
+      .boot-mark{width:22px;height:22px;border:1px solid #52717b;border-radius:50%;border-top-color:#9bdce8;animation:boot-spin 1s linear infinite}
+      @keyframes boot-spin{to{transform:rotate(360deg)}}
+      @media(prefers-reduced-motion:reduce){.boot-mark{animation:none;border-color:#9bdce8}}
+    </style>
   </head>
-  <body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
+  <body><div id="root"><main class="boot-screen" role="status" aria-live="polite"><div class="boot-screen-inner"><span class="boot-mark" aria-hidden="true"></span><span>Opening Fieldnotes…</span></div></main></div><script type="module" src="/src/main.tsx"></script></body>
 </html>
