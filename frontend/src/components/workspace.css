@@ -19,8 +19,12 @@
   background: #0b0f13;
 }
 .workspace-mark,.workspace-mobile-brand { display: grid; width: 42px; height: 42px; place-items: center; color: #a8dce8; }
-.workspace-mark { border: 1px solid #34454d; text-decoration: none; }
-.workspace-mark:hover { border-color: #6f9aa5; background: #111a1f; }
+.workspace-mark { text-decoration: none; }
+.workspace-mark:hover .workspace-brand-mark,.workspace-mobile-brand:hover .workspace-brand-mark { border-color: #6f9aa5; background: #111a1f; }
+.workspace-brand-mark { display: grid; width: 34px; height: 34px; grid-template-columns: repeat(3,1fr); align-items: end; gap: 3px; padding: 5px; border: 1px solid #34454d; transition: border-color .16s ease, background-color .16s ease; }
+.workspace-brand-mark i { display: block; height: 8px; background: #a8dce8; }
+.workspace-brand-mark i:nth-child(2) { height: 14px; opacity: .72; }
+.workspace-brand-mark i:nth-child(3) { height: 19px; opacity: .5; }
 .workspace-mobile-brand,.workspace-mobile-toggle { display: none; }
 .workspace-rail-divider { width: 30px; height: 1px; margin: 17px 0 12px; background: #27333b; }
 .workspace-rail-links,.workspace-rail-bottom { display: grid; width: 100%; justify-items: center; gap: 6px; }
@@ -32,8 +36,7 @@
 .workspace-rail-link:hover::after,.workspace-rail-link:focus-visible::after { transform: translate(0,-50%); opacity: 1; }
 .workspace-sidebar { position: fixed; z-index: 35; inset: 0 auto 0 var(--workspace-rail-width); display: flex; width: var(--workspace-sidebar-width); flex-direction: column; border-right: 1px solid #202a31; background: #0e1216; transition: transform .22s ease, opacity .18s ease, width .22s ease; }
 .workspace-sidebar-brand { display: flex; align-items: center; gap: 11px; min-height: 76px; padding: 15px 18px; border-bottom: 1px solid #202a31; }
-.workspace-sidebar-mark { display: grid; width: 34px; height: 34px; flex: none; place-items: center; border: 1px solid #34454d; color: #a8dce8; }
-.workspace-sidebar-brand>span:last-child { display: grid; min-width: 0; gap: 4px; }
+.workspace-sidebar-brand>span { display: grid; min-width: 0; gap: 4px; }
 .workspace-sidebar-brand b { color: #e5ecef; font: 600 17px/1 var(--heading); letter-spacing: -.4px; }
 .workspace-sidebar-brand b span { color: #a8dce8; }
 .workspace-sidebar-brand small { overflow: hidden; color: #82919a; font: 9px/1.2 var(--mono); letter-spacing: .7px; text-overflow: ellipsis; white-space: nowrap; }

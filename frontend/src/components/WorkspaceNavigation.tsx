@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
-import { BookMarked, BookOpen, Bookmark, BriefcaseBusiness, ChevronDown, ChevronRight, ClipboardCheck, Cloud, Command, Home, Layers3, LayoutGrid, Menu, Network, PanelLeftClose, PanelLeftOpen, Search, Server, Settings, Shield, ShieldAlert, Waypoints, X } from 'lucide-react'
+import { BookMarked, BookOpen, Bookmark, BriefcaseBusiness, ChevronDown, ChevronRight, ClipboardCheck, Cloud, Command, Home, Layers3, LayoutGrid, Menu, Network, PanelLeftClose, PanelLeftOpen, Search, Server, Settings, Shield, ShieldAlert, X } from 'lucide-react'
 import type { Navigate } from '../lib/navigation'
 import './workspace.css'
 
@@ -119,8 +119,8 @@ export function WorkspaceNavigation({ department, subtitle, navigate, groups, ch
 
   return <div className={`workspace-shell${collapsed ? ' is-collapsed' : ''}${sidebarOpen ? ' is-sidebar-open' : ''}`}>
     <nav className="workspace-rail" aria-label="Workspace shortcuts">
-      <a className="workspace-mark" href="/" aria-label="Fieldnotes home" onClick={(event) => { event.preventDefault(); go('/') }}><Waypoints size={22} strokeWidth={1.7} /></a>
-      <button className="workspace-mobile-brand" type="button" onClick={() => go('/')} aria-label="Fieldnotes home"><Waypoints size={21} /></button>
+      <a className="workspace-mark" href="/" aria-label="Fieldnotes home" onClick={(event) => { event.preventDefault(); go('/') }}><FieldnotesBrandMark /></a>
+      <button className="workspace-mobile-brand" type="button" onClick={() => go('/')} aria-label="Fieldnotes home"><FieldnotesBrandMark /></button>
       <button className="workspace-mobile-toggle" type="button" aria-label={sidebarOpen ? 'Close workspace navigation' : 'Open workspace navigation'} aria-expanded={sidebarOpen} onClick={() => setSidebarOpen((value) => !value)}>{sidebarOpen ? <X size={20} /> : <Menu size={20} />}</button>
       <div className="workspace-rail-divider" />
       <div className="workspace-rail-links">{iconItems.map(({ id, label, icon: Icon, href, action, active, expandable, expanded }) => <button key={id} type="button" className={`workspace-rail-link${active ? ' is-active' : ''}`} aria-label={label} aria-current={active && !expandable ? 'page' : undefined} aria-expanded={expandable ? expanded ?? active : undefined} aria-controls={expandable ? 'workspace-sidebar' : undefined} data-tooltip={label} onClick={() => href ? go(href) : action?.()}><Icon size={19} strokeWidth={1.8} /></button>)}</div>
@@ -132,7 +132,7 @@ export function WorkspaceNavigation({ department, subtitle, navigate, groups, ch
     </nav>
     {sidebarOpen && <button className="workspace-scrim" aria-label="Close workspace navigation" onClick={() => setSidebarOpen(false)} />}
     <aside id="workspace-sidebar" className="workspace-sidebar" aria-label={`${department} learning navigation`}>
-      <div className="workspace-sidebar-brand"><span className="workspace-sidebar-mark"><Waypoints size={19} /></span><span><b>fieldnotes<span>.</span></b><small>{subtitle}</small></span></div>
+      <div className="workspace-sidebar-brand"><span><b>fieldnotes<span>.</span></b><small>{subtitle}</small></span></div>
       <div className="workspace-sidebar-scroll">{displayedGroups.map((group) => {
         const expanded = openGroups[group.id] ?? true
         return <section className="workspace-nav-group" key={group.id}>
@@ -150,3 +150,7 @@ export function WorkspaceNavigation({ department, subtitle, navigate, groups, ch
 }
 
 export const workspaceIcons = { BookMarked, BookOpen, BriefcaseBusiness, Command, Layers3, Network, Search, ShieldAlert }
+
+function FieldnotesBrandMark() {
+  return <span className="workspace-brand-mark" aria-hidden="true"><i /><i /><i /></span>
+}

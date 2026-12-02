@@ -385,12 +385,14 @@
   .home-platform { --fn-anchor-offset: 82px; --fn-header-height: 65px; }
   .home-platform .fn-header-inner { min-height: 64px; }
   .home-platform .fn-menu-toggle { display: flex; }
-  .home-platform .fn-nav { position: absolute; top: 100%; right: 0; left: 0; display: none; padding: var(--space-sm) var(--fn-gutter) var(--space-md); border-bottom: 1px solid var(--color-rule-2); background: var(--color-paper); color: var(--color-ink); }
+  .home-platform .fn-nav { position: fixed; z-index: 301; top: var(--fn-header-height); right: 0; left: 0; display: none; width: 100%; max-height: calc(100dvh - var(--fn-header-height)); overflow-y: auto; padding: 12px var(--fn-gutter) 24px; border-bottom: 1px solid var(--color-rule); background: rgba(8,9,13,.98); box-shadow: 0 24px 48px rgba(0,0,0,.42); color: var(--color-ink); counter-reset: mobile-nav; }
   .home-platform .fn-nav.is-open { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
-  .home-platform .fn-nav > a { min-height: 48px; border-bottom: 1px solid var(--color-rule-2); }
+  .home-platform .fn-nav > a:not(.fn-nav-action) { min-height: 58px; gap: 16px; border-bottom: 1px solid var(--color-rule-2); color: var(--fn-ink-soft); font-size: 15px; }
+  .home-platform .fn-nav > a:not(.fn-nav-action)::before { counter-increment: mobile-nav; content: "0" counter(mobile-nav); color: var(--color-accent); font: 10px/1 var(--fn-mono); letter-spacing: .08em; }
+  .home-platform .fn-nav > a:not(.fn-nav-action):hover { color: var(--color-ink); }
   .home-platform .fn-nav > a:not(.fn-nav-action)::after { display: none; }
-  .home-platform .fn-nav > a[aria-current="location"] { background: rgba(151,213,226,.06); color: var(--color-accent); }
-  .home-platform .fn-nav > .fn-nav-action { justify-content: space-between; margin-top: var(--space-sm); padding-inline: var(--space-sm); border: 1px solid var(--fn-line-strong); }
+  .home-platform .fn-nav > a[aria-current="location"] { background: transparent; color: var(--color-accent); }
+  .home-platform .fn-nav > .fn-nav-action { min-height: 54px; justify-content: space-between; margin-top: 18px; padding-inline: 16px; border: 1px solid var(--fn-line-strong); background: rgba(151,213,226,.04); }
   .home-platform .fn-process { grid-template-columns: minmax(0, 1fr); align-items: stretch; gap: var(--space-xl); padding: 56px 0 56px clamp(16px, 6vw, 40px); }
   .home-platform .fn-process-list { margin-left: 0; }
   .home-platform .fn-process-step { grid-template-columns: 38px minmax(0, 1fr); }
