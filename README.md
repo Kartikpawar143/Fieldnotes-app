@@ -1,6 +1,6 @@
 # Fieldnotes — Technical Interview Preparation
 
-A dark, focused technical learning platform built with React, Vite, TypeScript, Tailwind CSS, Anime.js 4, and FastAPI. Department metadata and learning content are stored in JSON. Linux is the completed systems learning path; AWS Cloud is available at `/aws` with 14 topic guides and a question-library entry point; Azure administration is available at `/azure`, and the independent AZ-900 certification course is available separately at `/azure/az-900`. No database is used.
+A dark, focused technical learning platform built with React, Vite, TypeScript, Tailwind CSS, Anime.js 4, and FastAPI. Department metadata and learning content are stored in JSON. Linux is the completed systems learning path; AWS Cloud is available at `/aws` with 14 topic guides and a question-library entry point; Azure administration is available at `/azure`, and the independent AZ-900 certification course is available separately at `/azure/az-900`. No database is used. 
 
 ## Requirements
 
