@@ -93,7 +93,7 @@ export function DepartmentOverview({ department, eyebrow, title, description, le
       <div className="department-overview-section-heading"><div><span>01 / THE SUBJECT</span><h2>What you’ll learn</h2></div><small>{String(topics.length).padStart(2, '0')} TOPICS</small></div>
       <div className="department-overview-topic-list">{topics.map((topic, index) => <button className="department-overview-topic" key={topic.id} type="button" onClick={() => move(topic.path)}>
         <span className="department-overview-topic-number">{String(index + 1).padStart(2, '0')}</span>
-        <span className="department-overview-topic-copy"><b>{topic.name}</b><small>{topic.description}</small>{topic.levels?.length ? <em>{topic.levels.join(' · ')}</em> : null}</span>
+        <span className="department-overview-topic-copy"><b>{topic.name}</b><small>{topic.description}</small>{topic.levels?.length ? <em>{topic.levels.map((level, levelIndex) => <span key={level}>{levelIndex > 0 && <i aria-hidden="true">·</i>}{level}</span>)}</em> : null}</span>
         <span className="department-overview-topic-count"><b>{topic.questionCount}</b><small>QUESTIONS</small></span><ChevronRight className="department-overview-topic-arrow" size={16} />
       </button>)}</div>
     </section>
