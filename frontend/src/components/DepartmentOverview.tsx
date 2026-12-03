@@ -90,8 +90,8 @@ export function DepartmentOverview({ department, eyebrow, title, description, le
 
     <section className="department-overview-test" aria-labelledby="department-overview-test-title">
       <div className="department-overview-test-copy"><span>03 / CHECK YOUR UNDERSTANDING</span><h2 id="department-overview-test-title">Test your knowledge</h2><p>Take a timed short-answer exam using original questions from this department. Review reference answers when you finish.</p></div>
-      <div className="department-overview-test-count"><strong>{questionCount ?? '—'}</strong><span>QUESTIONS TO PRACTISE</span></div>
-      <button type="button" onClick={onStartTimedExam ?? (() => move(questionPath))}>{onStartTimedExam ? 'Start timed practice exam' : 'Open question practice'} <ArrowRight size={15} /></button>
+      <div className="department-overview-test-action"><div className="department-overview-test-count"><strong>{questionCount ?? '—'}</strong><span>QUESTIONS TO PRACTISE</span></div>
+        <button type="button" onClick={onStartTimedExam ?? (() => move(questionPath))}>{onStartTimedExam ? 'Start timed practice exam' : 'Open question practice'} <ArrowRight size={15} /></button></div>
     </section>
 
     <section className="department-overview-section department-overview-roadmap">
