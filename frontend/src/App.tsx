@@ -14,9 +14,31 @@ import { AwsVisualLearningPage } from './pages/AwsVisualLearningPage'
 import { AwsTroubleshootingPage } from './pages/AwsTroubleshootingPage'
 import { DepartmentTestsPage } from './pages/DepartmentTestsPage'
 import { BookmarksPage } from './pages/BookmarksPage'
+import { StartupLoader } from './components/StartupLoader'
+
+const STARTUP_SEEN_KEY = 'fieldnotes.startup-loader-seen.v1'
+
+function hasSeenStartupLoader() {
+  try { return window.sessionStorage.getItem(STARTUP_SEEN_KEY) === 'true' } catch { return false }
+}
 
 function App() {
+  const [startupState, setStartupState] = useState<'loading' | 'exiting' | 'ready'>(() => hasSeenStartupLoader() ? 'ready' : 'loading')
   const [route, setRoute] = useState(() => `${window.location.pathname}${window.location.search}`)
+
+  useEffect(() => {
+    if (hasSeenStartupLoader()) return
+    const exitTimer = window.setTimeout(() => setStartupState('exiting'), 2800)
+    const readyTimer = window.setTimeout(() => {
+      try { window.sessionStorage.setItem(STARTUP_SEEN_KEY, 'true') } catch { /* Keep the startup experience for this page load if storage is blocked. */ }
+      setStartupState('ready')
+    }, 3000)
+    return () => {
+      window.clearTimeout(exitTimer)
+      window.clearTimeout(readyTimer)
+    }
+  }, [])
+
   const navigate = useCallback((path: string) => {
     if (path === `${window.location.pathname}${window.location.search}`) return
     window.history.pushState({}, '', path)
@@ -111,6 +133,7 @@ function App() {
   }
   if (!page && pathname === '/') page = <HomePage />
   if (!page) page = <main className="route-not-found"><h1>That page isn’t here.</h1><a href="/linux">Return to Linux learning</a></main>
+  if (startupState !== 'ready') return <StartupLoader exiting={startupState === 'exiting'} />
   return page
 }
 
