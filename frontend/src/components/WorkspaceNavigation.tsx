@@ -37,18 +37,31 @@ export function WorkspaceNavigation({ department, subtitle, navigate, groups, ch
   })
   const [sidebarOpen, setSidebarOpen] = useState(() => window.location.pathname.startsWith('/bookmarks'))
   const [selectedRailSection, setSelectedRailSection] = useState<'departments' | 'visual' | 'practice' | null>(null)
+  const [mobilePicker, setMobilePicker] = useState<'departments' | 'visual' | null>(null)
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(() => Object.fromEntries(groups.map((group) => [group.id, true])))
   const sidebarScrollRef = useRef<HTMLDivElement>(null)
   const currentPath = `${window.location.pathname}${window.location.search}`
 
   useEffect(() => {
     setSelectedRailSection(null)
+    setMobilePicker(null)
   }, [currentPath])
 
   useEffect(() => {
-    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') setSidebarOpen(false) }
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSidebarOpen(false)
+        setMobilePicker(null)
+      }
+    }
     window.addEventListener('keydown', closeOnEscape)
     return () => window.removeEventListener('keydown', closeOnEscape)
+  }, [])
+
+  useEffect(() => {
+    const closePickerOnDesktop = () => { if (!window.matchMedia('(max-width: 820px)').matches) setMobilePicker(null) }
+    window.addEventListener('resize', closePickerOnDesktop)
+    return () => window.removeEventListener('resize', closePickerOnDesktop)
   }, [])
 
   const homeSection = (id: string) => {
@@ -57,6 +70,7 @@ export function WorkspaceNavigation({ department, subtitle, navigate, groups, ch
   }
   const go = (href: string) => {
     setSidebarOpen(false)
+    setMobilePicker(null)
     if (href.startsWith('/#')) { homeSection(href.slice(2)); return }
     const [path, hash] = href.split('#')
     navigate(path || window.location.pathname)
@@ -78,6 +92,14 @@ export function WorkspaceNavigation({ department, subtitle, navigate, groups, ch
       }))
     }
   }
+  const selectRailSection = (section: 'departments' | 'visual') => {
+    if (window.matchMedia('(max-width: 820px)').matches) {
+      setSidebarOpen(false)
+      setMobilePicker((current) => current === section ? null : section)
+      return
+    }
+    openRailSection(section)
+  }
   const openBookmarks = () => {
     setSelectedRailSection(null)
     setCollapsedPersisted(false)
@@ -90,8 +112,8 @@ export function WorkspaceNavigation({ department, subtitle, navigate, groups, ch
   const isDepartmentRoute = /^\/(linux|aws|azure)(?:\/|$)/.test(pathname) && !isVisualRoute
   const iconItems = [
     { id: 'home', label: 'Home', icon: Home, href: '/', mobileActive: pathname === '/' },
-    { id: 'departments', label: 'Departments', icon: LayoutGrid, action: () => openRailSection('departments'), active: railSectionSelected && selectedRailSection === 'departments', mobileActive: selectedRailSection ? selectedRailSection === 'departments' : isDepartmentRoute, expandable: true },
-    { id: 'visual', label: 'Visual learning', icon: Network, action: () => openRailSection('visual'), active: railSectionSelected ? selectedRailSection === 'visual' : Boolean(visualPath && pathname === visualPath), mobileActive: selectedRailSection ? selectedRailSection === 'visual' : isVisualRoute, expanded: selectedRailSection === 'visual', expandable: true },
+    { id: 'departments', label: 'Departments', icon: LayoutGrid, action: () => selectRailSection('departments'), active: railSectionSelected && selectedRailSection === 'departments', mobileActive: mobilePicker === 'departments' || (selectedRailSection ? selectedRailSection === 'departments' : isDepartmentRoute), expanded: mobilePicker === 'departments' || (selectedRailSection && selectedRailSection === 'departments'), expandable: true },
+    { id: 'visual', label: 'Visual learning', icon: Network, action: () => selectRailSection('visual'), active: railSectionSelected ? selectedRailSection === 'visual' : Boolean(visualPath && pathname === visualPath), mobileActive: mobilePicker === 'visual' || (selectedRailSection ? selectedRailSection === 'visual' : isVisualRoute), expanded: mobilePicker === 'visual' || selectedRailSection === 'visual', expandable: true },
     { id: 'test', label: 'MCQ Tests', mobileLabel: 'Tests', icon: ClipboardCheck, action: () => go('/tests'), active: !railSectionSelected && pathname.startsWith('/tests'), mobileActive: pathname.startsWith('/tests') },
     { id: 'bookmarks', label: 'Bookmarks', icon: Bookmark, action: openBookmarks, active: !railSectionSelected && pathname.startsWith('/bookmarks'), mobileActive: pathname.startsWith('/bookmarks') },
   ]
@@ -130,11 +152,23 @@ export function WorkspaceNavigation({ department, subtitle, navigate, groups, ch
       <button className="workspace-mobile-brand" type="button" onClick={() => go('/')} aria-label="Fieldnotes home"><FieldnotesBrandMark /></button>
       <button className="workspace-mobile-toggle" type="button" aria-label={sidebarOpen ? 'Close workspace navigation' : 'Open workspace navigation'} aria-expanded={sidebarOpen} onClick={() => setSidebarOpen((value) => !value)}>{sidebarOpen ? <X size={20} /> : <Menu size={20} />}</button>
       <div className="workspace-rail-divider" />
-      <div className="workspace-rail-links">{iconItems.map(({ id, label, mobileLabel, icon: Icon, href, action, active, mobileActive, expandable, expanded }) => <button key={id} type="button" className={`workspace-rail-link${active ? ' is-active' : ''}${mobileActive ? ' is-mobile-active' : ''}`} aria-label={label} aria-current={(active || mobileActive) && !expandable ? 'page' : undefined} aria-expanded={expandable ? expanded ?? active : undefined} aria-controls={expandable ? 'workspace-sidebar' : undefined} data-tooltip={label} onClick={() => href ? go(href) : action?.()}><Icon size={19} strokeWidth={1.8} /><span className="workspace-rail-label">{mobileLabel ?? label}</span></button>)}</div>
+      <div className="workspace-rail-links">{iconItems.map(({ id, label, mobileLabel, icon: Icon, href, action, active, mobileActive, expandable, expanded }) => <button key={id} type="button" className={`workspace-rail-link${active ? ' is-active' : ''}${mobileActive ? ' is-mobile-active' : ''}`} aria-label={label} aria-current={(active || mobileActive) && !expandable ? 'page' : undefined} aria-expanded={expandable ? Boolean(expanded ?? active) : undefined} aria-controls={expandable ? (id === 'departments' || id === 'visual' ? 'workspace-mobile-picker' : 'workspace-sidebar') : undefined} data-tooltip={label} onClick={() => href ? go(href) : action?.()}><Icon size={19} strokeWidth={1.8} /><span className="workspace-rail-label">{mobileLabel ?? label}</span></button>)}</div>
       <div className="workspace-rail-bottom">
         <button className="workspace-rail-link" type="button" aria-label={collapsed ? 'Expand navigation sidebar' : 'Collapse navigation sidebar'} data-tooltip={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} onClick={() => setCollapsedPersisted(!collapsed)}>{collapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}</button>
       </div>
     </nav>
+    {mobilePicker && <>
+      <button className="workspace-mobile-picker-scrim" type="button" aria-label="Close department choices" onClick={() => setMobilePicker(null)} />
+      <section className="workspace-mobile-picker" id="workspace-mobile-picker" role="dialog" aria-modal="true" aria-labelledby="workspace-mobile-picker-title">
+        <div className="workspace-mobile-picker-heading"><div><span>{mobilePicker === 'departments' ? 'DEPARTMENTS' : 'VISUAL LEARNING'}</span><h2 id="workspace-mobile-picker-title">Choose a department</h2></div><button type="button" aria-label="Close department choices" onClick={() => setMobilePicker(null)}><X size={18} /></button></div>
+        <nav aria-label={mobilePicker === 'departments' ? 'Departments' : 'Visual learning departments'}>
+          {(mobilePicker === 'departments' ? departmentItems : visualItems).map((item) => {
+            const Icon = item.icon ?? BookOpen
+            return <button type="button" key={item.id} className={`workspace-mobile-picker-item${item.active ? ' is-current' : ''}`} aria-current={item.active ? 'page' : undefined} onClick={() => item.href && go(item.href)}><Icon size={18} strokeWidth={1.7} /><span>{item.label}</span><ChevronRight size={16} /></button>
+          })}
+        </nav>
+      </section>
+    </>}
     {sidebarOpen && <button className="workspace-scrim" aria-label="Close workspace navigation" onClick={() => setSidebarOpen(false)} />}
     <aside id="workspace-sidebar" className="workspace-sidebar" aria-label={`${department} learning navigation`}>
       <div className="workspace-sidebar-brand"><span><b>fieldnotes<span>.</span></b><small>{subtitle}</small></span></div>
