@@ -1,6 +1,5 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import HomePage from './pages/HomePage'
-import { STARTUP_DURATION_MS, StartupLoader } from './components/StartupLoader'
 import { LinuxCommandsPage } from './pages/LinuxCommandsPage'
 import { LinuxDashboard } from './pages/LinuxDashboard'
 import { LinuxQuestionPage } from './pages/LinuxQuestionPage'
@@ -18,8 +17,6 @@ import { BookmarksPage } from './pages/BookmarksPage'
 
 function App() {
   const [route, setRoute] = useState(() => `${window.location.pathname}${window.location.search}`)
-  const [startupLoading, setStartupLoading] = useState(() => window.location.pathname === '/' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-  const appContentRef = useRef<HTMLDivElement>(null)
   const navigate = useCallback((path: string) => {
     if (path === `${window.location.pathname}${window.location.search}`) return
     window.history.pushState({}, '', path)
@@ -32,16 +29,6 @@ function App() {
     window.addEventListener('popstate', handlePopState)
     return () => window.removeEventListener('popstate', handlePopState)
   }, [])
-
-  useLayoutEffect(() => {
-    appContentRef.current?.toggleAttribute('inert', startupLoading)
-  }, [startupLoading])
-
-  useEffect(() => {
-    if (!startupLoading) return
-    const timeout = window.setTimeout(() => setStartupLoading(false), STARTUP_DURATION_MS)
-    return () => window.clearTimeout(timeout)
-  }, [startupLoading])
 
   const [pathname, search = ''] = route.split('?')
   let page
@@ -124,12 +111,7 @@ function App() {
   }
   if (!page && pathname === '/') page = <HomePage />
   if (!page) page = <main className="route-not-found"><h1>That page isn’t here.</h1><a href="/linux">Return to Linux learning</a></main>
-  return <>
-    <div ref={appContentRef} className={startupLoading ? 'fn-startup-content is-starting' : 'fn-startup-content'} aria-busy={startupLoading}>
-      {page}
-    </div>
-    {startupLoading && <StartupLoader />}
-  </>
+  return page
 }
 
 export default App
