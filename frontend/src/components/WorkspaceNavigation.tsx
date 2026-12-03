@@ -64,6 +64,22 @@ export function WorkspaceNavigation({ department, subtitle, navigate, groups, ch
     return () => window.removeEventListener('resize', closePickerOnDesktop)
   }, [])
 
+  useEffect(() => {
+    if (!mobilePicker) return
+    const previousOverflow = document.body.style.overflow
+    const previousOverscroll = document.body.style.overscrollBehavior
+    const previouslyFocused = document.activeElement
+    document.body.style.overflow = 'hidden'
+    document.body.style.overscrollBehavior = 'none'
+    const focusFrame = window.requestAnimationFrame(() => document.querySelector<HTMLButtonElement>('.workspace-mobile-picker-item')?.focus({ preventScroll: true }))
+    return () => {
+      window.cancelAnimationFrame(focusFrame)
+      document.body.style.overflow = previousOverflow
+      document.body.style.overscrollBehavior = previousOverscroll
+      if (previouslyFocused instanceof HTMLElement && previouslyFocused.isConnected) previouslyFocused.focus({ preventScroll: true })
+    }
+  }, [mobilePicker])
+
   const homeSection = (id: string) => {
     navigate(`/#${id}`)
     window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80)
@@ -120,7 +136,7 @@ export function WorkspaceNavigation({ department, subtitle, navigate, groups, ch
   const departmentItems: WorkspaceItem[] = [
     { id: 'linux-department', label: 'Linux Administration', icon: Server, href: '/linux', active: window.location.pathname.startsWith('/linux') },
     { id: 'aws-department', label: 'AWS Cloud', icon: Cloud, href: '/aws', active: window.location.pathname.startsWith('/aws') },
-    { id: 'azure-department', label: 'Microsoft Azure', icon: Shield, href: '/azure', active: window.location.pathname === '/azure' || window.location.pathname.startsWith('/azure/topics') || window.location.pathname.startsWith('/azure/questions') || window.location.pathname.startsWith('/azure/scenarios') },
+    { id: 'azure-department', label: 'Microsoft Azure', icon: Shield, href: '/azure', active: pathname === '/azure' || (pathname.startsWith('/azure/') && !isVisualRoute) },
   ]
   const visualItems: WorkspaceItem[] = [
     { id: 'linux-visual', label: 'Linux visual learning', icon: Network, href: '/linux/visual-learning', active: window.location.pathname === '/linux/visual-learning' },
@@ -160,7 +176,7 @@ export function WorkspaceNavigation({ department, subtitle, navigate, groups, ch
     {mobilePicker && <>
       <button className="workspace-mobile-picker-scrim" type="button" aria-label="Close department choices" onClick={() => setMobilePicker(null)} />
       <section className="workspace-mobile-picker" id="workspace-mobile-picker" role="dialog" aria-modal="true" aria-labelledby="workspace-mobile-picker-title">
-        <div className="workspace-mobile-picker-heading"><div><span>{mobilePicker === 'departments' ? 'DEPARTMENTS' : 'VISUAL LEARNING'}</span><h2 id="workspace-mobile-picker-title">Choose a department</h2></div><button type="button" aria-label="Close department choices" onClick={() => setMobilePicker(null)}><X size={18} /></button></div>
+        <div className="workspace-mobile-picker-heading"><div><span>{mobilePicker === 'departments' ? 'DEPARTMENTS' : 'VISUAL LEARNING'}</span><h2 id="workspace-mobile-picker-title">{mobilePicker === 'departments' ? 'Choose a department' : 'Choose a visual guide'}</h2></div><button type="button" aria-label="Close department choices" onClick={() => setMobilePicker(null)}><X size={18} /></button></div>
         <nav aria-label={mobilePicker === 'departments' ? 'Departments' : 'Visual learning departments'}>
           {(mobilePicker === 'departments' ? departmentItems : visualItems).map((item) => {
             const Icon = item.icon ?? BookOpen
