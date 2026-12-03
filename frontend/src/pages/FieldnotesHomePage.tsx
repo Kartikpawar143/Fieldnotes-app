@@ -129,27 +129,6 @@ function HomeHeader() {
             <a href="/linux" onClick={close}>Start learning <ArrowRight size={14} /></a>
           </div>
         </section>
-        <div className="fn-mobile-menu-art" aria-hidden="true">
-          <svg viewBox="0 0 300 160" fill="none" preserveAspectRatio="xMidYMid meet">
-            <g stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M5 131 32 115l25 8 31-18 23 8 24-17 23 9 26-19 22 7 27-21 25 9 34-18" strokeOpacity=".18" />
-              <path d="M5 145 35 128l25 8 29-17 23 9 25-18 24 10 27-18 22 8 26-21 25 9 34-18" strokeOpacity=".11" />
-              <path d="M152 83h25l19-13m-44 31h18l18-12m36-20 18 10" strokeDasharray="2 5" strokeOpacity=".42" />
-              <path d="M177 83h10m-10 18h10" strokeOpacity=".25" />
-              <path d="m225 27 29 17-29 17-29-17 29-17Z" strokeOpacity=".54" />
-              <path d="M196 44v44l29 17 29-17V44m-58 44 29-17 29 17m-29-27v44" strokeOpacity=".43" />
-              <path d="m270 91 20 12-20 12-20-12 20-12Z" strokeOpacity=".34" />
-              <path d="M250 103v28l20 12 20-12v-28m-40 28 20-12 20 12m-20-28v40" strokeOpacity=".27" />
-              <path d="M35 52h118a5 5 0 0 1 5 5v59a5 5 0 0 1-5 5H35a5 5 0 0 1-5-5V57a5 5 0 0 1 5-5Z" fill="#0b1117" fillOpacity=".82" strokeOpacity=".68" />
-              <path d="M30 66h128m-116-8h3m6 0h3m6 0h3" strokeOpacity=".42" />
-              <path d="m47 82 9 6-9 6m17 0h13" strokeWidth="1.6" strokeOpacity=".84" />
-              <path d="M158 84h12l14-10" strokeOpacity=".38" />
-            </g>
-            <circle cx="177" cy="83" r="2" fill="currentColor" fillOpacity=".7" />
-            <circle cx="184" cy="101" r="2" fill="currentColor" fillOpacity=".56" />
-            <circle cx="242" cy="69" r="2" fill="currentColor" fillOpacity=".56" />
-          </svg>
-        </div>
         <div className="fn-mobile-menu-footer">
           <span>v1.0.0</span>
           <a href="https://github.com/Kartikpawar143/Fieldnotes-app" target="_blank" rel="noreferrer"><Github size={13} /> View on GitHub</a>

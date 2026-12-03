@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
-import { BookMarked, BookOpen, Bookmark, BriefcaseBusiness, ChevronDown, ChevronRight, ClipboardCheck, Cloud, Command, Home, Layers3, LayoutGrid, Menu, Network, PanelLeftClose, PanelLeftOpen, Search, Server, Settings, Shield, ShieldAlert, X } from 'lucide-react'
+import { BookMarked, BookOpen, Bookmark, BriefcaseBusiness, ChevronDown, ChevronRight, ClipboardCheck, Cloud, Command, Home, Layers3, LayoutGrid, Menu, Network, PanelLeftClose, PanelLeftOpen, Search, Server, Shield, ShieldAlert, X } from 'lucide-react'
 import type { Navigate } from '../lib/navigation'
 import './workspace.css'
 
@@ -36,9 +36,9 @@ export function WorkspaceNavigation({ department, subtitle, navigate, groups, ch
     try { return window.localStorage.getItem(COLLAPSED_KEY) === 'true' } catch { return false }
   })
   const [sidebarOpen, setSidebarOpen] = useState(() => window.location.pathname.startsWith('/bookmarks'))
-  const [settingsOpen, setSettingsOpen] = useState(false)
   const [selectedRailSection, setSelectedRailSection] = useState<'departments' | 'visual' | 'practice' | null>(null)
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(() => Object.fromEntries(groups.map((group) => [group.id, true])))
+  const sidebarScrollRef = useRef<HTMLDivElement>(null)
   const currentPath = `${window.location.pathname}${window.location.search}`
 
   useEffect(() => {
@@ -46,7 +46,7 @@ export function WorkspaceNavigation({ department, subtitle, navigate, groups, ch
   }, [currentPath])
 
   useEffect(() => {
-    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') { setSidebarOpen(false); setSettingsOpen(false) } }
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') setSidebarOpen(false) }
     window.addEventListener('keydown', closeOnEscape)
     return () => window.removeEventListener('keydown', closeOnEscape)
   }, [])
@@ -56,7 +56,7 @@ export function WorkspaceNavigation({ department, subtitle, navigate, groups, ch
     window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80)
   }
   const go = (href: string) => {
-    setSidebarOpen(false); setSettingsOpen(false)
+    setSidebarOpen(false)
     if (href.startsWith('/#')) { homeSection(href.slice(2)); return }
     const [path, hash] = href.split('#')
     navigate(path || window.location.pathname)
@@ -71,22 +71,29 @@ export function WorkspaceNavigation({ department, subtitle, navigate, groups, ch
     setOpenGroups((current) => ({ ...current, [`rail-${section}`]: true }))
     if (collapsed) setCollapsedPersisted(false)
     setSidebarOpen(true)
-    setSettingsOpen(false)
+    if (section === 'departments' || section === 'visual') {
+      window.requestAnimationFrame(() => sidebarScrollRef.current?.scrollTo({
+        top: 0,
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      }))
+    }
   }
   const openBookmarks = () => {
     setSelectedRailSection(null)
     setCollapsedPersisted(false)
-    setSettingsOpen(false)
     go('/bookmarks')
     setSidebarOpen(true)
   }
   const railSectionSelected = selectedRailSection !== null
+  const pathname = window.location.pathname
+  const isVisualRoute = /\/visual-learning(?:\/|$)/.test(pathname)
+  const isDepartmentRoute = /^\/(linux|aws|azure)(?:\/|$)/.test(pathname) && !isVisualRoute
   const iconItems = [
-    { id: 'home', label: 'Home', icon: Home, href: '/' },
-    { id: 'departments', label: 'Departments', icon: LayoutGrid, action: () => openRailSection('departments'), active: railSectionSelected && selectedRailSection === 'departments', expandable: true },
-    { id: 'visual', label: 'Visual learning', icon: Network, action: () => openRailSection('visual'), active: railSectionSelected ? selectedRailSection === 'visual' : Boolean(visualPath && window.location.pathname === visualPath), expanded: selectedRailSection === 'visual', expandable: true },
-    { id: 'test', label: 'MCQ Tests', icon: ClipboardCheck, action: () => go('/tests'), active: !railSectionSelected && window.location.pathname.startsWith('/tests') },
-    { id: 'bookmarks', label: 'Bookmarks', icon: Bookmark, action: openBookmarks, active: !railSectionSelected && window.location.pathname.startsWith('/bookmarks') },
+    { id: 'home', label: 'Home', icon: Home, href: '/', mobileActive: pathname === '/' },
+    { id: 'departments', label: 'Departments', icon: LayoutGrid, action: () => openRailSection('departments'), active: railSectionSelected && selectedRailSection === 'departments', mobileActive: selectedRailSection ? selectedRailSection === 'departments' : isDepartmentRoute, expandable: true },
+    { id: 'visual', label: 'Visual learning', icon: Network, action: () => openRailSection('visual'), active: railSectionSelected ? selectedRailSection === 'visual' : Boolean(visualPath && pathname === visualPath), mobileActive: selectedRailSection ? selectedRailSection === 'visual' : isVisualRoute, expanded: selectedRailSection === 'visual', expandable: true },
+    { id: 'test', label: 'MCQ Tests', mobileLabel: 'Tests', icon: ClipboardCheck, action: () => go('/tests'), active: !railSectionSelected && pathname.startsWith('/tests'), mobileActive: pathname.startsWith('/tests') },
+    { id: 'bookmarks', label: 'Bookmarks', icon: Bookmark, action: openBookmarks, active: !railSectionSelected && pathname.startsWith('/bookmarks'), mobileActive: pathname.startsWith('/bookmarks') },
   ]
   const departmentItems: WorkspaceItem[] = [
     { id: 'linux-department', label: 'Linux Administration', icon: Server, href: '/linux', active: window.location.pathname.startsWith('/linux') },
@@ -123,17 +130,15 @@ export function WorkspaceNavigation({ department, subtitle, navigate, groups, ch
       <button className="workspace-mobile-brand" type="button" onClick={() => go('/')} aria-label="Fieldnotes home"><FieldnotesBrandMark /></button>
       <button className="workspace-mobile-toggle" type="button" aria-label={sidebarOpen ? 'Close workspace navigation' : 'Open workspace navigation'} aria-expanded={sidebarOpen} onClick={() => setSidebarOpen((value) => !value)}>{sidebarOpen ? <X size={20} /> : <Menu size={20} />}</button>
       <div className="workspace-rail-divider" />
-      <div className="workspace-rail-links">{iconItems.map(({ id, label, icon: Icon, href, action, active, expandable, expanded }) => <button key={id} type="button" className={`workspace-rail-link${active ? ' is-active' : ''}`} aria-label={label} aria-current={active && !expandable ? 'page' : undefined} aria-expanded={expandable ? expanded ?? active : undefined} aria-controls={expandable ? 'workspace-sidebar' : undefined} data-tooltip={label} onClick={() => href ? go(href) : action?.()}><Icon size={19} strokeWidth={1.8} /></button>)}</div>
+      <div className="workspace-rail-links">{iconItems.map(({ id, label, mobileLabel, icon: Icon, href, action, active, mobileActive, expandable, expanded }) => <button key={id} type="button" className={`workspace-rail-link${active ? ' is-active' : ''}${mobileActive ? ' is-mobile-active' : ''}`} aria-label={label} aria-current={(active || mobileActive) && !expandable ? 'page' : undefined} aria-expanded={expandable ? expanded ?? active : undefined} aria-controls={expandable ? 'workspace-sidebar' : undefined} data-tooltip={label} onClick={() => href ? go(href) : action?.()}><Icon size={19} strokeWidth={1.8} /><span className="workspace-rail-label">{mobileLabel ?? label}</span></button>)}</div>
       <div className="workspace-rail-bottom">
         <button className="workspace-rail-link" type="button" aria-label={collapsed ? 'Expand navigation sidebar' : 'Collapse navigation sidebar'} data-tooltip={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} onClick={() => setCollapsedPersisted(!collapsed)}>{collapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}</button>
-        <button className={`workspace-rail-link${settingsOpen ? ' is-active' : ''}`} type="button" aria-label="Workspace settings" aria-expanded={settingsOpen} data-tooltip="Settings" onClick={() => setSettingsOpen((value) => !value)}><Settings size={18} strokeWidth={1.8} /></button>
       </div>
-      {settingsOpen && <div className="workspace-settings" role="dialog" aria-label="Workspace settings"><span className="workspace-group-label">WORKSPACE SETTINGS</span><b>{department}</b><p>Choose how much navigation stays open while you study.</p><button type="button" onClick={() => setCollapsedPersisted(!collapsed)}>{collapsed ? <PanelLeftOpen size={15} /> : <PanelLeftClose size={15} />}{collapsed ? 'Keep sidebar expanded' : 'Collapse sidebar'}</button></div>}
     </nav>
     {sidebarOpen && <button className="workspace-scrim" aria-label="Close workspace navigation" onClick={() => setSidebarOpen(false)} />}
     <aside id="workspace-sidebar" className="workspace-sidebar" aria-label={`${department} learning navigation`}>
       <div className="workspace-sidebar-brand"><span><b>fieldnotes<span>.</span></b><small>{subtitle}</small></span></div>
-      <div className="workspace-sidebar-scroll">{displayedGroups.map((group) => {
+      <div className="workspace-sidebar-scroll" ref={sidebarScrollRef}>{displayedGroups.map((group) => {
         const expanded = openGroups[group.id] ?? true
         return <section className="workspace-nav-group" key={group.id}>
           <button className="workspace-group-toggle" type="button" aria-expanded={expanded} onClick={() => setOpenGroups((current) => ({ ...current, [group.id]: !expanded }))}><span className="workspace-group-label">{group.label}</span>{expanded ? <ChevronDown size={13} /> : <ChevronRight size={13} />}</button>
@@ -143,7 +148,7 @@ export function WorkspaceNavigation({ department, subtitle, navigate, groups, ch
           })}</nav>}
         </section>
       })}</div>
-      <div className="workspace-sidebar-footer"><span className="workspace-status-dot" />FIELDNOTES / {department.toUpperCase()}<button className="workspace-sidebar-settings" type="button" aria-label="Workspace settings" onClick={() => setSettingsOpen((value) => !value)}><Settings size={15} />Settings</button></div>
+      <div className="workspace-sidebar-footer"><span className="workspace-status-dot" />FIELDNOTES / {department.toUpperCase()}</div>
     </aside>
     <div className="workspace-main"><div className="workspace-content">{children}</div></div>
   </div>
