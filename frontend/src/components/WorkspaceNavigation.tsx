@@ -126,6 +126,7 @@ export function WorkspaceNavigation({ department, subtitle, navigate, groups, ch
   const pathname = window.location.pathname
   const isVisualRoute = /\/visual-learning(?:\/|$)/.test(pathname)
   const isDepartmentRoute = /^\/(linux|aws|azure)(?:\/|$)/.test(pathname) && !isVisualRoute
+  const isDepartmentOverview = /^\/(linux|aws|azure)\/?$/.test(pathname)
   const iconItems = [
     { id: 'home', label: 'Home', icon: Home, href: '/', mobileActive: pathname === '/' },
     { id: 'departments', label: 'Departments', icon: LayoutGrid, action: () => selectRailSection('departments'), active: railSectionSelected && selectedRailSection === 'departments', mobileActive: mobilePicker === 'departments' || (selectedRailSection ? selectedRailSection === 'departments' : isDepartmentRoute), expanded: mobilePicker === 'departments' || (selectedRailSection && selectedRailSection === 'departments'), expandable: true },
@@ -162,7 +163,7 @@ export function WorkspaceNavigation({ department, subtitle, navigate, groups, ch
     if (item.href) go(item.href)
   }
 
-  return <div className={`workspace-shell${collapsed ? ' is-collapsed' : ''}${sidebarOpen ? ' is-sidebar-open' : ''}`}>
+  return <div className={`workspace-shell${collapsed ? ' is-collapsed' : ''}${sidebarOpen ? ' is-sidebar-open' : ''}${isDepartmentOverview ? ' is-department-overview' : ''}`}>
     <nav className="workspace-rail" aria-label="Workspace shortcuts">
       <a className="workspace-mark" href="/" aria-label="Fieldnotes home" onClick={(event) => { event.preventDefault(); go('/') }}><FieldnotesBrandMark /></a>
       <button className="workspace-mobile-brand" type="button" onClick={() => go('/')} aria-label="Fieldnotes home"><FieldnotesBrandMark /></button>

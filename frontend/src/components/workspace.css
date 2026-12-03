@@ -121,6 +121,10 @@
   .workspace-shell.is-sidebar-open .workspace-sidebar { transform: translateX(0); }
   .workspace-scrim { inset: 58px 0 calc(70px + env(safe-area-inset-bottom)); }
   .workspace-main { margin-left: 0; padding: 58px 0 calc(70px + env(safe-area-inset-bottom)); }
+  .workspace-shell.is-department-overview .workspace-rail { height: 0; padding: 0; border: 0; background: transparent; overflow: visible; }
+  .workspace-shell.is-department-overview .workspace-mobile-brand,.workspace-shell.is-department-overview .workspace-mobile-toggle { display: none; }
+  .workspace-shell.is-department-overview .workspace-main { padding-top: env(safe-area-inset-top); }
+  .workspace-shell.is-department-overview .workspace-mobile-picker-scrim,.workspace-shell.is-department-overview .workspace-scrim { top: env(safe-area-inset-top); }
 }
 @media(prefers-reduced-motion: reduce) {
   .workspace-shell *, .workspace-shell *::before, .workspace-shell *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }

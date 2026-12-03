@@ -1,3 +1,4 @@
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import { ArrowDownRight, ArrowRight, ChevronRight } from 'lucide-react'
 import type { Navigate } from '../lib/navigation'
@@ -29,7 +30,6 @@ export interface DepartmentOverviewProps {
   statistics: DepartmentOverviewStat[]
   topics: DepartmentOverviewTopic[]
   features: DepartmentOverviewFeature[]
-  roadmap: DepartmentOverviewStep[]
   workflow: DepartmentOverviewStep[]
   primaryPath: string
   questionPath: string
@@ -42,10 +42,27 @@ export interface DepartmentOverviewProps {
   progressDepartment?: LearningDepartment
 }
 
-export function DepartmentOverview({ department, eyebrow, title, description, learningLevel, audience, objective, icon: DepartmentIcon, statistics, topics, features, roadmap, workflow, primaryPath, questionPath, finalTitle, finalDescription, navigate, onStartTimedExam, secondaryPath, notice, progressDepartment }: DepartmentOverviewProps) {
+export function DepartmentOverview({ department, eyebrow, title, description, learningLevel, audience, objective, icon: DepartmentIcon, statistics, topics, features, workflow, primaryPath, questionPath, finalTitle, finalDescription, navigate, onStartTimedExam, secondaryPath, notice, progressDepartment }: DepartmentOverviewProps) {
   const move = (path: string) => navigate(path)
   const questionCount = statistics.find((stat) => stat.label.toLowerCase().includes('question'))?.value
   const continuePath = progressDepartment ? getContinueLearningPath(progressDepartment) : null
+  const statsRef = useRef<HTMLElement>(null)
+  const [statsVisible, setStatsVisible] = useState(false)
+
+  useEffect(() => {
+    const section = statsRef.current
+    if (!section) return
+    if (!('IntersectionObserver' in window)) { setStatsVisible(true); return }
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        setStatsVisible(true)
+        observer.disconnect()
+      }
+    }, { threshold: 0.2 })
+    observer.observe(section)
+    return () => observer.disconnect()
+  }, [])
+
   return <div className="department-overview">
     <header className="department-overview-hero">
       <div className="department-overview-copy">
@@ -68,8 +85,8 @@ export function DepartmentOverview({ department, eyebrow, title, description, le
       <button type="button" onClick={() => move(secondaryPath.path)}>{secondaryPath.action}<ArrowRight size={15} /></button>
     </section>}
 
-    <section className="department-overview-stats" aria-label={`${department} learning resources`}>
-      {statistics.map((stat) => <div className="department-overview-stat" key={stat.label}><strong>{stat.value}</strong><span>{stat.label}</span><small>{stat.note}</small></div>)}
+    <section className="department-overview-stats" aria-label={`${department} learning resources`} ref={statsRef}>
+      {statistics.map((stat) => <div className="department-overview-stat" key={stat.label}><DepartmentOverviewStatValue value={stat.value} animate={statsVisible} /><span>{stat.label}</span><small>{stat.note}</small></div>)}
     </section>
 
     <section className="department-overview-section department-overview-topics" id="department-topics">
@@ -94,11 +111,6 @@ export function DepartmentOverview({ department, eyebrow, title, description, le
         <button type="button" onClick={onStartTimedExam ?? (() => move(questionPath))}>{onStartTimedExam ? 'Start timed practice exam' : 'Open question practice'} <ArrowRight size={15} /></button></div>
     </section>
 
-    <section className="department-overview-section department-overview-roadmap">
-      <div className="department-overview-section-heading"><div><span>04 / A SUGGESTED ROUTE</span><h2>Build knowledge in order</h2></div><small>START WITH THE BASICS</small></div>
-      <ol className="department-overview-roadmap-list">{roadmap.map((step, index) => <li key={step.title}><button type="button" onClick={() => move(step.path)}><span>{String(index + 1).padStart(2, '0')}</span><b>{step.title}</b><small>{step.description}</small><em>{step.link}<ArrowRight size={13} /></em></button></li>)}</ol>
-    </section>
-
     <section className="department-overview-section department-overview-workflow">
       <div className="department-overview-workflow-intro"><span>05 / HOW TO USE FIELDNOTES</span><h2>Turn a topic into a clear answer.</h2><p>Move through the material actively: connect the concept to a system, then explain the decision you would make.</p></div>
       <ol>{workflow.map((step, index) => <li key={step.title}><span>{String(index + 1).padStart(2, '0')}</span><div><b>{step.title}</b><small>{step.description}</small></div><button type="button" aria-label={step.link} onClick={() => move(step.path)}><ArrowRight size={15} /></button></li>)}</ol>
@@ -106,4 +118,32 @@ export function DepartmentOverview({ department, eyebrow, title, description, le
 
     <section className="department-overview-final-cta"><div><span>{department.toUpperCase()} / BEGIN HERE</span><h2>{finalTitle}</h2><p>{finalDescription}</p></div><div><button className="button-primary" onClick={() => move(primaryPath)}>Start learning <ArrowRight size={15} /></button><button className="department-overview-secondary-action" onClick={() => move(questionPath)}>Browse all questions <ArrowRight size={15} /></button></div></section>
   </div>
+}
+
+function DepartmentOverviewStatValue({ value, animate }: { value: number | string; animate: boolean }) {
+  const valueRef = useRef<HTMLElement>(null)
+  const reducedMotion = useRef(window.matchMedia('(prefers-reduced-motion: reduce)').matches).current
+
+  useLayoutEffect(() => {
+    const node = valueRef.current
+    if (!node) return
+    if (typeof value !== 'number') { node.textContent = value; return }
+    if (reducedMotion) { node.textContent = value.toLocaleString(); return }
+    if (!animate) { node.textContent = '0'; return }
+
+    const duration = 1800
+    const startedAt = performance.now()
+    let frame = 0
+    const update = (now: number) => {
+      const progress = Math.min(1, (now - startedAt) / duration)
+      const easedProgress = 1 - Math.pow(1 - progress, 3)
+      node.textContent = Math.round(value * easedProgress).toLocaleString()
+      if (progress < 1) frame = window.requestAnimationFrame(update)
+    }
+    frame = window.requestAnimationFrame(update)
+    return () => window.cancelAnimationFrame(frame)
+  }, [animate, reducedMotion, value])
+
+  const initialValue = typeof value === 'number' && !animate && !reducedMotion ? '0' : String(value)
+  return <strong ref={valueRef} aria-label={String(value)}>{initialValue}</strong>
 }
