@@ -1,6 +1,7 @@
 import type { LucideIcon } from 'lucide-react'
 import { ArrowDownRight, ArrowRight, ChevronRight } from 'lucide-react'
 import type { Navigate } from '../lib/navigation'
+import { getContinueLearningPath, type LearningDepartment } from '../lib/learningProgress'
 import './department-overview.css'
 
 export interface DepartmentOverviewTopic {
@@ -38,11 +39,13 @@ export interface DepartmentOverviewProps {
   onStartTimedExam?: () => void
   secondaryPath?: { eyebrow: string; title: string; description: string; path: string; action: string; facts?: string[] }
   notice?: string
+  progressDepartment?: LearningDepartment
 }
 
-export function DepartmentOverview({ department, eyebrow, title, description, learningLevel, audience, objective, icon: DepartmentIcon, statistics, topics, features, roadmap, workflow, primaryPath, questionPath, finalTitle, finalDescription, navigate, onStartTimedExam, secondaryPath, notice }: DepartmentOverviewProps) {
+export function DepartmentOverview({ department, eyebrow, title, description, learningLevel, audience, objective, icon: DepartmentIcon, statistics, topics, features, roadmap, workflow, primaryPath, questionPath, finalTitle, finalDescription, navigate, onStartTimedExam, secondaryPath, notice, progressDepartment }: DepartmentOverviewProps) {
   const move = (path: string) => navigate(path)
   const questionCount = statistics.find((stat) => stat.label.toLowerCase().includes('question'))?.value
+  const continuePath = progressDepartment ? getContinueLearningPath(progressDepartment) : null
   return <div className="department-overview">
     <header className="department-overview-hero">
       <div className="department-overview-copy">
@@ -50,7 +53,7 @@ export function DepartmentOverview({ department, eyebrow, title, description, le
         <h1>{title}<span>.</span></h1>
         <p className="department-overview-lede">{description}</p>
         <div className="department-overview-meta"><span><small>LEVEL</small>{learningLevel}</span><span><small>FOR</small>{audience}</span></div>
-        <div className="department-overview-actions"><button className="button-primary" onClick={() => move(primaryPath)}>Start learning <ArrowRight size={15} /></button><button className="department-overview-secondary-action" onClick={() => move(questionPath)}>Explore questions <ArrowDownRight size={15} /></button></div>
+        <div className="department-overview-actions"><button className="button-primary" onClick={() => move(primaryPath)}>Start learning <ArrowRight size={15} /></button><button className="department-overview-secondary-action" onClick={() => move(questionPath)}>Explore questions <ArrowDownRight size={15} /></button>{continuePath && <button className="department-overview-secondary-action" onClick={() => move(continuePath)}>Continue learning <ArrowRight size={15} /></button>}</div>
       </div>
       <aside className="department-overview-identity" aria-label={`${department} learning objective`}>
         <div className="department-overview-identity-top"><span>{department.toUpperCase()} / FIELD GUIDE</span><DepartmentIcon size={25} strokeWidth={1.45} /></div>

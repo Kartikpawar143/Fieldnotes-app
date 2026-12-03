@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight, Check, ChevronRight, Clock3, Command, CornerDownRight, LoaderCircle } from 'lucide-react'
 import { LinuxLayout } from '../components/linux/LinuxLayout'
 import { QuestionBookmarkButton } from '../components/QuestionBookmarkButton'
+import { QuestionProgression } from '../components/QuestionProgression'
 import { getLinuxQuestion, getLinuxQuestions, getLinuxTopics } from '../lib/api'
 import type { LinuxQuestion, LinuxTopic } from '../types/linux'
 import type { Navigate } from '../lib/navigation'
@@ -9,6 +10,7 @@ import type { Navigate } from '../lib/navigation'
 export function LinuxQuestionPage({ slug, navigate }: { slug: string; navigate: Navigate }) {
   const [question, setQuestion] = useState<LinuxQuestion | null>(null)
   const [related, setRelated] = useState<LinuxQuestion[]>([])
+  const [progressionQuestions, setProgressionQuestions] = useState<LinuxQuestion[]>([])
   const [topics, setTopics] = useState<LinuxTopic[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -19,8 +21,9 @@ export function LinuxQuestionPage({ slug, navigate }: { slug: string; navigate: 
     Promise.all([getLinuxQuestion(slug, controller.signal), getLinuxTopics(controller.signal)])
       .then(async ([data, topicData]) => {
         setQuestion(data); setTopics(topicData)
-        const siblings = await getLinuxQuestions({ topic: data.topic_id }, controller.signal)
-        setRelated(siblings.filter((item) => item.slug !== data.slug).slice(0, 4))
+        const siblings = await getLinuxQuestions({}, controller.signal)
+        setProgressionQuestions(siblings)
+        setRelated(siblings.filter((item) => item.topic_id === data.topic_id && item.slug !== data.slug).slice(0, 4))
       })
       .catch((reason: unknown) => { if (!controller.signal.aborted) setError(reason instanceof Error ? reason.message : 'Unable to load this question.') })
       .finally(() => { if (!controller.signal.aborted) setLoading(false) })
@@ -42,6 +45,7 @@ export function LinuxQuestionPage({ slug, navigate }: { slug: string; navigate: 
           <section className="followup-section"><div className="section-overline">KEEP GOING / FOLLOW-UP QUESTIONS</div>{question.follow_up_questions.map((followup,index) => <div className="followup-row" key={index}><span>{String(index+1).padStart(2,'0')}</span><p>{followup}</p></div>)}</section>
         </article>
         {related.length > 0 && <section className="related-section"><div className="list-section-heading"><div><span className="section-overline">CONTINUE IN THIS TOPIC</span><h2>Related questions</h2></div><button onClick={() => navigate(`/linux/topics/${encodeURIComponent(question.topic_id)}`)}>View all <ArrowRight size={14} /></button></div><div className="related-list">{related.map((item) => <button key={item.id} onClick={() => navigate(`/linux/questions/${encodeURIComponent(item.slug)}`)}><span className={`difficulty-indicator indicator-${item.difficulty}`} /><span>{item.question}</span><ArrowRight size={14} /></button>)}</div></section>}
+        <QuestionProgression department="linux" topics={[...topics].sort((a, b) => a.order - b.order).map((topic) => ({ id: topic.id, slug: topic.slug, name: topic.name }))} questions={progressionQuestions} currentSlug={question.slug} topicPath={(topic) => `/linux/topics/${encodeURIComponent(topic.slug)}`} questionPath={(item) => `/linux/questions/${encodeURIComponent(item.slug)}`} navigate={navigate} />
       </>}
     </div>
   </LinuxLayout>
