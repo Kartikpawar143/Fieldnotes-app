@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Check, Cloud, ShieldCheck, Terminal, X } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Check, Cloud, Github, Info, Layers, Network, Route, ShieldCheck, Terminal } from 'lucide-react'
 import { HomeVisualShowcase } from './HomeVisualShowcase'
 import './home-theme/home.css'
 
@@ -113,14 +113,39 @@ function HomeHeader() {
     <div className="fn-header-inner">
       <a href="#top" className="fn-wordmark" aria-label="Fieldnotes home" onClick={close}><FieldnotesMark /><span>fieldnotes<span className="fn-period">.</span></span></a>
       <button className="fn-menu-toggle" type="button" aria-expanded={open} aria-controls="fn-primary-nav" aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen((value) => !value)}>
-        {open ? <X size={20} /> : <span className="fn-menu-bars" aria-hidden="true"><i /><i /></span>}
+        <span className={`fn-menu-icon${open ? ' is-open' : ''}`} aria-hidden="true"><span className="fn-menu-bars"><i /><i /></span></span>
       </button>
+      {open && <button className="fn-nav-backdrop" type="button" aria-label="Close navigation" onClick={close} />}
       <nav className={'fn-nav' + (open ? ' is-open' : '')} id="fn-primary-nav" aria-label="Main navigation">
-        <a href="#departments" aria-current={activeSection === '#departments' ? 'location' : undefined} onClick={close}>Departments</a>
-        <a href="#learning-paths" aria-current={activeSection === '#learning-paths' ? 'location' : undefined} onClick={close}>Learning paths</a>
-        <a href="#visual-learning" aria-current={activeSection === '#visual-learning' ? 'location' : undefined} onClick={close}>Visual learning</a>
-        <a href="#about" aria-current={activeSection === '#about' ? 'location' : undefined} onClick={close}>About</a>
+        <a href="#departments" aria-label="Departments" aria-current={activeSection === '#departments' ? 'location' : undefined} onClick={close}><Layers size={17} aria-hidden="true" /><span>Departments</span></a>
+        <a href="#learning-paths" aria-label="Learning paths" aria-current={activeSection === '#learning-paths' ? 'location' : undefined} onClick={close}><Route size={17} aria-hidden="true" /><span>Learning paths</span></a>
+        <a href="#visual-learning" aria-label="Visual learning" aria-current={activeSection === '#visual-learning' ? 'location' : undefined} onClick={close}><Network size={17} aria-hidden="true" /><span>Visual learning</span></a>
+        <a href="#about" aria-label="About" aria-current={activeSection === '#about' ? 'location' : undefined} onClick={close}><Info size={17} aria-hidden="true" /><span>About</span></a>
         <a className="fn-nav-action" href="#learning-paths" onClick={close}>Explore learning <ArrowUpRight size={15} /></a>
+        <section className="fn-mobile-explore" aria-label="Explore Fieldnotes">
+          <div className="fn-mobile-explore-copy">
+            <span className="fn-mobile-menu-label">EXPLORE</span>
+            <p>Browse learning paths, diagrams, and practical material.</p>
+            <a href="/linux" onClick={close}>Start learning <ArrowRight size={14} /></a>
+          </div>
+        </section>
+        <div className="fn-mobile-menu-art" aria-hidden="true">
+          <svg viewBox="0 0 190 132" fill="none">
+            <path d="M0 94 38 75l31 8 44-30 34 13 43-24" stroke="currentColor" strokeOpacity=".25" />
+            <path d="M0 104 39 87l30 8 45-30 34 13 42-25v79H0z" fill="currentColor" fillOpacity=".035" stroke="currentColor" strokeOpacity=".16" />
+            <rect x="41" y="33" width="104" height="56" rx="5" fill="#0d171d" stroke="currentColor" strokeOpacity=".7" />
+            <path d="M41 45h104M48 39h3m5 0h3m5 0h3" stroke="currentColor" strokeOpacity=".6" />
+            <path d="m54 57 8 5-8 5m14 0h11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="m144 34 19-16 19 13v24l-19 13-19-12z" stroke="currentColor" strokeOpacity=".36" />
+            <path d="m163 18v25m19-12-19 12-19-9" stroke="currentColor" strokeOpacity=".24" />
+            <circle cx="34" cy="91" r="2" fill="currentColor" />
+            <circle cx="151" cy="70" r="2" fill="currentColor" />
+          </svg>
+        </div>
+        <div className="fn-mobile-menu-footer">
+          <span>v1.0.0</span>
+          <a href="https://github.com/Kartikpawar143/Fieldnotes-app" target="_blank" rel="noreferrer"><Github size={13} /> View on GitHub</a>
+        </div>
       </nav>
     </div>
   </header>
