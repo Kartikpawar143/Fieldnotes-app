@@ -93,15 +93,15 @@ export function DepartmentOverview({ department, eyebrow, title, description, le
       <div className="department-overview-section-heading"><div><span>01 / THE SUBJECT</span><h2>What you’ll learn</h2></div><small>{String(topics.length).padStart(2, '0')} TOPICS</small></div>
       <div className="department-overview-topic-list">{topics.map((topic, index) => <button className="department-overview-topic" key={topic.id} type="button" onClick={() => move(topic.path)}>
         <span className="department-overview-topic-number">{String(index + 1).padStart(2, '0')}</span>
-        <span className="department-overview-topic-copy"><b>{topic.name}</b><small>{topic.description}</small>{topic.levels?.length ? <em>{topic.levels.map((level, levelIndex) => <span key={level}>{levelIndex > 0 && <i aria-hidden="true">·</i>}{level}</span>)}</em> : null}</span>
+        <span className="department-overview-topic-copy"><b>{topic.name}</b><small>{topic.description}</small></span>
         <span className="department-overview-topic-count"><b>{topic.questionCount}</b><small>QUESTIONS</small></span><ChevronRight className="department-overview-topic-arrow" size={16} />
       </button>)}</div>
     </section>
 
     <section className="department-overview-section department-overview-features">
       <div className="department-overview-section-heading"><div><span>02 / THE WORKBENCH</span><h2>Ways to study</h2></div><small>{String(features.length).padStart(2, '0')} RESOURCES</small></div>
-      <div className="department-overview-feature-list">{features.map((feature, index) => { const FeatureIcon = feature.icon; return <button type="button" className="department-overview-feature" key={feature.title} onClick={() => move(feature.path)}>
-        <span className="department-overview-feature-index">{String(index + 1).padStart(2, '0')}</span><FeatureIcon size={18} strokeWidth={1.6} /><span className="department-overview-feature-copy"><b>{feature.title}</b><small>{feature.description}</small></span><span className="department-overview-feature-action">{feature.action}<ArrowRight size={14} /></span>
+      <div className="department-overview-feature-list">{features.map((feature) => { const FeatureIcon = feature.icon; return <button type="button" className="department-overview-feature" key={feature.title} onClick={() => move(feature.path)}>
+        <FeatureIcon size={18} strokeWidth={1.6} /><span className="department-overview-feature-copy"><b>{feature.title}</b><small>{feature.description}</small></span><span className="department-overview-feature-action">{feature.action}<ArrowRight size={14} /></span>
       </button>})}</div>
     </section>
 
@@ -113,7 +113,7 @@ export function DepartmentOverview({ department, eyebrow, title, description, le
 
     <section className="department-overview-section department-overview-workflow">
       <div className="department-overview-workflow-intro"><span>05 / HOW TO USE FIELDNOTES</span><h2>Turn a topic into a clear answer.</h2><p>Move through the material actively: connect the concept to a system, then explain the decision you would make.</p></div>
-      <ol>{workflow.map((step, index) => <li key={step.title}><span>{String(index + 1).padStart(2, '0')}</span><div><b>{step.title}</b><small>{step.description}</small></div><button type="button" aria-label={step.link} onClick={() => move(step.path)}><ArrowRight size={15} /></button></li>)}</ol>
+      <ol aria-label="Learning workflow">{workflow.map((step, index) => <li key={step.title}><span>{String(index + 1).padStart(2, '0')}</span><div><b>{step.title}</b><small>{step.description}</small></div></li>)}</ol>
     </section>
 
     <section className="department-overview-final-cta"><div><span>{department.toUpperCase()} / BEGIN HERE</span><h2>{finalTitle}</h2><p>{finalDescription}</p></div><div><button className="button-primary" onClick={() => move(primaryPath)}>Start learning <ArrowRight size={15} /></button><button className="department-overview-secondary-action" onClick={() => move(questionPath)}>Browse all questions <ArrowRight size={15} /></button></div></section>

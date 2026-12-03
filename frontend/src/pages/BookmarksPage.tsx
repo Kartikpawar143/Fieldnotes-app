@@ -2,7 +2,7 @@ import { ArrowRight, Bookmark, BookmarkX, Cloud, Server, Shield } from 'lucide-r
 import { WorkspaceNavigation, type WorkspaceGroup } from '../components/WorkspaceNavigation'
 import type { Navigate } from '../lib/navigation'
 import { toggleQuestionBookmark, useQuestionBookmarks, type QuestionBookmarkDepartment } from '../lib/questionBookmarks'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './bookmarks.css'
 
 const departments: { id: QuestionBookmarkDepartment; number: string; name: string; eyebrow: string; icon: typeof Server }[] = [
@@ -13,7 +13,11 @@ const departments: { id: QuestionBookmarkDepartment; number: string; name: strin
 
 export function BookmarksPage({ navigate }: { navigate: Navigate }) {
   const bookmarks = useQuestionBookmarks()
-  const [selectedDepartment, setSelectedDepartment] = useState<QuestionBookmarkDepartment>('linux')
+  const requestedDepartment = new URLSearchParams(window.location.search).get('department')
+  const [selectedDepartment, setSelectedDepartment] = useState<QuestionBookmarkDepartment>(() => departments.find(({ id }) => id === requestedDepartment)?.id ?? 'linux')
+  useEffect(() => {
+    setSelectedDepartment(departments.find(({ id }) => id === requestedDepartment)?.id ?? 'linux')
+  }, [requestedDepartment])
   const total = bookmarks.length
   const departmentGroups: WorkspaceGroup[] = [{
     id: 'saved-departments',

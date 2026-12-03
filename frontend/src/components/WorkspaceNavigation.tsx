@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
-import { BookMarked, BookOpen, Bookmark, BriefcaseBusiness, ChevronDown, ChevronRight, ClipboardCheck, Cloud, Command, Home, Layers3, LayoutGrid, Menu, Network, PanelLeftClose, PanelLeftOpen, Search, Server, Shield, ShieldAlert, X } from 'lucide-react'
+import { BookMarked, BookOpen, Bookmark, BriefcaseBusiness, ChevronDown, ChevronRight, ClipboardCheck, Cloud, Command, Home, Layers3, LayoutGrid, Menu, Network, PanelLeftClose, PanelLeftOpen, Search, Server, Shield, ShieldAlert, Terminal, X } from 'lucide-react'
 import type { Navigate } from '../lib/navigation'
 import './workspace.css'
 
@@ -35,9 +35,9 @@ export function WorkspaceNavigation({ department, subtitle, navigate, groups, ch
     if (window.location.pathname.startsWith('/bookmarks')) return false
     try { return window.localStorage.getItem(COLLAPSED_KEY) === 'true' } catch { return false }
   })
-  const [sidebarOpen, setSidebarOpen] = useState(() => window.location.pathname.startsWith('/bookmarks'))
+  const [sidebarOpen, setSidebarOpen] = useState(() => window.location.pathname.startsWith('/bookmarks') && !window.matchMedia('(max-width: 820px)').matches)
   const [selectedRailSection, setSelectedRailSection] = useState<'departments' | 'visual' | 'practice' | null>(null)
-  const [mobilePicker, setMobilePicker] = useState<'departments' | 'visual' | null>(null)
+  const [mobilePicker, setMobilePicker] = useState<'departments' | 'visual' | 'bookmarks' | 'tests' | null>(null)
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(() => Object.fromEntries(groups.map((group) => [group.id, true])))
   const sidebarScrollRef = useRef<HTMLDivElement>(null)
   const currentPath = `${window.location.pathname}${window.location.search}`
@@ -117,28 +117,52 @@ export function WorkspaceNavigation({ department, subtitle, navigate, groups, ch
     openRailSection(section)
   }
   const openBookmarks = () => {
+    if (window.matchMedia('(max-width: 820px)').matches) {
+      setSidebarOpen(false)
+      setMobilePicker((current) => current === 'bookmarks' ? null : 'bookmarks')
+      return
+    }
     setSelectedRailSection(null)
     setCollapsedPersisted(false)
     go('/bookmarks')
     setSidebarOpen(true)
   }
+  const openTests = () => {
+    if (window.matchMedia('(max-width: 820px)').matches) {
+      setSidebarOpen(false)
+      setMobilePicker((current) => current === 'tests' ? null : 'tests')
+      return
+    }
+    go('/tests')
+  }
   const railSectionSelected = selectedRailSection !== null
   const pathname = window.location.pathname
+  const isTestRoute = pathname.startsWith('/tests')
   const isVisualRoute = /\/visual-learning(?:\/|$)/.test(pathname)
+  const isBookmarksRoute = pathname.startsWith('/bookmarks')
   const isDepartmentRoute = /^\/(linux|aws|azure)(?:\/|$)/.test(pathname) && !isVisualRoute
   const isDepartmentOverview = /^\/(linux|aws|azure)\/?$/.test(pathname)
   const iconItems = [
     { id: 'home', label: 'Home', icon: Home, href: '/', mobileActive: pathname === '/' },
     { id: 'departments', label: 'Departments', icon: LayoutGrid, action: () => selectRailSection('departments'), active: railSectionSelected && selectedRailSection === 'departments', mobileActive: mobilePicker === 'departments' || (selectedRailSection ? selectedRailSection === 'departments' : isDepartmentRoute), expanded: mobilePicker === 'departments' || (selectedRailSection && selectedRailSection === 'departments'), expandable: true },
     { id: 'visual', label: 'Visual learning', icon: Network, action: () => selectRailSection('visual'), active: railSectionSelected ? selectedRailSection === 'visual' : Boolean(visualPath && pathname === visualPath), mobileActive: mobilePicker === 'visual' || (selectedRailSection ? selectedRailSection === 'visual' : isVisualRoute), expanded: mobilePicker === 'visual' || selectedRailSection === 'visual', expandable: true },
-    { id: 'test', label: 'MCQ Tests', mobileLabel: 'Tests', icon: ClipboardCheck, action: () => go('/tests'), active: !railSectionSelected && pathname.startsWith('/tests'), mobileActive: pathname.startsWith('/tests') },
-    { id: 'bookmarks', label: 'Bookmarks', icon: Bookmark, action: openBookmarks, active: !railSectionSelected && pathname.startsWith('/bookmarks'), mobileActive: pathname.startsWith('/bookmarks') },
+    { id: 'test', label: 'MCQ Tests', mobileLabel: 'Tests', icon: ClipboardCheck, action: openTests, active: !railSectionSelected && pathname.startsWith('/tests'), mobileActive: mobilePicker === 'tests' || pathname.startsWith('/tests'), expanded: mobilePicker === 'tests', expandable: window.matchMedia('(max-width: 820px)').matches },
+    { id: 'bookmarks', label: 'Bookmarks', icon: Bookmark, action: openBookmarks, active: !railSectionSelected && pathname.startsWith('/bookmarks'), mobileActive: mobilePicker === 'bookmarks' || pathname.startsWith('/bookmarks'), expanded: window.matchMedia('(max-width: 820px)').matches ? mobilePicker === 'bookmarks' : pathname.startsWith('/bookmarks') && sidebarOpen, expandable: true },
   ]
   const departmentItems: WorkspaceItem[] = [
     { id: 'linux-department', label: 'Linux Administration', icon: Server, href: '/linux', active: window.location.pathname.startsWith('/linux') },
     { id: 'aws-department', label: 'AWS Cloud', icon: Cloud, href: '/aws', active: window.location.pathname.startsWith('/aws') },
     { id: 'azure-department', label: 'Microsoft Azure', icon: Shield, href: '/azure', active: pathname === '/azure' || (pathname.startsWith('/azure/') && !isVisualRoute) },
   ]
+  const bookmarkDepartment = new URLSearchParams(window.location.search).get('department') ?? 'linux'
+  const bookmarkDepartmentItems = departmentItems.map((item) => {
+    const departmentId = item.id.replace(/-department$/, '')
+    return { ...item, href: `/bookmarks?department=${departmentId}`, active: bookmarkDepartment === departmentId }
+  })
+  const testDepartmentItems = departmentItems.map((item) => {
+    const departmentId = item.id.replace(/-department$/, '')
+    return { ...item, href: `/tests/${departmentId}`, active: pathname === `/tests/${departmentId}` }
+  })
   const visualItems: WorkspaceItem[] = [
     { id: 'linux-visual', label: 'Linux visual learning', icon: Network, href: '/linux/visual-learning', active: window.location.pathname === '/linux/visual-learning' },
     { id: 'aws-visual', label: 'AWS Cloud visual learning', icon: Network, href: '/aws/visual-learning', active: window.location.pathname === '/aws/visual-learning' },
@@ -163,13 +187,13 @@ export function WorkspaceNavigation({ department, subtitle, navigate, groups, ch
     if (item.href) go(item.href)
   }
 
-  return <div className={`workspace-shell${collapsed ? ' is-collapsed' : ''}${sidebarOpen ? ' is-sidebar-open' : ''}${isDepartmentOverview ? ' is-department-overview' : ''}`}>
+  return <div className={`workspace-shell${collapsed ? ' is-collapsed' : ''}${sidebarOpen ? ' is-sidebar-open' : ''}${isDepartmentOverview ? ' is-department-overview' : ''}${isTestRoute ? ' is-test-route' : ''}${isVisualRoute ? ' is-visual-route' : ''}${isBookmarksRoute ? ' is-bookmarks-route' : ''}`}>
     <nav className="workspace-rail" aria-label="Workspace shortcuts">
       <a className="workspace-mark" href="/" aria-label="Fieldnotes home" onClick={(event) => { event.preventDefault(); go('/') }}><FieldnotesBrandMark /></a>
-      <button className="workspace-mobile-brand" type="button" onClick={() => go('/')} aria-label="Fieldnotes home"><FieldnotesBrandMark /></button>
+      <button className="workspace-mobile-brand" type="button" onClick={() => go('/')} aria-label="Fieldnotes home"><span className="workspace-mobile-brand-icon" aria-hidden="true"><Terminal size={18} strokeWidth={1.8} /></span><span className="workspace-mobile-brand-name">fieldnotes<span>.</span></span></button>
       <button className="workspace-mobile-toggle" type="button" aria-label={sidebarOpen ? 'Close workspace navigation' : 'Open workspace navigation'} aria-expanded={sidebarOpen} onClick={() => setSidebarOpen((value) => !value)}>{sidebarOpen ? <X size={20} /> : <Menu size={20} />}</button>
       <div className="workspace-rail-divider" />
-      <div className="workspace-rail-links">{iconItems.map(({ id, label, mobileLabel, icon: Icon, href, action, active, mobileActive, expandable, expanded }) => <button key={id} type="button" className={`workspace-rail-link${active ? ' is-active' : ''}${mobileActive ? ' is-mobile-active' : ''}`} aria-label={label} aria-current={(active || mobileActive) && !expandable ? 'page' : undefined} aria-expanded={expandable ? Boolean(expanded ?? active) : undefined} aria-controls={expandable ? (id === 'departments' || id === 'visual' ? 'workspace-mobile-picker' : 'workspace-sidebar') : undefined} data-tooltip={label} onClick={() => href ? go(href) : action?.()}><Icon size={19} strokeWidth={1.8} /><span className="workspace-rail-label">{mobileLabel ?? label}</span></button>)}</div>
+      <div className="workspace-rail-links">{iconItems.map(({ id, label, mobileLabel, icon: Icon, href, action, active, mobileActive, expandable, expanded }) => <button key={id} type="button" className={`workspace-rail-link${active ? ' is-active' : ''}${mobileActive ? ' is-mobile-active' : ''}`} aria-label={label} aria-current={(active || mobileActive) && !expandable ? 'page' : undefined} aria-expanded={expandable ? Boolean(expanded ?? active) : undefined} aria-controls={expandable ? (id === 'bookmarks' && !window.matchMedia('(max-width: 820px)').matches ? 'workspace-sidebar' : id === 'departments' || id === 'visual' || id === 'bookmarks' || id === 'test' ? 'workspace-mobile-picker' : 'workspace-sidebar') : undefined} data-tooltip={label} onClick={() => href ? go(href) : action?.()}><Icon size={19} strokeWidth={1.8} /><span className="workspace-rail-label">{mobileLabel ?? label}</span></button>)}</div>
       <div className="workspace-rail-bottom">
         <button className="workspace-rail-link" type="button" aria-label={collapsed ? 'Expand navigation sidebar' : 'Collapse navigation sidebar'} data-tooltip={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} onClick={() => setCollapsedPersisted(!collapsed)}>{collapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}</button>
       </div>
@@ -177,9 +201,9 @@ export function WorkspaceNavigation({ department, subtitle, navigate, groups, ch
     {mobilePicker && <>
       <button className="workspace-mobile-picker-scrim" type="button" aria-label="Close department choices" onClick={() => setMobilePicker(null)} />
       <section className="workspace-mobile-picker" id="workspace-mobile-picker" role="dialog" aria-modal="true" aria-labelledby="workspace-mobile-picker-title">
-        <div className="workspace-mobile-picker-heading"><div><span>{mobilePicker === 'departments' ? 'DEPARTMENTS' : 'VISUAL LEARNING'}</span><h2 id="workspace-mobile-picker-title">{mobilePicker === 'departments' ? 'Choose a department' : 'Choose a visual guide'}</h2></div><button type="button" aria-label="Close department choices" onClick={() => setMobilePicker(null)}><X size={18} /></button></div>
-        <nav aria-label={mobilePicker === 'departments' ? 'Departments' : 'Visual learning departments'}>
-          {(mobilePicker === 'departments' ? departmentItems : visualItems).map((item) => {
+        <div className="workspace-mobile-picker-heading"><div><span>{mobilePicker === 'departments' ? 'DEPARTMENTS' : mobilePicker === 'visual' ? 'VISUAL LEARNING' : mobilePicker === 'bookmarks' ? 'SAVED QUESTIONS' : 'MCQ TESTS'}</span><h2 id="workspace-mobile-picker-title">{mobilePicker === 'visual' ? 'Choose a visual guide' : 'Choose a department'}</h2></div><button type="button" aria-label="Close department choices" onClick={() => setMobilePicker(null)}><X size={18} /></button></div>
+        <nav aria-label={mobilePicker === 'visual' ? 'Visual learning departments' : mobilePicker === 'bookmarks' ? 'Bookmark departments' : mobilePicker === 'tests' ? 'Test departments' : 'Departments'}>
+          {(mobilePicker === 'departments' ? departmentItems : mobilePicker === 'visual' ? visualItems : mobilePicker === 'bookmarks' ? bookmarkDepartmentItems : testDepartmentItems).map((item) => {
             const Icon = item.icon ?? BookOpen
             return <button type="button" key={item.id} className={`workspace-mobile-picker-item${item.active ? ' is-current' : ''}`} aria-current={item.active ? 'page' : undefined} onClick={() => item.href && go(item.href)}><Icon size={18} strokeWidth={1.7} /><span>{item.label}</span><ChevronRight size={16} /></button>
           })}
