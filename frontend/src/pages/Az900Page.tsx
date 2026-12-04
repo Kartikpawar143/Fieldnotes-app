@@ -209,12 +209,13 @@ function Az900TopicPicker({ sections, unlockedSectionIds, completedLessonIds, ac
     {sections.map((section) => {
       const sectionCompleted = section.lessons.filter((lesson) => completedLessonIds.includes(lesson.id)).length
       const locked = !unlockedSectionIds.has(section.id)
-      return <details className={`az900-topic-option${locked ? ' is-locked' : ''}`} key={section.id} open={!locked && section.id === expandedSectionId}>
-        <summary aria-disabled={locked} onClick={(event) => { event.preventDefault(); if (!locked) setExpandedSectionId((current) => current === section.id ? undefined : section.id) }}><span className="az900-topic-option-number">{String(section.number).padStart(2, '0')}</span><span className="az900-topic-option-title"><strong>{section.title}</strong><small>{locked ? 'Locked · complete the previous topic' : `${section.lessons.length} lessons · ${section.domain}`}</small></span><span className="az900-topic-option-progress">{sectionCompleted}/{section.lessons.length}</span>{locked ? <LockKeyhole size={14} /> : <ChevronDown size={15} />}</summary>
-        {!locked && <div className="az900-topic-option-lessons">{section.lessons.map((lesson, index) => {
+      const expanded = section.id === expandedSectionId
+      return <details className={`az900-topic-option${locked ? ' is-locked' : ''}`} key={section.id} open={expanded}>
+        <summary aria-expanded={expanded} onClick={(event) => { event.preventDefault(); setExpandedSectionId((current) => current === section.id ? undefined : section.id) }}><span className="az900-topic-option-number">{String(section.number).padStart(2, '0')}</span><span className="az900-topic-option-title"><strong>{section.title}</strong><small>{locked ? 'Lessons unlock after you complete the previous topic' : `${section.lessons.length} lessons · ${section.domain}`}</small></span><span className="az900-topic-option-progress">{sectionCompleted}/{section.lessons.length}</span>{locked ? <LockKeyhole size={14} /> : <ChevronDown size={15} />}</summary>
+        {expanded && <div className="az900-topic-option-lessons">{section.lessons.map((lesson, index) => {
           const completed = completedLessonIds.includes(lesson.id)
           const active = activeLessonId === lesson.id
-          return <button type="button" key={lesson.id} className={`${completed ? 'is-complete' : ''}${active ? ' is-active' : ''}`} aria-current={active ? 'page' : undefined} onClick={() => onOpenLesson(section, lesson.id)}><span>{completed ? <Check size={13} /> : String(index + 1).padStart(2, '0')}</span><span>{lesson.title}</span><ArrowRight size={13} /></button>
+          return <button type="button" key={lesson.id} disabled={locked} title={locked ? 'Complete the previous topic to unlock this lesson.' : undefined} className={`${completed ? 'is-complete' : ''}${active ? ' is-active' : ''}`} aria-current={active ? 'page' : undefined} onClick={() => onOpenLesson(section, lesson.id)}><span>{locked ? <LockKeyhole size={12} /> : completed ? <Check size={13} /> : String(index + 1).padStart(2, '0')}</span><span>{lesson.title}</span>{locked ? <LockKeyhole size={12} /> : <ArrowRight size={13} />}</button>
         })}</div>}
       </details>
     })}
