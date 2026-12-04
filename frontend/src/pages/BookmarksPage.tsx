@@ -1,7 +1,7 @@
 import { ArrowRight, Bookmark, BookmarkX, Cloud, Server, Shield } from 'lucide-react'
 import { WorkspaceNavigation, type WorkspaceGroup } from '../components/WorkspaceNavigation'
 import type { Navigate } from '../lib/navigation'
-import { toggleQuestionBookmark, useQuestionBookmarks, type QuestionBookmarkDepartment } from '../lib/questionBookmarks'
+import { toggleDiagramBookmark, toggleQuestionBookmark, useSavedBookmarks, type QuestionBookmarkDepartment, type SavedBookmark } from '../lib/questionBookmarks'
 import { useEffect, useState } from 'react'
 import './bookmarks.css'
 
@@ -12,13 +12,13 @@ const departments: { id: QuestionBookmarkDepartment; number: string; name: strin
 ]
 
 export function BookmarksPage({ navigate }: { navigate: Navigate }) {
-  const bookmarks = useQuestionBookmarks()
+  const bookmarks = useSavedBookmarks()
   const requestedDepartment = new URLSearchParams(window.location.search).get('department')
   const [selectedDepartment, setSelectedDepartment] = useState<QuestionBookmarkDepartment>(() => departments.find(({ id }) => id === requestedDepartment)?.id ?? 'linux')
+  const [bookmarkView, setBookmarkView] = useState<'questions' | 'diagrams'>('questions')
   useEffect(() => {
     setSelectedDepartment(departments.find(({ id }) => id === requestedDepartment)?.id ?? 'linux')
   }, [requestedDepartment])
-  const total = bookmarks.length
   const departmentGroups: WorkspaceGroup[] = [{
     id: 'saved-departments',
     label: 'DEPARTMENTS',
@@ -36,24 +36,37 @@ export function BookmarksPage({ navigate }: { navigate: Navigate }) {
     <main className="learn-content saved-questions-page">
       <div className="learn-breadcrumb"><span>FIELDNOTES</span><span>/</span><span>BOOKMARKS</span></div>
       <header className="saved-questions-heading">
-        <div><span className="section-overline">YOUR STUDY LIBRARY</span><h1>{selectedDepartment ? `${departments.find((item) => item.id === selectedDepartment)?.name} bookmarks` : 'Saved questions'}<span>.</span></h1><p>{selectedDepartment ? 'Questions saved in this department.' : 'Choose a department in the sidebar to review its saved questions.'}</p></div>
-        <div className="saved-question-total"><strong>{total.toString().padStart(2, '0')}</strong><span>SAVED<br />QUESTIONS</span></div>
+        <div><span className="section-overline">YOUR STUDY LIBRARY</span><h1>{selectedDepartment ? `${departments.find((item) => item.id === selectedDepartment)?.name} bookmarks` : 'Saved items'}<span>.</span></h1><p>{selectedDepartment ? 'Switch between saved questions and visual diagrams.' : 'Choose a department in the sidebar to review saved questions and diagrams.'}</p></div>
       </header>
 
+      <div className="saved-bookmark-types" role="tablist" aria-label="Bookmark type">
+        <button type="button" role="tab" aria-selected={bookmarkView === 'questions'} className={bookmarkView === 'questions' ? 'is-active' : ''} onClick={() => setBookmarkView('questions')}><Bookmark size={15} /> Question bookmarks <span>{bookmarks.filter((item) => item.department === selectedDepartment && !isDiagramBookmark(item)).length}</span></button>
+        <button type="button" role="tab" aria-selected={bookmarkView === 'diagrams'} className={bookmarkView === 'diagrams' ? 'is-active' : ''} onClick={() => setBookmarkView('diagrams')}><Bookmark size={15} /> Diagram bookmarks <span>{bookmarks.filter((item) => item.department === selectedDepartment && isDiagramBookmark(item)).length}</span></button>
+      </div>
       <div className="saved-department-list">
         {departments.filter((department) => !selectedDepartment || department.id === selectedDepartment).map((department) => {
-          const items = bookmarks.filter((item) => item.department === department.id)
+          const items = bookmarks.filter((item) => item.department === department.id && (bookmarkView === 'diagrams' ? isDiagramBookmark(item) : !isDiagramBookmark(item)))
           return <section className="saved-department" key={department.id} aria-labelledby={`saved-${department.id}`}>
-            <header><div><span className="section-overline">{department.number} / {department.eyebrow}</span><h2 id={`saved-${department.id}`}>{department.name}</h2></div><span className="saved-department-count">{items.length.toString().padStart(2, '0')} SAVED</span></header>
-            {items.length ? <div className="saved-question-list">{items.map((item) => <article className="saved-question-row" key={`${item.department}:${item.questionId}`}>
+            <header><div><span className="section-overline">{department.number} / {department.eyebrow}</span><h2 id={`saved-${department.id}`}>{department.name} · {bookmarkView === 'diagrams' ? 'Diagram bookmarks' : 'Question bookmarks'}</h2></div><span className="saved-department-count">{items.length.toString().padStart(2, '0')} SAVED</span></header>
+            {items.length ? <div className="saved-question-list">{items.map((item) => <article className="saved-question-row" key={savedBookmarkKey(item)}>
               <button type="button" className="saved-question-open" onClick={() => navigate(item.href)}>
-                <span className="saved-question-topic">{item.topic}</span><strong>{item.question}</strong><span className="saved-question-link">Open question <ArrowRight size={14} /></span>
+                <span className="saved-question-topic">{item.topic}{isDiagramBookmark(item) ? ' · VISUAL DIAGRAM' : ''}</span><strong>{isDiagramBookmark(item) ? item.title : item.question}</strong><span className="saved-question-link">{isDiagramBookmark(item) ? 'Open diagram' : 'Open question'} <ArrowRight size={14} /></span>
               </button>
-              <button type="button" className="saved-question-remove" aria-label={`Remove bookmark: ${item.question}`} title="Remove bookmark" onClick={() => toggleQuestionBookmark(item)}><BookmarkX size={16} /></button>
-            </article>)}</div> : <div className="saved-question-empty"><Bookmark size={15} /><span>No saved questions yet.</span></div>}
+              <button type="button" className="saved-question-remove" aria-label={`Remove bookmark: ${isDiagramBookmark(item) ? item.title : item.question}`} title="Remove bookmark" onClick={() => isDiagramBookmark(item) ? toggleDiagramBookmark(item) : toggleQuestionBookmark(item)}><BookmarkX size={16} /></button>
+            </article>)}</div> : <div className="saved-question-empty"><Bookmark size={15} /><span>{bookmarkView === 'diagrams' ? 'No saved diagrams in this department yet.' : 'No saved questions in this department yet.'}</span></div>}
           </section>
         })}
       </div>
     </main>
   </WorkspaceNavigation>
+}
+
+function isDiagramBookmark(item: SavedBookmark): item is Extract<SavedBookmark, { kind: 'diagram' }> {
+  return 'kind' in item && item.kind === 'diagram'
+}
+
+function savedBookmarkKey(item: SavedBookmark): string {
+  return isDiagramBookmark(item)
+    ? `${item.department}:diagram:${item.diagramId}`
+    : `${item.department}:question:${item.questionId}`
 }

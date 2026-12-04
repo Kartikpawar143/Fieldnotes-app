@@ -60,11 +60,13 @@ test('question picker honors bounds and timer formatting handles expiry', () => 
 })
 
 test('lesson navigation, knowledge check, submission confirmation, and review are exposed on the course route', async () => {
-  const [app, page, azureLayout, linuxLayout] = await Promise.all([
+  const [app, page, azureLayout, linuxLayout, styles, azureTopNavigation] = await Promise.all([
     readFile(new URL('../src/App.tsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/pages/Az900Page.tsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/components/azure/AzureLayout.tsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/components/linux/LinuxLayout.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('../src/styles.css', import.meta.url), 'utf8'),
+    readFile(new URL('../src/components/azure/AzureTopNavigation.tsx', import.meta.url), 'utf8'),
   ])
   assert.match(app, /az900Match = pathname\.match/)
   assert.match(app, /pathname === '\/azure\/az-900'/)
@@ -73,14 +75,16 @@ test('lesson navigation, knowledge check, submission confirmation, and review ar
   assert.match(page, /Submit exam/)
   assert.match(page, /role="dialog"/)
   assert.match(page, /Recommended revision/)
-  assert.match(page, /navigate\('\/azure\/az-900\/visual-learning'\)/)
-  assert.match(azureLayout, /navigate\('\/azure\/az-900\/visual-learning'\)/)
-  assert.match(azureLayout, /az900-course-sidebar/)
-  const styles = await readFile(new URL('../src/styles.css', import.meta.url), 'utf8')
-  assert.ok(styles.includes('.learn-sidebar.az900-course-sidebar'))
+  assert.match(page, /Az900TopicPicker/)
+  assert.match(page, /canOpenNextLesson/)
+  assert.doesNotMatch(page, /RELATED SECTIONS/)
+  assert.match(azureLayout, /az900-course-frame/)
+  assert.doesNotMatch(azureLayout, /learn-menu-toggle|az900-course-sidebar/)
+  assert.match(azureTopNavigation, /path: '\/azure\/visual-learning'/)
+  assert.ok(styles.includes('.az900-topic-picker'))
   assert.ok(styles.includes('height:calc(100dvh - 64px)'))
   assert.ok(styles.includes('overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain'))
-  for (const sharedClass of ['learn-app', 'learn-header', 'learn-frame', 'learn-sidebar', 'topic-nav']) {
+  for (const sharedClass of ['learn-app', 'learn-header', 'learn-frame']) {
     assert.ok(azureLayout.includes(sharedClass) && linuxLayout.includes(sharedClass), `${sharedClass} should be shared with the Linux learning layout`)
   }
 })

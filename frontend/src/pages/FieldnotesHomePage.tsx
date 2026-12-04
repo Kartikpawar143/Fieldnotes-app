@@ -63,10 +63,6 @@ function TypewriterLine({ text, className, delayMs = 0, cursor = false }: { text
   )}{cursor && <span className="fn-type-caret" style={{ animationDelay: `${cursorDelayMs}ms` }} />}</span>
 }
 
-function FieldnotesMark() {
-  return <span className="fn-mark" aria-hidden="true"><span /><span /><span /></span>
-}
-
 function HomeHeader() {
   const [open, setOpen] = useState(false)
   const [activeSection, setActiveSection] = useState<string | null>(null)
@@ -111,7 +107,7 @@ function HomeHeader() {
 
   return <header className="fn-header">
     <div className="fn-header-inner">
-      <a href="#top" className="fn-wordmark" aria-label="Fieldnotes home" onClick={close}><FieldnotesMark /><span>fieldnotes<span className="fn-period">.</span></span></a>
+      <a href="#top" className="fn-wordmark" aria-label="Fieldnotes home" onClick={close}><img className="fn-brand-logo" src="/images/fieldnotes-logo.png" alt="" aria-hidden="true" /></a>
       <button className="fn-menu-toggle" type="button" aria-expanded={open} aria-controls="fn-primary-nav" aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen((value) => !value)}>
         <span className={`fn-menu-icon${open ? ' is-open' : ''}`} aria-hidden="true"><span className="fn-menu-bars"><i /><i /></span></span>
       </button>
@@ -318,7 +314,7 @@ export function FieldnotesHomePage() {
 
     <footer className="fn-footer" id="site-footer">
       <div className="fn-container fn-footer-main">
-        <div className="fn-footer-brand"><a className="fn-wordmark" href="#top"><FieldnotesMark /><span>fieldnotes<span className="fn-period">.</span></span></a><p>Thoughtful preparation for technical work.</p></div>
+        <div className="fn-footer-brand"><a className="fn-wordmark" href="#top" aria-label="Fieldnotes home"><img className="fn-brand-logo" src="/images/fieldnotes-logo.png" alt="" aria-hidden="true" /></a><p>Thoughtful preparation for technical work.</p></div>
         <div className="fn-footer-col"><h2>Departments</h2><a href="/linux">Linux Administration</a><a href="/aws">AWS Cloud</a><a href="/azure">Azure Administration</a></div>
         <div className="fn-footer-col"><h2>Learning resources</h2><a href="/linux/visual-learning">Linux visual learning</a><a href="/aws/visual-learning">AWS visual learning</a><a href="/azure/visual-learning">Azure visual learning</a><a href="/azure/az-900">AZ-900 course</a></div>
         <div className="fn-footer-col"><h2>About</h2><a href="#about">The Fieldnotes approach</a><a href="#learning-paths">Explore learning paths</a></div>

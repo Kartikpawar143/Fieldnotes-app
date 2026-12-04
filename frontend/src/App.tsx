@@ -88,7 +88,7 @@ function App() {
     page = <AwsPage key={slug} navigate={navigate} view="topic" slug={slug} />
   }
   if (pathname === '/linux') page = <LinuxDashboard navigate={navigate} />
-  else if (pathname === '/linux/visual-learning') page = <LinuxVisualLearningPage navigate={navigate} />
+  else if (pathname === '/linux/visual-learning') page = <LinuxVisualLearningPage navigate={navigate} requestedDiagramId={new URLSearchParams(search).get('diagram') ?? undefined} />
   else if (pathname === '/linux/questions') {
     const params = new URLSearchParams(search)
     page = <LinuxQuestionBankPage navigate={navigate} topicFilter={params.get('topic') ?? undefined} />
