@@ -1,4 +1,4 @@
-.question-progression{margin:42px 0 28px;padding:21px 0 0;border-top:1px solid var(--fn-c-28343c, #28343c)}
+.question-progression{margin:42px 0 28px;padding:21px 0 0}
 .question-progression-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
 .question-progression-heading h2{margin:7px 0 0;color:var(--fn-c-e0e7ea, #e0e7ea);font:600 20px/1.3 var(--heading)}
 .question-progression-position{color:var(--fn-c-a3b9c0, #a3b9c0);font:12px var(--mono);white-space:nowrap}

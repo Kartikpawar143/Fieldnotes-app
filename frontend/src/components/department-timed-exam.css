@@ -1,6 +1,6 @@
 .department-exam-backdrop{position:fixed;z-index:120;inset:0;display:grid;place-items:center;padding:24px;background:#05080bd9;backdrop-filter:blur(5px)}
 .department-exam-dialog{display:flex;width:min(920px,100%);max-height:min(88dvh,920px);flex-direction:column;overflow:hidden;border:1px solid var(--fn-c-34434b, #34434b);border-radius:8px;background:var(--fn-c-0d1318, #0d1318);color:var(--fn-c-dce5e9, #dce5e9);box-shadow:0 28px 90px #0009}
-.department-exam-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 26px;border-bottom:1px solid var(--fn-c-27333a, #27333a);background:var(--fn-c-0d1318, #0d1318)}
+.department-exam-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 26px;background:var(--fn-c-0d1318, #0d1318)}
 .department-exam-header .section-overline{color:var(--fn-c-8ea1a9, #8ea1a9);font:10px/1.4 var(--mono);letter-spacing:.08em}
 .department-exam-header h2{margin:6px 0 0;color:var(--fn-c-edf3f5, #edf3f5);font:600 clamp(22px,3vw,30px)/1.15 var(--heading);letter-spacing:-.035em}
 .department-exam-header h2 span{color:var(--fn-c-9edbe5, #9edbe5)}
@@ -18,11 +18,11 @@
 .department-exam-primary:active,.department-exam-footer>button:active{transform:scale(.98)}
 .department-exam-setup>.department-exam-primary{margin-top:20px}
 .department-exam-loading{margin-top:22px;padding:15px;border:1px solid var(--fn-c-29373e, #29373e);background:var(--fn-c-10181d, #10181d);color:var(--fn-c-aab8be, #aab8be);font:12px/1.5 var(--heading)}
-.department-exam-running-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 26px;border-bottom:1px solid var(--fn-c-27333a, #27333a);color:var(--fn-c-9baab1, #9baab1);font:11px var(--mono)}
+.department-exam-running-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 26px;color:var(--fn-c-9baab1, #9baab1);font:11px var(--mono)}
 .department-exam-running-heading strong{display:flex;align-items:center;gap:8px;color:var(--fn-c-b9e5eb, #b9e5eb);font:600 19px/1 var(--mono);font-variant-numeric:tabular-nums}
 .department-exam-running-heading strong.is-urgent{color:var(--fn-c-e7bb8e, #e7bb8e)}
 .department-exam-question-list{overflow-y:auto;padding:0 26px}
-.department-exam-question{padding:22px 0;border-bottom:1px solid var(--fn-c-27333a, #27333a);scroll-margin:20px}
+.department-exam-question{padding:22px 0;scroll-margin:20px}
 .department-exam-question-meta,.department-exam-review>div:first-child>span{display:flex;justify-content:space-between;gap:12px;color:var(--fn-c-82949c, #82949c);font:9px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase}
 .department-exam-question h3{max-width:760px;margin:10px 0 14px;color:var(--fn-c-e2ebee, #e2ebee);font:500 17px/1.5 var(--heading);text-wrap:pretty}
 .department-exam-question textarea{display:block;width:100%;min-height:112px;resize:vertical;padding:12px 13px;border:1px solid var(--fn-c-303d45, #303d45);border-radius:3px;outline:none;background:var(--fn-c-0a1014, #0a1014);color:var(--fn-c-dce5e9, #dce5e9);font:13px/1.6 var(--heading)}

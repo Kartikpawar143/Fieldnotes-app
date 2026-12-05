@@ -1,5 +1,5 @@
 .visual-diagram-library { margin-top:28px; }
-.visual-diagram-library-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; padding:0 0 18px; border-bottom:1px solid var(--fn-c-27313a, #27313a); }
+.visual-diagram-library-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; padding:0 0 18px; }
 .visual-diagram-library-heading h2 { margin:8px 0 7px; color:var(--fn-c-e3e9ec, #e3e9ec); font:600 clamp(22px,2.7vw,30px)/1.2 var(--heading); letter-spacing:-.7px; }
 .visual-diagram-library-heading h2 span { color:var(--fn-c-a6dfea, #a6dfea); }
 .visual-diagram-library-heading p { margin:0; color:var(--fn-c-9aa8b0, #9aa8b0); font-size:13px; line-height:1.6; }
