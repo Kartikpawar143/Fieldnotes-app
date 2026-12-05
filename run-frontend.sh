@@ -15,4 +15,4 @@ if [[ ! -d node_modules ]]; then
   npm install
 fi
 
-exec npm run dev -- --port "${FRONTEND_PORT:-3000}"
+exec npm run dev -- --host "${FRONTEND_HOST:-0.0.0.0}" --port "${FRONTEND_PORT:-3000}"

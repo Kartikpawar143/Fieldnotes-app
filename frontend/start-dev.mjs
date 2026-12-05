@@ -16,13 +16,24 @@ const animeResolver = {
   },
 }
 
+function readCliFlag(flag) {
+  const index = process.argv.indexOf(flag)
+  if (index !== -1 && index + 1 < process.argv.length) return process.argv[index + 1]
+  const prefix = `${flag}=`
+  const match = process.argv.find((arg) => arg.startsWith(prefix))
+  return match ? match.slice(prefix.length) : undefined
+}
+
+const host = readCliFlag('--host') ?? process.env.FRONTEND_HOST ?? '127.0.0.1'
+const port = Number(readCliFlag('--port') ?? process.env.FRONTEND_PORT ?? 5173)
+
 const server = await createServer({
   configFile: false,
   cacheDir: join(tmpdir(), `fieldnotes-vite-cache-${process.pid}`),
   plugins: [react(), animeResolver],
   server: {
-    host: '127.0.0.1',
-    port: 5173,
+    host,
+    port,
     strictPort: true,
     proxy: { '/api': env.VITE_API_PROXY ?? 'http://127.0.0.1:8000' },
   },

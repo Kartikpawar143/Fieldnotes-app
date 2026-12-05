@@ -28,4 +28,4 @@ fi
 source "$VENV_DIR/bin/activate"
 python -m pip install -r "$BACKEND_DIR/requirements.txt"
 cd "$BACKEND_DIR"
-exec uvicorn app.main:app --port "${BACKEND_PORT:-8000}" --reload
+exec uvicorn app.main:app --host "${BACKEND_HOST:-0.0.0.0}" --port "${BACKEND_PORT:-8000}" --reload
