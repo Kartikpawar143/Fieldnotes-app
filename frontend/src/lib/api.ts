@@ -4,11 +4,32 @@ import type { LinuxCommand, LinuxQuestion, LinuxTopic, QuestionFilters } from '.
 import type { Az900Course, Az900PracticeQuestion, Az900VisualDiagram, MCQSubmissionResponse } from '../types/azure'
 import type { AzureAdminQuestion, AzureAdminScenario, AzureAdminTopic, AzureAdminDifficulty } from '../types/azureAdmin'
 import type { AwsQuestion, AwsTopic, AwsDifficulty, AwsTroubleshootingLab, AwsVisualDiagram } from '../types/aws'
+import { getAccessToken, refreshAccessToken } from './supabase'
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? ''
 
 async function request<T>(path: string, signal?: AbortSignal, init: RequestInit = {}): Promise<T> {
-  const response = await fetch(`${API_BASE}${path}`, { ...init, headers: { Accept: 'application/json', ...(init.body ? { 'Content-Type': 'application/json' } : {}), ...init.headers }, signal })
+  const send = (accessToken: string | null) => {
+    const headers = new Headers(init.headers)
+    headers.set('Accept', 'application/json')
+    if (init.body && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json')
+
+    // The FastAPI service verifies this Supabase access token independently
+    // before any protected database operation. It is never logged.
+    if (accessToken) headers.set('Authorization', `Bearer ${accessToken}`)
+    return fetch(`${API_BASE}${path}`, { ...init, headers, signal })
+  }
+
+  let accessToken = await getAccessToken()
+  let response = await send(accessToken)
+
+  // A 401 can mean the token expired between reading the session and sending
+  // the request. Refresh once and retry; a second 401 is surfaced to the UI.
+  if (response.status === 401 && accessToken && !signal?.aborted) {
+    accessToken = await refreshAccessToken()
+    if (accessToken) response = await send(accessToken)
+  }
+
   if (!response.ok) {
     let message = `Request failed (${response.status})`
     try {

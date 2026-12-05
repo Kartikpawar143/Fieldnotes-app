@@ -21,7 +21,7 @@ test('Azure administration has distinct dashboard, library, detail, and scenario
 test('Azure page exposes filters, requested question detail fields, and interactive scenario diagnostics', () => {
   for (const field of ['short_answer', 'detailed_explanation', 'real_world_example', 'services', 'troubleshooting_steps', 'common_mistakes', 'cost_considerations', 'follow_up_questions']) assert.ok(page.includes(field))
   for (const feature of ['Search Azure interview questions', 'All topics', 'All levels', 'Expected observation', 'Safe remediation', 'AZ-900 Certification Preparation']) assert.ok(page.includes(feature))
-  for (const feature of ['Reveal expected observation', 'Reveal root-cause reasoning', 'Complete lab', 'Reset / retry', 'LAB PROGRESS', 'localStorage.setItem']) assert.ok(page.includes(feature))
+  for (const feature of ['Reveal expected observation', 'Reveal root-cause reasoning', 'Complete lab', 'Reset / retry', 'LAB PROGRESS', 'writeUserData']) assert.ok(page.includes(feature))
 })
 
 test('Azure shell reuses Linux shell classes and styling remains scoped', () => {

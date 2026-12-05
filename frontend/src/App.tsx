@@ -14,7 +14,20 @@ import { AwsVisualLearningPage } from './pages/AwsVisualLearningPage'
 import { AwsTroubleshootingPage } from './pages/AwsTroubleshootingPage'
 import { DepartmentTestsPage } from './pages/DepartmentTestsPage'
 import { BookmarksPage } from './pages/BookmarksPage'
+import { AccountPage } from './pages/AccountPage'
+import { ProgressPage } from './pages/ProgressPage'
+import { LoginPage } from './pages/auth/LoginPage'
+import { SignUpPage } from './pages/auth/SignUpPage'
+import { ForgotPasswordPage } from './pages/auth/ForgotPasswordPage'
+import { ResetPasswordPage } from './pages/auth/ResetPasswordPage'
+import { VerifyEmailPage } from './pages/auth/VerifyEmailPage'
+import { DashboardPage } from './pages/DashboardPage'
+import { RedirectIfAuthenticated, RequireAuth } from './components/auth/RouteGuards'
+import { AuthRouteLoading } from './components/auth/AuthRouteLoading'
+import { AuthGateProvider } from './components/auth/AuthGate'
 import { StartupLoader } from './components/StartupLoader'
+import { useAuth } from './lib/auth-context'
+import { safeRedirectPath } from './lib/auth-validation'
 
 const STARTUP_SEEN_KEY = 'fieldnotes.startup-loader-seen.v1'
 
@@ -23,6 +36,7 @@ function hasSeenStartupLoader() {
 }
 
 function App() {
+  const { loading: authLoading, user } = useAuth()
   const [startupState, setStartupState] = useState<'loading' | 'exiting' | 'ready'>(() => hasSeenStartupLoader() ? 'ready' : 'loading')
   const [route, setRoute] = useState(() => `${window.location.pathname}${window.location.search}`)
 
@@ -53,7 +67,30 @@ function App() {
   }, [])
 
   const [pathname, search = ''] = route.split('?')
+  const nextPath = safeRedirectPath(new URLSearchParams(search).get('next'), '/dashboard')
+  const isLandingRoute = pathname === '/'
+  const redirectAuthenticatedHome = isLandingRoute && !authLoading && Boolean(user)
+
+  // Signed-in visitors go straight into the application. replaceState keeps
+  // the landing page out of the back-button history so there is no redirect loop.
+  useEffect(() => {
+    if (!redirectAuthenticatedHome) return
+    window.history.replaceState({}, '', '/dashboard')
+    setRoute('/dashboard')
+    window.scrollTo({ top: 0 })
+  }, [redirectAuthenticatedHome])
+
+  const isAuthRoute = ['/login', '/signup', '/forgot-password', '/reset-password', '/verify-email'].includes(pathname)
+  const isAuthExperience = isAuthRoute || pathname === '/account' || pathname === '/progress' || pathname === '/dashboard'
   let page
+  if (pathname === '/dashboard') page = <RequireAuth navigate={navigate}><DashboardPage navigate={navigate} /></RequireAuth>
+  if (pathname === '/login') page = <RedirectIfAuthenticated navigate={navigate} nextPath={nextPath}><LoginPage navigate={navigate} search={search} nextPath={nextPath} /></RedirectIfAuthenticated>
+  if (pathname === '/signup') page = <RedirectIfAuthenticated navigate={navigate} nextPath={nextPath}><SignUpPage navigate={navigate} nextPath={nextPath} /></RedirectIfAuthenticated>
+  if (pathname === '/forgot-password') page = <ForgotPasswordPage navigate={navigate} search={search} />
+  if (pathname === '/reset-password') page = <ResetPasswordPage navigate={navigate} search={search} />
+  if (pathname === '/verify-email') page = <VerifyEmailPage navigate={navigate} search={search} />
+  if (pathname === '/account') page = <RequireAuth navigate={navigate}><AccountPage navigate={navigate} /></RequireAuth>
+  if (pathname === '/progress') page = <RequireAuth navigate={navigate}><ProgressPage navigate={navigate} /></RequireAuth>
   if (pathname === '/bookmarks') page = <BookmarksPage navigate={navigate} />
   if (pathname === '/tests') page = <DepartmentTestsPage navigate={navigate} />
   const testDepartmentMatch = pathname.match(/^\/tests\/(linux|aws|azure)$/)
@@ -138,9 +175,15 @@ function App() {
     page = <AzureAdministrationPage key={slug} navigate={navigate} view="scenario" slug={slug} />
   }
   if (!page && pathname === '/') page = <HomePage />
+
+  // Never paint the public landing page while the session is being checked
+  // or while a signed-in visitor is being sent into the application.
+  if (isLandingRoute && authLoading) page = <AuthRouteLoading label="Checking your session…" />
+  else if (isLandingRoute && user) page = <AuthRouteLoading label="Opening your dashboard…" />
+
   if (!page) page = <main className="route-not-found"><h1>That page isn’t here.</h1><a href="/linux">Return to Linux learning</a></main>
-  if (startupState !== 'ready') return <StartupLoader exiting={startupState === 'exiting'} />
-  return page
+  if (startupState !== 'ready' && !isAuthExperience && !user) return <StartupLoader exiting={startupState === 'exiting'} />
+  return <AuthGateProvider navigate={navigate}>{page}</AuthGateProvider>
 }
 
 export default App

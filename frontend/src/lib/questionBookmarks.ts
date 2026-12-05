@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { readUserData, useUserData, writeUserData } from './userData'
 
 export type QuestionBookmarkDepartment = 'linux' | 'aws' | 'azure'
 
@@ -24,8 +24,7 @@ export interface DiagramBookmark {
 
 export type SavedBookmark = QuestionBookmark | DiagramBookmark
 
-const STORAGE_KEY = 'fieldnotes.question-bookmarks.v1'
-const CHANGE_EVENT = 'fieldnotes:question-bookmarks-change'
+const CATEGORY = 'bookmarks' as const
 
 function isQuestionBookmark(value: unknown): value is QuestionBookmark {
   if (!value || typeof value !== 'object') return false
@@ -54,11 +53,12 @@ function isSavedBookmark(value: unknown): value is SavedBookmark {
   return isQuestionBookmark(value) || isDiagramBookmark(value)
 }
 
+function parseSavedBookmarks(value: unknown): SavedBookmark[] {
+  return Array.isArray(value) ? value.filter(isSavedBookmark) : []
+}
+
 function readSavedBookmarks(): SavedBookmark[] {
-  try {
-    const raw: unknown = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? '[]')
-    return Array.isArray(raw) ? raw.filter(isSavedBookmark) : []
-  } catch { return [] }
+  return readUserData(CATEGORY, [], parseSavedBookmarks)
 }
 
 export function readQuestionBookmarks(): QuestionBookmark[] {
@@ -69,91 +69,48 @@ export function readDiagramBookmarks(): DiagramBookmark[] {
   return readSavedBookmarks().filter((item): item is DiagramBookmark => 'kind' in item && item.kind === 'diagram')
 }
 
-function announceChange(): void {
-  window.dispatchEvent(new Event(CHANGE_EVENT))
-}
-
 export function isQuestionBookmarked(department: QuestionBookmarkDepartment, questionId: string): boolean {
   return readQuestionBookmarks().some((item) => item.department === department && item.questionId === questionId)
 }
 
-export function toggleQuestionBookmark(bookmark: QuestionBookmark): void {
+export function toggleQuestionBookmark(bookmark: QuestionBookmark): boolean {
   const current = readSavedBookmarks()
   const exists = current.some((item) => !('kind' in item && item.kind === 'diagram') && item.department === bookmark.department && item.questionId === bookmark.questionId)
   const next = exists
     ? current.filter((item) => ('kind' in item && item.kind === 'diagram') || item.department !== bookmark.department || item.questionId !== bookmark.questionId)
     : [{ ...bookmark, savedAt: new Date().toISOString() }, ...current]
-  try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next)) } catch { /* Keep question navigation usable when storage is blocked. */ }
-  announceChange()
+  return writeUserData(CATEGORY, next)
 }
 
 export function isDiagramBookmarked(department: QuestionBookmarkDepartment, diagramId: string): boolean {
   return readDiagramBookmarks().some((item) => item.department === department && item.diagramId === diagramId)
 }
 
-export function toggleDiagramBookmark(bookmark: DiagramBookmark): void {
+export function toggleDiagramBookmark(bookmark: DiagramBookmark): boolean {
   const current = readSavedBookmarks()
   const exists = current.some((item) => 'kind' in item && item.kind === 'diagram' && item.department === bookmark.department && item.diagramId === bookmark.diagramId)
   const next = exists
     ? current.filter((item) => !('kind' in item && item.kind === 'diagram' && item.department === bookmark.department && item.diagramId === bookmark.diagramId))
     : [{ ...bookmark, savedAt: new Date().toISOString() }, ...current]
-  try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next)) } catch { /* Keep diagram navigation usable when storage is blocked. */ }
-  announceChange()
+  return writeUserData(CATEGORY, next)
 }
 
 export function useQuestionBookmarks(): QuestionBookmark[] {
-  const [bookmarks, setBookmarks] = useState<QuestionBookmark[]>(readQuestionBookmarks)
-  useEffect(() => {
-    const refresh = () => setBookmarks(readQuestionBookmarks())
-    window.addEventListener(CHANGE_EVENT, refresh)
-    window.addEventListener('storage', refresh)
-    return () => {
-      window.removeEventListener(CHANGE_EVENT, refresh)
-      window.removeEventListener('storage', refresh)
-    }
-  }, [])
-  return bookmarks
+  const [bookmarks] = useUserData<SavedBookmark[]>(CATEGORY, [], parseSavedBookmarks)
+  return bookmarks.filter((item): item is QuestionBookmark => !('kind' in item && item.kind === 'diagram'))
 }
 
 export function useSavedBookmarks(): SavedBookmark[] {
-  const [bookmarks, setBookmarks] = useState<SavedBookmark[]>(readSavedBookmarks)
-  useEffect(() => {
-    const refresh = () => setBookmarks(readSavedBookmarks())
-    window.addEventListener(CHANGE_EVENT, refresh)
-    window.addEventListener('storage', refresh)
-    return () => {
-      window.removeEventListener(CHANGE_EVENT, refresh)
-      window.removeEventListener('storage', refresh)
-    }
-  }, [])
+  const [bookmarks] = useUserData<SavedBookmark[]>(CATEGORY, [], parseSavedBookmarks)
   return bookmarks
 }
 
 export function useQuestionBookmarkState(department: QuestionBookmarkDepartment, questionId: string): boolean {
-  const [saved, setSaved] = useState(() => isQuestionBookmarked(department, questionId))
-  useEffect(() => {
-    const refresh = () => setSaved(isQuestionBookmarked(department, questionId))
-    window.addEventListener(CHANGE_EVENT, refresh)
-    window.addEventListener('storage', refresh)
-    return () => {
-      window.removeEventListener(CHANGE_EVENT, refresh)
-      window.removeEventListener('storage', refresh)
-    }
-  }, [department, questionId])
-  return saved
+  const bookmarks = useQuestionBookmarks()
+  return bookmarks.some((item) => item.department === department && item.questionId === questionId)
 }
 
 export function useDiagramBookmarkState(department: QuestionBookmarkDepartment, diagramId: string): boolean {
-  const [saved, setSaved] = useState(() => isDiagramBookmarked(department, diagramId))
-  useEffect(() => {
-    const refresh = () => setSaved(isDiagramBookmarked(department, diagramId))
-    refresh()
-    window.addEventListener(CHANGE_EVENT, refresh)
-    window.addEventListener('storage', refresh)
-    return () => {
-      window.removeEventListener(CHANGE_EVENT, refresh)
-      window.removeEventListener('storage', refresh)
-    }
-  }, [department, diagramId])
-  return saved
+  const bookmarks = useSavedBookmarks()
+  return bookmarks.some((item) => 'kind' in item && item.kind === 'diagram' && item.department === department && item.diagramId === diagramId)
 }

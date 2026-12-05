@@ -68,7 +68,7 @@ test('troubleshooting routes, AWS navigation, simulation labels, and interaction
   assert.ok(page.includes('No AWS command or cloud operation is executed'))
   assert.ok(page.includes('You can choose an action now or inspect the evidence first.'))
   assert.ok(!page.includes('disabled={!evidenceReady'))
-  for (const interaction of ['INSPECT EVIDENCE', 'Show progressive hint', 'Reset / retry', 'Safe remediation', 'Verification plan', 'Interview takeaways', 'localStorage']) assert.ok(page.includes(interaction))
+  for (const interaction of ['INSPECT EVIDENCE', 'Show progressive hint', 'Reset / retry', 'Safe remediation', 'Verification plan', 'Interview takeaways', 'writeUserData']) assert.ok(page.includes(interaction))
   assert.ok(page.includes('role="button"') && page.includes("event.key === 'Enter' || event.key === ' '"))
   assert.ok(layout.includes("activeItem?: 'overview' | 'questions' | 'visual' | 'troubleshooting'"))
   assert.ok(layout.includes("go('/aws/troubleshooting')"))

@@ -6,16 +6,18 @@ import { scoreLabAttempt } from '../lib/awsTroubleshooting'
 import type { Navigate } from '../lib/navigation'
 import type { AwsQuestion, AwsTopic, AwsTroubleshootingLab, AwsVisualDiagram, AwsVisualNode } from '../types/aws'
 import { layoutAwsEdgeLabels, wrapAwsNodeLabel } from '../lib/awsVisualLearning'
+import { useRequireAuth } from '../components/auth/AuthGate'
+import { readUserData, USER_DATA_CHANGE_EVENT, writeUserData } from '../lib/userData'
 
-const PROGRESS_KEY = 'fieldnotes.aws.troubleshooting.v1'
 type LabProgress = Record<string, { bestScore: number; attempts: number; completed: boolean }>
 
+function parseLabProgress(value: unknown): LabProgress {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return {}
+  return Object.fromEntries(Object.entries(value).filter(([, item]) => item && typeof item === 'object' && Number.isFinite((item as { bestScore?: unknown }).bestScore))) as LabProgress
+}
+
 function readProgress(): LabProgress {
-  try {
-    const value: unknown = JSON.parse(window.localStorage.getItem(PROGRESS_KEY) ?? '{}')
-    if (!value || typeof value !== 'object' || Array.isArray(value)) return {}
-    return Object.fromEntries(Object.entries(value).filter(([, item]) => item && typeof item === 'object' && Number.isFinite((item as { bestScore?: unknown }).bestScore))) as LabProgress
-  } catch { return {} }
+  return readUserData('aws-troubleshooting', {}, parseLabProgress)
 }
 
 function edgePath(from: AwsVisualNode, to: AwsVisualNode) {
@@ -27,6 +29,7 @@ function edgePath(from: AwsVisualNode, to: AwsVisualNode) {
 }
 
 export function AwsTroubleshootingPage({ navigate, slug }: { navigate: Navigate; slug?: string }) {
+  const { requireAuth } = useRequireAuth()
   const [labs, setLabs] = useState<AwsTroubleshootingLab[]>([])
   const [topics, setTopics] = useState<AwsTopic[]>([])
   const [questions, setQuestions] = useState<AwsQuestion[]>([])
@@ -68,11 +71,18 @@ export function AwsTroubleshootingPage({ navigate, slug }: { navigate: Navigate;
     setSelectedNodeId(''); setOpenedEvidence([]); setDiagnosticIndex(0); setDiagnosticAnswers({}); setDiagnosticMistakes({}); setDiagnosticFeedback({}); setShownHints([]); setRootAnswer(''); setRootMistakes(0); setRootFeedback('')
   }, [slug])
 
+  useEffect(() => {
+    const refresh = () => setProgress(readProgress())
+    window.addEventListener(USER_DATA_CHANGE_EVENT, refresh)
+    refresh()
+    return () => window.removeEventListener(USER_DATA_CHANGE_EVENT, refresh)
+  }, [])
+
   const persistCompletion = (scoreValue: number) => {
     if (!lab) return
+    if (!requireAuth({ action: 'Saving AWS lab progress' })) return
     const next = { ...progress, [lab.id]: { bestScore: Math.max(progress[lab.id]?.bestScore ?? 0, scoreValue), attempts: (progress[lab.id]?.attempts ?? 0) + 1, completed: true } }
-    setProgress(next)
-    try { window.localStorage.setItem(PROGRESS_KEY, JSON.stringify(next)) } catch { /* Keep this attempt usable when storage is unavailable. */ }
+    if (writeUserData('aws-troubleshooting', next)) setProgress(next)
   }
   const resetAttempt = () => { setSelectedNodeId(''); setOpenedEvidence([]); setDiagnosticIndex(0); setDiagnosticAnswers({}); setDiagnosticMistakes({}); setDiagnosticFeedback({}); setShownHints([]); setRootAnswer(''); setRootMistakes(0); setRootFeedback('') }
   const selectDiagnostic = (stepId: string, optionId: string) => {

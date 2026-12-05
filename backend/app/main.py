@@ -3,6 +3,7 @@ import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.routes.auth import router as auth_router
 from app.routes.departments import router as departments_router
 from app.routes.health import router as health_router
 from app.routes.linux import router as linux_router
@@ -39,10 +40,11 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=cors_origins,
     allow_methods=["GET", "POST"],
-    allow_headers=["Accept", "Content-Type"],
+    allow_headers=["Accept", "Authorization", "Content-Type"],
 )
 
 app.include_router(health_router, prefix="/api")
+app.include_router(auth_router, prefix="/api")
 app.include_router(departments_router, prefix="/api")
 app.include_router(linux_router, prefix="/api")
 app.include_router(copilot_router, prefix="/api")

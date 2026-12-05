@@ -1,8 +1,9 @@
-import { ArrowLeft, Cloud, Menu, Network, Search, ShieldAlert, X } from 'lucide-react'
+import { ArrowLeft, Cloud, LayoutDashboard, Menu, Network, Search, ShieldAlert, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { AwsTopic, AwsTroubleshootingLab, AwsVisualDiagram } from '../../types/aws'
 import type { Navigate } from '../../lib/navigation'
+import { useAuth } from '../../lib/auth-context'
 import { Brand } from '../Brand'
 import { WorkspaceNavigation, workspaceIcons, type WorkspaceGroup } from '../WorkspaceNavigation'
 
@@ -18,6 +19,9 @@ export function AwsLayout({ children, topics, diagrams, labs, activeDiagramId, a
   navigate: Navigate
   practiceAction?: () => void
 }) {
+  const { user } = useAuth()
+  const homePath = user ? '/dashboard' : '/'
+  const homeLabel = user ? 'Dashboard' : 'Home'
   const [menuOpen, setMenuOpen] = useState(false)
   useEffect(() => {
     if (!menuOpen) return
@@ -42,9 +46,9 @@ export function AwsLayout({ children, topics, diagrams, labs, activeDiagramId, a
   ]
 
   return <WorkspaceNavigation department="AWS Cloud" subtitle="CLOUD LEARNING WORKSPACE" navigate={navigate} groups={groups} visualPath="/aws/visual-learning" questionsPath="/aws/questions" practiceAction={practiceAction}><div className="learn-app"><header className="learn-header">
-    <Brand variant="learn" onClick={() => go('/')} />
+    <Brand variant="learn" onClick={() => go(homePath)} />
     <div className="learn-header-label"><span className="header-status-dot" /> TECHNICAL LEARNING / AWS CLOUD</div>
-    <button className="learn-home-link" onClick={() => go('/')}><ArrowLeft size={14} /> Home</button>
+    <button className="learn-home-link" onClick={() => go(homePath)}>{user ? <LayoutDashboard size={14} /> : <ArrowLeft size={14} />} {homeLabel}</button>
     <button className="learn-menu-toggle" aria-label={menuOpen ? 'Close AWS navigation' : 'Open AWS navigation'} aria-expanded={menuOpen} aria-controls="aws-sidebar" onClick={() => setMenuOpen((open) => !open)}>{menuOpen ? <X size={20} /> : <Menu size={20} />}</button>
   </header>
   <div className="learn-frame">{menuOpen && <button className="learn-sidebar-scrim" aria-label="Close navigation menu" onClick={() => setMenuOpen(false)} />}

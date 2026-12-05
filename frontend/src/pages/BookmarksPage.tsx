@@ -1,5 +1,7 @@
 import { ArrowRight, Bookmark, BookmarkX, Cloud, Server, Shield } from 'lucide-react'
 import { WorkspaceNavigation, type WorkspaceGroup } from '../components/WorkspaceNavigation'
+import { useRequireAuth } from '../components/auth/AuthGate'
+import { useAuth } from '../lib/auth-context'
 import type { Navigate } from '../lib/navigation'
 import { toggleDiagramBookmark, toggleQuestionBookmark, useSavedBookmarks, type QuestionBookmarkDepartment, type SavedBookmark } from '../lib/questionBookmarks'
 import { useEffect, useState } from 'react'
@@ -13,6 +15,8 @@ const departments: { id: QuestionBookmarkDepartment; number: string; name: strin
 
 export function BookmarksPage({ navigate }: { navigate: Navigate }) {
   const bookmarks = useSavedBookmarks()
+  const { user } = useAuth()
+  const { requireAuth } = useRequireAuth()
   const requestedDepartment = new URLSearchParams(window.location.search).get('department')
   const [selectedDepartment, setSelectedDepartment] = useState<QuestionBookmarkDepartment>(() => departments.find(({ id }) => id === requestedDepartment)?.id ?? 'linux')
   const [bookmarkView, setBookmarkView] = useState<'questions' | 'diagrams'>('questions')
@@ -38,6 +42,12 @@ export function BookmarksPage({ navigate }: { navigate: Navigate }) {
       <header className="saved-questions-heading">
         <div><span className="section-overline">YOUR STUDY LIBRARY</span><h1>{selectedDepartment ? `${departments.find((item) => item.id === selectedDepartment)?.name} bookmarks` : 'Saved items'}<span>.</span></h1><p>{selectedDepartment ? 'Switch between saved questions and visual diagrams.' : 'Choose a department in the sidebar to review saved questions and diagrams.'}</p></div>
       </header>
+
+      {!user && <div className="saved-guest-notice">
+        <Bookmark size={16} aria-hidden="true" />
+        <div><b>Bookmarks need an account.</b><span>Create a free account to save questions and diagrams across devices.</span></div>
+        <button type="button" onClick={() => requireAuth({ action: 'Saving bookmarks', next: '/bookmarks' })}>Create account</button>
+      </div>}
 
       <div className="saved-bookmark-types" role="tablist" aria-label="Bookmark type">
         <button type="button" role="tab" aria-selected={bookmarkView === 'questions'} className={bookmarkView === 'questions' ? 'is-active' : ''} onClick={() => setBookmarkView('questions')}><Bookmark size={15} /> Question bookmarks <span>{bookmarks.filter((item) => item.department === selectedDepartment && !isDiagramBookmark(item)).length}</span></button>

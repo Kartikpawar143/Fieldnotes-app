@@ -37,16 +37,12 @@ test('progress parsing keeps valid completion, bookmark, resume, and quiz histor
   assert.equal(parsed.attempts.length, 1)
 })
 
-test('browser progress storage round-trips bookmarks and tolerates unavailable storage', () => {
-  const values = new Map()
-  globalThis.window = { localStorage: { getItem: (key) => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) } }
+test('AZ-900 progress round-trips through the validated parser', () => {
   const saved = { ...progress.emptyAz900Progress(), bookmarkedLessonIds: ['lesson-x'], completedLessonIds: ['lesson-y'] }
-  progress.writeAz900Progress(saved)
-  assert.deepEqual(progress.readAz900Progress().bookmarkedLessonIds, ['lesson-x'])
-  globalThis.window.localStorage.setItem = () => { throw new Error('storage disabled') }
-  assert.doesNotThrow(() => progress.writeAz900Progress(saved))
-  globalThis.window.localStorage.getItem = () => { throw new Error('storage disabled') }
-  assert.deepEqual(progress.readAz900Progress(), progress.emptyAz900Progress())
+  const parsed = progress.parseAz900Progress(JSON.stringify(saved))
+  assert.deepEqual(parsed.bookmarkedLessonIds, ['lesson-x'])
+  assert.deepEqual(parsed.completedLessonIds, ['lesson-y'])
+  assert.deepEqual(progress.parseAz900Progress(null), progress.emptyAz900Progress())
 })
 
 test('question picker honors bounds and timer formatting handles expiry', () => {

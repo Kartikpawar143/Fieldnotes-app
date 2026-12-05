@@ -10,6 +10,22 @@ Returns API liveness status.
 {"status":"ok"}
 ```
 
+## `GET /api/auth/me`
+
+Returns the identity from a verified Supabase access token. Send the token from the frontend session:
+
+```http
+Authorization: Bearer ACCESS_TOKEN
+```
+
+```json
+{"id":"6f3d1f8e-2b0a-4f5f-9a3c-8d7e6c5b4a21","email":"ada@example.com","role":"authenticated","full_name":"Ada Lovelace"}
+```
+
+The backend verifies the token's signature (project JWKS for ES256/RS256, or `SUPABASE_JWT_SECRET` for legacy HS256 projects), issuer, audience, and expiry before returning the user. Missing, malformed, or expired tokens return `401` with `WWW-Authenticate: Bearer`; an unconfigured server returns `503`. Ownership checks on protected operations must use the verified `sub` claim (or a database policy based on `auth.uid()`), never a user ID supplied in a request body.
+
+Public learning endpoints remain available without a token.
+
 ## `GET /api/departments`
 
 Returns the department metadata array. Each item includes `id`, `name`, `short_name`, `description`, `status`, `accent`, and `topics`. `status` is `available` or `coming_soon`. AWS topic IDs are supplied from its JSON topic catalogue; Linux and Azure currently have empty department-level topic lists.

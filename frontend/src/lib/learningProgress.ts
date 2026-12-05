@@ -1,3 +1,5 @@
+import { readUserData, writeUserData } from './userData'
+
 export type LearningDepartment = 'linux' | 'aws' | 'azure'
 
 export interface DepartmentLearningProgress {
@@ -12,7 +14,7 @@ export interface LearningProgress {
   departments: Partial<Record<LearningDepartment, DepartmentLearningProgress>>
 }
 
-const STORAGE_KEY = 'fieldnotes.learning-progress.v1'
+const CATEGORY = 'learning-progress' as const
 
 const emptyDepartmentProgress = (): DepartmentLearningProgress => ({
   visitedQuestionIds: [],
@@ -35,21 +37,20 @@ function parseDepartmentProgress(value: unknown): DepartmentLearningProgress {
   }
 }
 
+function parseLearningProgress(value: unknown): LearningProgress {
+  if (!value || typeof value !== 'object' || Array.isArray(value) || !('departments' in value)) return { departments: {} }
+  const departments = (value as { departments: unknown }).departments
+  if (!departments || typeof departments !== 'object' || Array.isArray(departments)) return { departments: {} }
+  const records = departments as Partial<Record<LearningDepartment, unknown>>
+  return { departments: {
+    ...(records.linux ? { linux: parseDepartmentProgress(records.linux) } : {}),
+    ...(records.aws ? { aws: parseDepartmentProgress(records.aws) } : {}),
+    ...(records.azure ? { azure: parseDepartmentProgress(records.azure) } : {}),
+  } }
+}
+
 export function readLearningProgress(): LearningProgress {
-  try {
-    const raw: unknown = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? '{}')
-    if (!raw || typeof raw !== 'object' || Array.isArray(raw) || !('departments' in raw)) return { departments: {} }
-    const departments = (raw as { departments: unknown }).departments
-    if (!departments || typeof departments !== 'object' || Array.isArray(departments)) return { departments: {} }
-    const records = departments as Partial<Record<LearningDepartment, unknown>>
-    return { departments: {
-      ...(records.linux ? { linux: parseDepartmentProgress(records.linux) } : {}),
-      ...(records.aws ? { aws: parseDepartmentProgress(records.aws) } : {}),
-      ...(records.azure ? { azure: parseDepartmentProgress(records.azure) } : {}),
-    } }
-  } catch {
-    return { departments: {} }
-  }
+  return readUserData(CATEGORY, { departments: {} }, parseLearningProgress)
 }
 
 function writeDepartmentProgress(department: LearningDepartment, update: (current: DepartmentLearningProgress) => DepartmentLearningProgress): LearningProgress {
@@ -60,8 +61,7 @@ function writeDepartmentProgress(department: LearningDepartment, update: (curren
       [department]: update({ ...emptyDepartmentProgress(), ...progress.departments[department] }),
     },
   }
-  try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updated)) } catch { /* Continue without persistence when storage is unavailable. */ }
-  return updated
+  return writeUserData(CATEGORY, updated) ? updated : progress
 }
 
 export function recordQuestionVisit(department: LearningDepartment, topicId: string, questionId: string, slug: string): LearningProgress {

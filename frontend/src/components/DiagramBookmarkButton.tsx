@@ -1,4 +1,5 @@
 import { Bookmark } from 'lucide-react'
+import { useRequireAuth } from './auth/AuthGate'
 import { toggleDiagramBookmark, useDiagramBookmarkState, type DiagramBookmark, type QuestionBookmarkDepartment } from '../lib/questionBookmarks'
 
 interface DiagramBookmarkButtonProps {
@@ -11,6 +12,7 @@ interface DiagramBookmarkButtonProps {
 
 export function DiagramBookmarkButton({ department, diagramId, title, topic, href }: DiagramBookmarkButtonProps) {
   const saved = useDiagramBookmarkState(department, diagramId)
+  const { requireAuth } = useRequireAuth()
   const bookmark: DiagramBookmark = { kind: 'diagram', department, diagramId, title, topic, href, savedAt: '' }
   return <button
     type="button"
@@ -18,7 +20,10 @@ export function DiagramBookmarkButton({ department, diagramId, title, topic, hre
     aria-pressed={saved}
     aria-label={`${saved ? 'Remove diagram bookmark' : 'Bookmark diagram'}: ${title}`}
     title={saved ? 'Remove diagram bookmark' : 'Bookmark diagram'}
-    onClick={() => toggleDiagramBookmark(bookmark)}
+    onClick={() => {
+      if (!requireAuth({ action: saved ? 'Removing diagram bookmarks' : 'Bookmarking diagrams' })) return
+      toggleDiagramBookmark(bookmark)
+    }}
   >
     <Bookmark size={14} fill={saved ? 'currentColor' : 'none'} />
     <span>{saved ? 'Bookmarked' : 'Bookmark diagram'}</span>

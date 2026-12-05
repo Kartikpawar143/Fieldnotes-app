@@ -10,20 +10,23 @@ import { getAz900Course, getAz900Questions, getAzureAdminQuestion, getAzureAdmin
 import type { Az900Course } from '../types/azure'
 import type { AzureAdminQuestion, AzureAdminScenario, AzureAdminTopic, AzureAdminDifficulty } from '../types/azureAdmin'
 import type { Navigate } from '../lib/navigation'
+import { useRequireAuth } from '../components/auth/AuthGate'
+import { readUserData, USER_DATA_CHANGE_EVENT, writeUserData } from '../lib/userData'
 
 type View = 'overview' | 'topic' | 'questions' | 'question' | 'scenarios' | 'scenario'
 const levels: AzureAdminDifficulty[] = ['beginner', 'intermediate', 'advanced']
-const SCENARIO_PROGRESS_KEY = 'fieldnotes.azure.scenarios.v1'
 type ScenarioProgress = Record<string, { bestScore: number; attempts: number; completed: boolean }>
 
+function parseScenarioProgress(value: unknown): ScenarioProgress {
+  return value && typeof value === 'object' && !Array.isArray(value) ? value as ScenarioProgress : {}
+}
+
 function readScenarioProgress(): ScenarioProgress {
-  try {
-    const value: unknown = JSON.parse(window.localStorage.getItem(SCENARIO_PROGRESS_KEY) ?? '{}')
-    return value && typeof value === 'object' && !Array.isArray(value) ? value as ScenarioProgress : {}
-  } catch { return {} }
+  return readUserData('azure-scenarios', {}, parseScenarioProgress)
 }
 
 export function AzureAdministrationPage({ navigate, view, slug }: { navigate: Navigate; view: View; slug?: string }) {
+  const { requireAuth } = useRequireAuth()
   const [topics, setTopics] = useState<AzureAdminTopic[]>([])
   const [questions, setQuestions] = useState<AzureAdminQuestion[]>([])
   const [scenarios, setScenarios] = useState<AzureAdminScenario[]>([])
@@ -123,13 +126,21 @@ export function AzureAdministrationPage({ navigate, view, slug }: { navigate: Na
 
   useEffect(() => { setReviewedChecks([]); setRootCauseRevealed(false); setRunCompleted(false) }, [slug])
 
+  useEffect(() => {
+    const refresh = () => setScenarioProgress(readScenarioProgress())
+    window.addEventListener(USER_DATA_CHANGE_EVENT, refresh)
+    refresh()
+    return () => window.removeEventListener(USER_DATA_CHANGE_EVENT, refresh)
+  }, [])
+
   const finishScenario = () => {
     if (!scenario || reviewedChecks.length < scenario.diagnostic_steps.length) return
+    if (!requireAuth({ action: 'Saving Azure scenario progress' })) return
     const current = scenarioProgress[scenario.id]
     const next = { ...scenarioProgress, [scenario.id]: { bestScore: Math.max(current?.bestScore ?? 0, scenarioScore), attempts: (current?.attempts ?? 0) + 1, completed: true } }
+    if (!writeUserData('azure-scenarios', next)) return
     setScenarioProgress(next)
     setRunCompleted(true)
-    try { window.localStorage.setItem(SCENARIO_PROGRESS_KEY, JSON.stringify(next)) } catch { /* Keep this scenario usable when storage is unavailable. */ }
   }
   const resetScenario = () => { setReviewedChecks([]); setRootCauseRevealed(false); setRunCompleted(false) }
 

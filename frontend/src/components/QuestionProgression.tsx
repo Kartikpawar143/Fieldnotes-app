@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { ArrowLeft, ArrowRight, Check, CircleCheck, RotateCcw } from 'lucide-react'
 import type { Navigate } from '../lib/navigation'
 import { markQuestionCompleted, markTopicCompleted, readLearningProgress, recordQuestionVisit, type LearningDepartment, type LearningProgress } from '../lib/learningProgress'
+import { useRequireAuth } from './auth/AuthGate'
+import { USER_DATA_CHANGE_EVENT } from '../lib/userData'
 import './question-progression.css'
 
 export interface ProgressionTopic { id: string; slug: string; name: string }
@@ -18,6 +20,7 @@ export function QuestionProgression({ department, topics, questions, currentSlug
 }) {
   const [progress, setProgress] = useState<LearningProgress>(() => readLearningProgress())
   const [finished, setFinished] = useState(false)
+  const { requireAuth } = useRequireAuth()
   const current = questions.find((question) => question.slug === currentSlug)
   const currentTopic = current ? topics.find((topic) => topic.id === current.topic_id) : undefined
   const topicQuestions = useMemo(() => current ? questions.filter((question) => question.topic_id === current.topic_id) : [], [questions, current])
@@ -32,6 +35,13 @@ export function QuestionProgression({ department, topics, questions, currentSlug
   const positionPercent = topicQuestions.length ? ((questionIndex + 1) / topicQuestions.length) * 100 : 0
 
   useEffect(() => {
+    const refresh = () => setProgress(readLearningProgress())
+    window.addEventListener(USER_DATA_CHANGE_EVENT, refresh)
+    refresh()
+    return () => window.removeEventListener(USER_DATA_CHANGE_EVENT, refresh)
+  }, [])
+
+  useEffect(() => {
     if (!current) return
     setProgress(recordQuestionVisit(department, current.topic_id, current.id, current.slug))
     setFinished(false)
@@ -39,8 +49,12 @@ export function QuestionProgression({ department, topics, questions, currentSlug
 
   if (!current || !currentTopic || questionIndex < 0) return null
 
-  const completeQuestion = () => setProgress(markQuestionCompleted(department, current.id))
+  const completeQuestion = () => {
+    if (!requireAuth({ action: 'Marking questions complete' })) return
+    setProgress(markQuestionCompleted(department, current.id))
+  }
   const finishTopic = () => {
+    if (!requireAuth({ action: 'Marking topics complete' })) return
     setProgress(markTopicCompleted(department, current.topic_id))
     setFinished(true)
   }

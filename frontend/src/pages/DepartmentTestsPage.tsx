@@ -2,7 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import type { Dispatch, SetStateAction } from 'react'
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, ClipboardCheck, Clock3, ListChecks, LoaderCircle, RotateCcw, Send, ShieldCheck } from 'lucide-react'
 import { WorkspaceNavigation, type WorkspaceGroup } from '../components/WorkspaceNavigation'
+import { useRequireAuth } from '../components/auth/AuthGate'
 import { getDepartmentTestAttempt, getDepartmentTestResult, getTestDepartments, startDepartmentTest, submitDepartmentTest } from '../lib/api'
+import { useAuth } from '../lib/auth-context'
+import { savePracticeResult } from '../lib/practiceResults'
 import type { Navigate } from '../lib/navigation'
 import type { TestAttemptResponse, TestDepartmentSummary, TestDifficulty, TestResultResponse } from '../types/departmentTests'
 import './mcq-tests.css'
@@ -17,6 +20,8 @@ const fullCount = (summary: TestDepartmentSummary, difficulty: TestDifficulty, t
 }
 
 export function DepartmentTestsPage({ navigate, department, attemptId, resultId }: Props) {
+  const { user } = useAuth()
+  const { requireAuth } = useRequireAuth()
   const [departments, setDepartments] = useState<TestDepartmentSummary[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -80,6 +85,10 @@ export function DepartmentTestsPage({ navigate, department, attemptId, resultId 
     return () => controller.abort()
   }, [resultId])
 
+  useEffect(() => {
+    if (result && user) savePracticeResult(result)
+  }, [result, user])
+
   const selectedDepartment = departments.find((item) => item.id === department)
   const availableCount = selectedDepartment ? fullCount(selectedDepartment, difficulty, topicId) : 0
   const groups: WorkspaceGroup[] = [{
@@ -130,7 +139,7 @@ export function DepartmentTestsPage({ navigate, department, attemptId, resultId 
 
   const pageTitle = resultId ? 'TEST RESULTS' : attemptId ? 'TEST IN PROGRESS' : department ? 'TEST CONFIGURATION' : 'DEPARTMENT TESTS'
   const content = resultId
-    ? <ResultView result={result} loading={loading && !result} error={error} navigate={navigate} />
+    ? <ResultView result={result} loading={loading && !result} error={error} navigate={navigate} guest={!user} onSaveResult={() => requireAuth({ action: 'Saving practice results', next: `/tests/results/${resultId}` })} />
     : attemptId
       ? <ExamView attempt={attempt} loading={!attempt && !error} error={error} answers={answers} setAnswers={setAnswers} markedForReview={markedForReview} setMarkedForReview={setMarkedForReview} index={questionIndex} setIndex={setQuestionIndex} remainingSeconds={remainingSeconds} confirmSubmit={confirmSubmit} setConfirmSubmit={setConfirmSubmit} submitting={submitting} submit={submit} />
       : department
@@ -205,7 +214,7 @@ function ExamView({ attempt, loading, error, answers, setAnswers, markedForRevie
   </>
 }
 
-function ResultView({ result, loading, error, navigate }: { result: TestResultResponse | null; loading: boolean; error: string; navigate: Navigate }) {
+function ResultView({ result, loading, error, navigate, guest, onSaveResult }: { result: TestResultResponse | null; loading: boolean; error: string; navigate: Navigate; guest: boolean; onSaveResult: () => void }) {
   const [showReview, setShowReview] = useState(false)
   const details = useRef<HTMLDivElement>(null)
   if (loading) return <div className="mcq-state" role="status"><LoaderCircle className="spin" size={18} /> Loading your results…</div>
@@ -214,6 +223,7 @@ function ResultView({ result, loading, error, navigate }: { result: TestResultRe
   const seconds = result.time_taken_seconds % 60
   return <>
     <header className="mcq-result-heading"><div><span className="section-overline">{result.department_name.toUpperCase()} / COMPLETED</span><h1>Test results<span>.</span></h1><p>Your answers are scored. Review the explanations and topic breakdown below.</p></div><div className="mcq-score-ring"><strong>{result.percentage}<small>%</small></strong><span>OVERALL</span></div></header>
+    {guest && <div className="mcq-guest-save" role="status"><span>This result is only available in this browser session.</span><button type="button" className="mcq-primary" onClick={onSaveResult}>Create an account to save it</button></div>}
     <section className="mcq-result-stats"><div><b>{result.correct}</b><span>CORRECT</span></div><div><b>{result.incorrect}</b><span>INCORRECT</span></div><div><b>{result.unanswered}</b><span>UNANSWERED</span></div><div><b>{minutes}:{String(seconds).padStart(2, '0')}</b><span>TIME TAKEN</span></div><div><b>{result.earned_marks}/{result.available_marks}</b><span>SCORE</span></div></section>
     <section className="mcq-topic-results"><div className="mcq-section-title"><div><span className="section-overline">PERFORMANCE BY TOPIC</span><h2>Where you stand</h2></div></div>{result.topic_performance.map((topic) => <div className="mcq-topic-result" key={topic.topic_id}><div><b>{topic.topic}</b><span>{topic.correct}/{topic.total} correct</span></div><div className="mcq-topic-track"><i style={{ width: `${topic.percentage}%` }} /></div><strong>{topic.percentage}%</strong></div>)}</section>
     <div className="mcq-result-actions"><button className="mcq-primary" onClick={() => { setShowReview(true); window.setTimeout(() => details.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30) }}>Review answers <ArrowRight size={14} /></button><button className="mcq-secondary" onClick={() => navigate(`/tests/${result.department}`)}><RotateCcw size={14} /> Retake test</button><button className="mcq-secondary" onClick={() => navigate('/tests')}>All department tests</button></div>

@@ -2,7 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Bookmark, Check, ChevronDown, Clock3, LoaderCircle, LockKeyhole, RotateCcw, ShieldCheck, Target, Timer, X } from 'lucide-react'
 import { getAz900Course, getAz900Questions, submitAz900Test } from '../lib/api'
 import { AzureLayout } from '../components/azure/AzureLayout'
-import { formatRemainingTime, nextExamSecond, pickAz900Questions, readAz900Progress, writeAz900Progress, type Az900Attempt, type Az900Progress } from '../lib/azureProgress'
+import { formatRemainingTime, nextExamSecond, pickAz900Questions, type Az900Attempt, type Az900Progress } from '../lib/azureProgress'
+import { readAz900Progress, writeAz900Progress } from '../lib/az900ProgressStore'
+import { useRequireAuth } from '../components/auth/AuthGate'
+import { USER_DATA_CHANGE_EVENT } from '../lib/userData'
 import type { Az900Course, Az900PracticeQuestion, Az900Section, MCQSubmissionResponse } from '../types/azure'
 import type { Navigate } from '../lib/navigation'
 
@@ -21,6 +24,7 @@ export function Az900Page({ navigate, sectionId, lessonId }: Props) {
   const [questions, setQuestions] = useState<Az900PracticeQuestion[]>([])
   const [error, setError] = useState('')
   const [progress, setProgress] = useState<Az900Progress>(() => readAz900Progress())
+  const { requireAuth } = useRequireAuth()
   const [quizOpen, setQuizOpen] = useState(false)
   const [quizAnswers, setQuizAnswers] = useState<Record<string, string[]>>({})
   const [quizSubmitted, setQuizSubmitted] = useState(false)
@@ -43,7 +47,22 @@ export function Az900Page({ navigate, sectionId, lessonId }: Props) {
     return () => controller.abort()
   }, [])
 
-  useEffect(() => { writeAz900Progress(progress) }, [progress])
+  useEffect(() => {
+    const refresh = () => setProgress(readAz900Progress())
+    window.addEventListener(USER_DATA_CHANGE_EVENT, refresh)
+    refresh()
+    return () => window.removeEventListener(USER_DATA_CHANGE_EVENT, refresh)
+  }, [])
+
+  const progressRef = useRef(progress)
+  progressRef.current = progress
+  const updateProgress = (updater: (value: Az900Progress) => Az900Progress): boolean => {
+    const next = updater(progressRef.current)
+    if (!writeAz900Progress(next)) return false
+    progressRef.current = next
+    setProgress(next)
+    return true
+  }
 
   useEffect(() => {
     if (!exam?.running) return
@@ -94,7 +113,7 @@ export function Az900Page({ navigate, sectionId, lessonId }: Props) {
   useEffect(() => {
     if (!exam?.result || exam.attemptSaved || !examScore) return
     const attempt: Az900Attempt = { id: `mock-${Date.now()}`, kind: 'mock', date: new Date().toISOString(), correct: examScore.correct, total: examScore.total, percentage: examScore.percentage, sectionIds: [...new Set(exam.questions.map((question) => question.section_id))] }
-    setProgress((value) => value.attempts.some((item) => item.id === attempt.id) ? value : { ...value, attempts: [...value.attempts, attempt].slice(-50) })
+    updateProgress((value) => value.attempts.some((item) => item.id === attempt.id) ? value : { ...value, attempts: [...value.attempts, attempt].slice(-50) })
     setExam((value) => value?.result ? { ...value, attemptSaved: true } : value)
   }, [exam?.result, exam?.attemptSaved, examScore?.percentage])
 
@@ -111,13 +130,16 @@ export function Az900Page({ navigate, sectionId, lessonId }: Props) {
     } else {
       navigate(targetPath)
     }
-    setProgress((value) => ({ ...value, resume: { sectionId: section.id, lessonId: lessonIdToOpen } }))
+    updateProgress((value) => ({ ...value, resume: { sectionId: section.id, lessonId: lessonIdToOpen } }))
   }
 
   const openOverview = () => { setExam(null); setQuizOpen(false); navigate('/azure/az-900') }
   const openExamSetup = () => { setExam(null); setExamCount(20); setExamMinutes(30); setExamSetupOpen(true) }
 
-  const toggleId = (field: 'completedLessonIds' | 'bookmarkedLessonIds', id: string) => setProgress((value) => ({ ...value, [field]: value[field].includes(id) ? value[field].filter((item) => item !== id) : [...value[field], id] }))
+  const toggleId = (field: 'completedLessonIds' | 'bookmarkedLessonIds', id: string) => {
+    if (!requireAuth({ action: field === 'bookmarkedLessonIds' ? 'Bookmarking AZ-900 lessons' : 'Saving AZ-900 lesson progress' })) return
+    updateProgress((value) => ({ ...value, [field]: value[field].includes(id) ? value[field].filter((item) => item !== id) : [...value[field], id] }))
+  }
 
   const submitQuiz = async () => {
     if (!current || !sectionQuestions.length || quizSubmitting) return
@@ -128,7 +150,7 @@ export function Az900Page({ navigate, sectionId, lessonId }: Props) {
       setQuizGrade(grade)
       setQuizSubmitted(true)
       const attempt: Az900Attempt = { id: `quiz-${Date.now()}`, kind: 'quiz', date: new Date().toISOString(), correct: grade.correct, total: grade.total, percentage: grade.percentage, sectionIds: [current.section.id] }
-      setProgress((value) => ({ ...value, attempts: [...value.attempts, attempt].slice(-50) }))
+      updateProgress((value) => ({ ...value, attempts: [...value.attempts, attempt].slice(-50) }))
     } catch (reason) {
       setQuizError(reason instanceof Error ? reason.message : 'Unable to submit this knowledge check.')
     } finally {

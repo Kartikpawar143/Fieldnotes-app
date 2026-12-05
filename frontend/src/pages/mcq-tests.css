@@ -116,6 +116,9 @@
 .mcq-result-heading{align-items:center;margin-bottom:23px}
 .mcq-score-ring{display:grid;width:100px;height:100px;flex:none;place-content:center;justify-items:center;border:1px solid var(--fn-c-608692, #608692);border-radius:50%;box-shadow:inset 0 0 0 5px var(--fn-c-142027, #142027);color:var(--fn-c-c9edf2, #c9edf2)}
 .mcq-score-ring strong{font:600 26px var(--heading)}.mcq-score-ring strong small{font-size:13px}.mcq-score-ring span{margin-top:2px;color:var(--fn-c-82949c, #82949c);font:8px var(--mono);letter-spacing:.6px}
+.mcq-guest-save{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:16px 0 0;padding:11px 13px;border:1px solid var(--fn-c-2d454d, #2d454d);border-radius:4px;background:var(--fn-c-111b20, #111b20);color:var(--fn-c-9aa8b1, #9aa8b1);font-size:12px;line-height:1.5}
+.mcq-guest-save .mcq-primary{flex:0 0 auto;min-height:34px;margin:0}
+@media(max-width:520px){.mcq-guest-save .mcq-primary{width:100%}}
 .mcq-result-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:27px}
 .mcq-result-stats>div{display:grid;gap:4px;padding:14px 12px}.mcq-result-stats>div:first-child{padding-left:0}
 .mcq-result-stats b{color:var(--fn-c-dcecef, #dcecef);font:500 20px var(--heading)}.mcq-result-stats span{color:var(--fn-c-75858e, #75858e);font:8px var(--mono);letter-spacing:.6px}

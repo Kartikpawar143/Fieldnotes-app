@@ -1,5 +1,6 @@
 import type { Az900PracticeQuestion } from '../types/azure'
 
+/** Legacy browser key, migrated into the signed-in user's Supabase record. */
 export const AZ900_PROGRESS_KEY = 'fieldnotes.az900.progress.v1'
 
 export interface Az900Attempt {
@@ -56,13 +57,7 @@ function isAttempt(value: unknown): value is Az900Attempt {
     && Array.isArray(item.sectionIds) && item.sectionIds.every((id) => typeof id === 'string')
 }
 
-export function readAz900Progress(): Az900Progress {
-  try { return parseAz900Progress(window.localStorage.getItem(AZ900_PROGRESS_KEY)) } catch { return emptyAz900Progress() }
-}
 
-export function writeAz900Progress(progress: Az900Progress): void {
-  try { window.localStorage.setItem(AZ900_PROGRESS_KEY, JSON.stringify(progress)) } catch { /* Storage can be unavailable in private or restricted browser contexts. */ }
-}
 
 export function pickAz900Questions(questions: Az900PracticeQuestion[], count: number, random = Math.random): Az900PracticeQuestion[] {
   const shuffled = [...questions]
