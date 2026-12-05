@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Check, Cloud, Github, Info, Layers, Network, Route, ShieldCheck, Terminal } from 'lucide-react'
 import { HomeVisualShowcase } from './HomeVisualShowcase'
+import { ThemeToggle } from '../components/ThemeToggle'
 import './home-theme/home.css'
 
 const coursePaths = [
@@ -108,28 +109,31 @@ function HomeHeader() {
   return <header className="fn-header">
     <div className="fn-header-inner">
       <a href="#top" className="fn-wordmark" aria-label="Fieldnotes home" onClick={close}><img className="fn-brand-logo" src="/images/fieldnotes-logo.png" alt="" aria-hidden="true" /></a>
-      <button className="fn-menu-toggle" type="button" aria-expanded={open} aria-controls="fn-primary-nav" aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen((value) => !value)}>
-        <span className={`fn-menu-icon${open ? ' is-open' : ''}`} aria-hidden="true"><span className="fn-menu-bars"><i /><i /></span></span>
-      </button>
-      {open && <button className="fn-nav-backdrop" type="button" aria-label="Close navigation" onClick={close} />}
-      <nav className={'fn-nav' + (open ? ' is-open' : '')} id="fn-primary-nav" aria-label="Main navigation">
-        <a href="#departments" aria-label="Departments" aria-current={activeSection === '#departments' ? 'location' : undefined} onClick={close}><Layers size={17} aria-hidden="true" /><span>Departments</span></a>
-        <a href="#learning-paths" aria-label="Learning paths" aria-current={activeSection === '#learning-paths' ? 'location' : undefined} onClick={close}><Route size={17} aria-hidden="true" /><span>Learning paths</span></a>
-        <a href="#visual-learning" aria-label="Visual learning" aria-current={activeSection === '#visual-learning' ? 'location' : undefined} onClick={close}><Network size={17} aria-hidden="true" /><span>Visual learning</span></a>
-        <a href="#about" aria-label="About" aria-current={activeSection === '#about' ? 'location' : undefined} onClick={close}><Info size={17} aria-hidden="true" /><span>About</span></a>
-        <a className="fn-nav-action" href="#learning-paths" onClick={close}>Explore learning <ArrowUpRight size={15} /></a>
-        <section className="fn-mobile-explore" aria-label="Explore Fieldnotes">
-          <div className="fn-mobile-explore-copy">
-            <span className="fn-mobile-menu-label">EXPLORE</span>
-            <p>Browse learning paths, diagrams, and practical material.</p>
-            <a href="/linux" onClick={close}>Start learning <ArrowRight size={14} /></a>
+      <div className="fn-header-right">
+        {open && <button className="fn-nav-backdrop" type="button" aria-label="Close navigation" onClick={close} />}
+        <nav className={'fn-nav' + (open ? ' is-open' : '')} id="fn-primary-nav" aria-label="Main navigation">
+          <a href="#departments" aria-label="Departments" aria-current={activeSection === '#departments' ? 'location' : undefined} onClick={close}><Layers size={17} aria-hidden="true" /><span>Departments</span></a>
+          <a href="#learning-paths" aria-label="Learning paths" aria-current={activeSection === '#learning-paths' ? 'location' : undefined} onClick={close}><Route size={17} aria-hidden="true" /><span>Learning paths</span></a>
+          <a href="#visual-learning" aria-label="Visual learning" aria-current={activeSection === '#visual-learning' ? 'location' : undefined} onClick={close}><Network size={17} aria-hidden="true" /><span>Visual learning</span></a>
+          <a href="#about" aria-label="About" aria-current={activeSection === '#about' ? 'location' : undefined} onClick={close}><Info size={17} aria-hidden="true" /><span>About</span></a>
+          <a className="fn-nav-action" href="#learning-paths" onClick={close}>Explore learning <ArrowUpRight size={15} /></a>
+          <section className="fn-mobile-explore" aria-label="Explore Fieldnotes">
+            <div className="fn-mobile-explore-copy">
+              <span className="fn-mobile-menu-label">EXPLORE</span>
+              <p>Browse learning paths, diagrams, and practical material.</p>
+              <a href="/linux" onClick={close}>Start learning <ArrowRight size={14} /></a>
+            </div>
+          </section>
+          <div className="fn-mobile-menu-footer">
+            <span>v1.0.0</span>
+            <a href="https://github.com/Kartikpawar143/Fieldnotes-app" target="_blank" rel="noreferrer"><Github size={13} /> View on GitHub</a>
           </div>
-        </section>
-        <div className="fn-mobile-menu-footer">
-          <span>v1.0.0</span>
-          <a href="https://github.com/Kartikpawar143/Fieldnotes-app" target="_blank" rel="noreferrer"><Github size={13} /> View on GitHub</a>
-        </div>
-      </nav>
+        </nav>
+        <ThemeToggle className="fn-header-theme-toggle" />
+        <button className="fn-menu-toggle" type="button" aria-expanded={open} aria-controls="fn-primary-nav" aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen((value) => !value)}>
+          <span className={`fn-menu-icon${open ? ' is-open' : ''}`} aria-hidden="true"><span className="fn-menu-bars"><i /><i /></span></span>
+        </button>
+      </div>
     </div>
   </header>
 }

@@ -32,6 +32,8 @@ export function Az900Page({ navigate, sectionId, lessonId }: Props) {
   const [exam, setExam] = useState<ExamState | null>(null)
   const [examSetupOpen, setExamSetupOpen] = useState(false)
   const examViewRef = useRef<HTMLElement | null>(null)
+  const lessonHeadingRef = useRef<HTMLDivElement | null>(null)
+  const scrollLessonIntoViewRef = useRef(false)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -58,6 +60,18 @@ export function Az900Page({ navigate, sectionId, lessonId }: Props) {
   }, [course, firstIncompleteSectionIndex])
   const currentIndex = sectionId && lessonId ? lessons.findIndex(({ section, lesson }) => section.id === sectionId && lesson.id === lessonId) : -1
   const current = currentIndex >= 0 ? lessons[currentIndex] : null
+
+  useEffect(() => {
+    if (!current || !scrollLessonIntoViewRef.current) return
+    scrollLessonIntoViewRef.current = false
+    const frame = window.requestAnimationFrame(() => {
+      lessonHeadingRef.current?.scrollIntoView({
+        behavior: 'auto',
+        block: 'start',
+      })
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [current?.section.id, current?.lesson.id])
   const sectionQuestions = current ? questions.filter((question) => question.section_id === current.section.id) : []
   const examQuestions = exam?.questions ?? []
   const examScore = exam?.grade ?? null
@@ -86,7 +100,17 @@ export function Az900Page({ navigate, sectionId, lessonId }: Props) {
 
   const openLesson = (section: Az900Section, lessonIdToOpen: string) => {
     setQuizOpen(false); setQuizAnswers({}); setQuizSubmitted(false); setQuizGrade(null); setQuizError(''); setExam(null)
-    navigate(`/azure/az-900/${section.id}/${lessonIdToOpen}`)
+    scrollLessonIntoViewRef.current = true
+    const targetPath = `/azure/az-900/${encodeURIComponent(section.id)}/${encodeURIComponent(lessonIdToOpen)}`
+    if (window.location.pathname === targetPath) {
+      scrollLessonIntoViewRef.current = false
+      lessonHeadingRef.current?.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        block: 'start',
+      })
+    } else {
+      navigate(targetPath)
+    }
     setProgress((value) => ({ ...value, resume: { sectionId: section.id, lessonId: lessonIdToOpen } }))
   }
 
@@ -163,7 +187,7 @@ export function Az900Page({ navigate, sectionId, lessonId }: Props) {
 
         {!exam && current && <section className="az900-lesson-view">
           <Az900TopicPicker sections={course.sections} unlockedSectionIds={unlockedSectionIds} completedLessonIds={progress.completedLessonIds} activeSectionId={current.section.id} activeLessonId={current.lesson.id} onOpenLesson={openLesson} />
-          <div className="dashboard-heading"><div><div className="eyebrow">SECTION {String(current.section.number).padStart(2, '0')} / {current.section.domain.toUpperCase()}</div><h1>{current.lesson.title}<span>.</span></h1><p>{current.section.objective_note}</p></div><div className="question-total"><strong>{String(current.section.number).padStart(2, '0')}</strong><span>OF 20<br />SECTIONS</span></div></div>
+          <div ref={lessonHeadingRef} className="dashboard-heading az900-lesson-heading"><div><div className="eyebrow">SECTION {String(current.section.number).padStart(2, '0')} / {current.section.domain.toUpperCase()}</div><h1>{current.lesson.title}<span>.</span></h1><p>{current.section.objective_note}</p></div><div className="question-total"><strong>{String(current.section.number).padStart(2, '0')}</strong><span>OF 20<br />SECTIONS</span></div></div>
           <div className="az900-lesson-toolbar"><span><Clock3 size={14} /> About {Math.ceil(current.section.estimated_minutes / current.section.lessons.length)} min</span><button onClick={() => setQuizOpen((value) => !value)}><Target size={14} /> {quizOpen ? 'Close knowledge check' : 'Knowledge check'}</button><button className={progress.bookmarkedLessonIds.includes(current.lesson.id) ? 'saved' : ''} onClick={() => toggleId('bookmarkedLessonIds', current.lesson.id)}><Bookmark size={14} fill={progress.bookmarkedLessonIds.includes(current.lesson.id) ? 'currentColor' : 'none'} /> {progress.bookmarkedLessonIds.includes(current.lesson.id) ? 'Bookmarked' : 'Bookmark'}</button></div>
           <article className="az900-lesson-card"><div className="az900-overline">LESSON NOTES</div><p>{current.lesson.notes}</p><div className="az900-example"><b>IN PRACTICE</b><p>{current.lesson.example}</p></div><a className="az900-learn-more" href={current.lesson.learn_more} target="_blank" rel="noreferrer">Explore the related Microsoft Learn material <ArrowRight size={14} /></a></article>
           <section className="az900-objectives"><div><span className="az900-overline">LEARNING OBJECTIVES</span><ul>{current.section.objectives.map((item) => <li key={item}>{item}</li>)}</ul></div><div><span className="az900-overline">KEY TERMINOLOGY</span><div className="az900-tags">{current.section.terminology.map((term) => <span key={term}>{term}</span>)}</div></div><div><span className="az900-overline">REVISION NOTE</span><p>{current.section.revision_notes[0]}</p></div></section>
@@ -210,14 +234,14 @@ function Az900TopicPicker({ sections, unlockedSectionIds, completedLessonIds, ac
       const sectionCompleted = section.lessons.filter((lesson) => completedLessonIds.includes(lesson.id)).length
       const locked = !unlockedSectionIds.has(section.id)
       const expanded = section.id === expandedSectionId
-      return <details className={`az900-topic-option${locked ? ' is-locked' : ''}`} key={section.id} open={expanded}>
-        <summary aria-expanded={expanded} onClick={(event) => { event.preventDefault(); setExpandedSectionId((current) => current === section.id ? undefined : section.id) }}><span className="az900-topic-option-number">{String(section.number).padStart(2, '0')}</span><span className="az900-topic-option-title"><strong>{section.title}</strong><small>{locked ? 'Lessons unlock after you complete the previous topic' : `${section.lessons.length} lessons · ${section.domain}`}</small></span><span className="az900-topic-option-progress">{sectionCompleted}/{section.lessons.length}</span>{locked ? <LockKeyhole size={14} /> : <ChevronDown size={15} />}</summary>
+      return <div className={`az900-topic-option${locked ? ' is-locked' : ''}${expanded ? ' is-open' : ''}`} key={section.id}>
+        <button type="button" className="az900-topic-option-trigger" aria-expanded={expanded} onClick={() => setExpandedSectionId((current) => current === section.id ? undefined : section.id)}><span className="az900-topic-option-number">{String(section.number).padStart(2, '0')}</span><span className="az900-topic-option-title"><strong>{section.title}</strong><small>{locked ? 'Lessons unlock after you complete the previous topic' : `${section.lessons.length} lessons · ${section.domain}`}</small></span><span className="az900-topic-option-progress">{sectionCompleted}/{section.lessons.length}</span>{locked ? <LockKeyhole size={14} /> : <ChevronDown size={15} />}</button>
         {expanded && <div className="az900-topic-option-lessons">{section.lessons.map((lesson, index) => {
           const completed = completedLessonIds.includes(lesson.id)
           const active = activeLessonId === lesson.id
           return <button type="button" key={lesson.id} disabled={locked} title={locked ? 'Complete the previous topic to unlock this lesson.' : undefined} className={`${completed ? 'is-complete' : ''}${active ? ' is-active' : ''}`} aria-current={active ? 'page' : undefined} onClick={() => onOpenLesson(section, lesson.id)}><span>{locked ? <LockKeyhole size={12} /> : completed ? <Check size={13} /> : String(index + 1).padStart(2, '0')}</span><span>{lesson.title}</span>{locked ? <LockKeyhole size={12} /> : <ArrowRight size={13} />}</button>
         })}</div>}
-      </details>
+      </div>
     })}
     <p className="az900-topic-picker-note">Complete every lesson in a topic to unlock the next topic.</p>
   </nav>

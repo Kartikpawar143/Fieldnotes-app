@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import { BookMarked, BookOpen, Bookmark, BriefcaseBusiness, Check, ChevronDown, ChevronRight, ClipboardCheck, Cloud, Command, Home, Layers3, LayoutGrid, Menu, Network, PanelLeftClose, PanelLeftOpen, Search, Server, Shield, ShieldAlert, X } from 'lucide-react'
 import type { Navigate } from '../lib/navigation'
+import { ThemeToggle } from './ThemeToggle'
 import './workspace.css'
 
 export interface WorkspaceItem {
@@ -194,10 +195,12 @@ export function WorkspaceNavigation({ department, subtitle, navigate, groups, ch
     <nav className="workspace-rail" aria-label="Workspace shortcuts">
       <a className="workspace-mark" href="/" aria-label="Fieldnotes home" onClick={(event) => { event.preventDefault(); go('/') }}><FieldnotesBrandMark /></a>
       <button className="workspace-mobile-brand" type="button" onClick={() => go('/')} aria-label="Fieldnotes home"><img src="/images/fieldnotes-logo.png" alt="" aria-hidden="true" /></button>
+      <ThemeToggle className="workspace-mobile-theme-toggle" />
       {!hideMobileToggle && <button className="workspace-mobile-toggle" type="button" aria-label={sidebarOpen ? 'Close workspace navigation' : 'Open workspace navigation'} aria-expanded={sidebarOpen} onClick={() => setSidebarOpen((value) => !value)}>{sidebarOpen ? <X size={20} /> : <Menu size={20} />}</button>}
       <div className="workspace-rail-divider" />
       <div className="workspace-rail-links">{iconItems.map(({ id, label, mobileLabel, icon: Icon, href, action, active, mobileActive, pickerOpen, expandable, expanded }) => <button key={id} type="button" className={`workspace-rail-link${active ? ' is-active' : ''}${mobileActive ? ' is-mobile-active' : ''}${pickerOpen ? ' is-picker-open' : ''}`} aria-label={label} aria-current={(active || mobileActive) && !expandable ? 'page' : undefined} aria-expanded={expandable ? Boolean(expanded ?? active) : undefined} aria-controls={expandable ? (id === 'bookmarks' && !window.matchMedia('(max-width: 820px)').matches ? 'workspace-sidebar' : id === 'departments' || id === 'visual' || id === 'bookmarks' || id === 'test' ? 'workspace-mobile-picker' : 'workspace-sidebar') : undefined} data-tooltip={label} onClick={() => href ? go(href) : action?.()}><Icon size={19} strokeWidth={1.8} /><span className="workspace-rail-label">{mobileLabel ?? label}</span></button>)}</div>
       <div className="workspace-rail-bottom">
+        <ThemeToggle className="workspace-rail-link workspace-theme-toggle" />
         <button className="workspace-rail-link" type="button" aria-label={collapsed ? 'Expand navigation sidebar' : 'Collapse navigation sidebar'} data-tooltip={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} onClick={() => setCollapsedPersisted(!collapsed)}>{collapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}</button>
       </div>
     </nav>

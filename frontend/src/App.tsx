@@ -109,7 +109,13 @@ function App() {
   if (!page && pathname === '/azure/az-900') page = <Az900Page navigate={navigate} />
   if (!page && pathname === '/azure/visual-learning') page = <AzureVisualLearningPage navigate={navigate} requestedDiagramId={new URLSearchParams(search).get('diagram') ?? undefined} />
   const az900Match = pathname.match(/^\/azure\/az-900\/([^/]+)\/([^/]+)$/)
-  if (!page && az900Match) page = <Az900Page key={`${az900Match[1]}:${az900Match[2]}`} navigate={navigate} sectionId={az900Match[1]} lessonId={az900Match[2]} />
+  if (!page && az900Match) {
+    let sectionId = az900Match[1]
+    let lessonId = az900Match[2]
+    try { sectionId = decodeURIComponent(sectionId) } catch { /* Keep raw sectionId if malformed. */ }
+    try { lessonId = decodeURIComponent(lessonId) } catch { /* Keep raw lessonId if malformed. */ }
+    page = <Az900Page navigate={navigate} sectionId={sectionId} lessonId={lessonId} />
+  }
   if (!page && pathname === '/azure') page = <AzureAdministrationPage navigate={navigate} view="overview" />
   if (!page && pathname === '/azure/questions') page = <AzureAdministrationPage navigate={navigate} view="questions" />
   const azureAdminQuestionMatch = pathname.match(/^\/azure\/questions\/([^/]+)$/)

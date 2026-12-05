@@ -14,10 +14,26 @@
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:image" content="/images/fieldnotes-logo.png" />
     <title>Fieldnotes — Technical Interview Preparation</title>
+    <script>
+      (function () {
+        var theme = null;
+        try {
+          var saved = localStorage.getItem('fieldnotes.theme.v1');
+          if (saved === 'light' || saved === 'dark') theme = saved;
+        } catch (e) {}
+        if (!theme) theme = 'dark';
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#f3f6f8' : '#0b0e12');
+      })();
+    </script>
     <style>
       .boot-screen{min-height:100vh;display:grid;place-items:center;background:#090b0e;color:#dce7eb;font:500 14px/1.5 system-ui,sans-serif}
+      html[data-theme="light"] .boot-screen{background:#f3f6f8;color:#17222b}
       .boot-screen-inner{display:flex;align-items:center;gap:12px}
       .boot-mark{width:22px;height:22px;border:1px solid #52717b;border-radius:50%;border-top-color:#9bdce8;animation:boot-spin 1s linear infinite}
+      html[data-theme="light"] .boot-mark{border-color:#c6d4dd;border-top-color:#0e7490}
       @keyframes boot-spin{to{transform:rotate(360deg)}}
       @media(prefers-reduced-motion:reduce){.boot-mark{animation:none;border-color:#9bdce8}}
     </style>

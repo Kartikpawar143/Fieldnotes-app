@@ -40,9 +40,12 @@ export interface DepartmentOverviewProps {
   secondaryPath?: { eyebrow: string; title: string; description: string; path: string; action: string; facts?: string[] }
   notice?: string
   progressDepartment?: LearningDepartment
+  showHeroMeta?: boolean
+  showHeroIdentity?: boolean
+  showTopicQuestionCount?: boolean
 }
 
-export function DepartmentOverview({ department, eyebrow, title, description, learningLevel, audience, objective, icon: DepartmentIcon, statistics, topics, features, workflow, primaryPath, questionPath, finalTitle, finalDescription, navigate, onStartTimedExam, secondaryPath, notice, progressDepartment }: DepartmentOverviewProps) {
+export function DepartmentOverview({ department, eyebrow, title, description, learningLevel, audience, objective, icon: DepartmentIcon, statistics, topics, features, workflow, primaryPath, questionPath, finalTitle, finalDescription, navigate, onStartTimedExam, secondaryPath, notice, progressDepartment, showHeroMeta = true, showHeroIdentity = true, showTopicQuestionCount = true }: DepartmentOverviewProps) {
   const move = (path: string) => navigate(path)
   const questionCount = statistics.find((stat) => stat.label.toLowerCase().includes('question'))?.value
   const continuePath = progressDepartment ? getContinueLearningPath(progressDepartment) : null
@@ -64,18 +67,18 @@ export function DepartmentOverview({ department, eyebrow, title, description, le
   }, [])
 
   return <div className="department-overview">
-    <header className="department-overview-hero">
+    <header className={`department-overview-hero${showHeroIdentity ? '' : ' is-single-column'}`}>
       <div className="department-overview-copy">
         <div className="department-overview-eyebrow"><span />{eyebrow}</div>
         <h1>{title}<span>.</span></h1>
         <p className="department-overview-lede">{description}</p>
-        <div className="department-overview-meta"><span><small>LEVEL</small>{learningLevel}</span><span><small>FOR</small>{audience}</span></div>
+        {showHeroMeta && <div className="department-overview-meta"><span><small>LEVEL</small>{learningLevel}</span><span><small>FOR</small>{audience}</span></div>}
         <div className="department-overview-actions"><button className="button-primary" onClick={() => move(primaryPath)}>Start learning <ArrowRight size={15} /></button><button className="department-overview-secondary-action" onClick={() => move(questionPath)}>Explore questions <ArrowDownRight size={15} /></button>{continuePath && <button className="department-overview-secondary-action" onClick={() => move(continuePath)}>Continue learning <ArrowRight size={15} /></button>}</div>
       </div>
-      <aside className="department-overview-identity" aria-label={`${department} learning objective`}>
+      {showHeroIdentity && <aside className="department-overview-identity" aria-label={`${department} learning objective`}>
         <div className="department-overview-identity-top"><span>{department.toUpperCase()} / FIELD GUIDE</span><DepartmentIcon size={25} strokeWidth={1.45} /></div>
         <div className="department-overview-identity-rule" /><small>WHAT YOU WILL BE ABLE TO DO</small><p>{objective}</p><span className="department-overview-identity-index">01 — 06</span>
-      </aside>
+      </aside>}
     </header>
 
     {notice && <div className="department-overview-notice">{notice}</div>}
@@ -91,10 +94,10 @@ export function DepartmentOverview({ department, eyebrow, title, description, le
 
     <section className="department-overview-section department-overview-topics" id="department-topics">
       <div className="department-overview-section-heading"><div><span>01 / THE SUBJECT</span><h2>What you’ll learn</h2></div><small>{String(topics.length).padStart(2, '0')} TOPICS</small></div>
-      <div className="department-overview-topic-list">{topics.map((topic, index) => <button className="department-overview-topic" key={topic.id} type="button" onClick={() => move(topic.path)}>
+      <div className="department-overview-topic-list">{topics.map((topic, index) => <button className={`department-overview-topic${showTopicQuestionCount ? '' : ' without-count'}`} key={topic.id} type="button" onClick={() => move(topic.path)}>
         <span className="department-overview-topic-number">{String(index + 1).padStart(2, '0')}</span>
         <span className="department-overview-topic-copy"><b>{topic.name}</b><small>{topic.description}</small></span>
-        <span className="department-overview-topic-count"><b>{topic.questionCount}</b><small>QUESTIONS</small></span><ChevronRight className="department-overview-topic-arrow" size={16} />
+        {showTopicQuestionCount && <span className="department-overview-topic-count"><b>{topic.questionCount}</b><small>QUESTIONS</small></span>}<ChevronRight className="department-overview-topic-arrow" size={16} />
       </button>)}</div>
     </section>
 

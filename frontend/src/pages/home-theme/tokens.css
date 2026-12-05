@@ -39,3 +39,40 @@
   --color-accent-hover: #d2f4fa; --color-button-hover: #d1f2f8;
   --fn-map-node-green: #8ad6a2;
 }
+
+html[data-theme='light'] .home-platform {
+  color-scheme: light;
+  --color-paper: #f4f7f9;
+  --color-paper-2: #ffffff;
+  --color-paper-3: #eaf0f4;
+  --color-ink: #162028;
+  --color-ink-2: #24323d;
+  --color-muted: #50616e;
+  --color-rule: #cad6df;
+  --color-rule-2: #dce5ec;
+  --color-grid: rgba(22, 32, 40, 0.06);
+  --color-grid-2: rgba(22, 32, 40, 0.13);
+  --color-accent: #0e7490;
+  --color-accent-ink: #ffffff;
+  --color-focus: #0e7490;
+  --fn-ink-soft: #3b4c58;
+  --fn-ink-dim: #5d6f7c;
+  --fn-line-strong: #9fb2bf;
+  --color-surface: #ffffff;
+  --color-footer: #eaf0f4;
+  --color-surface-raised: #ffffff;
+  --color-surface-hover: #edf5f8;
+  --color-node: #f8fbfc;
+  --color-node-active: #e2f3f7;
+  --color-line-map: #c5d4de;
+  --color-line-node: #b8cad5;
+  --color-line-emphasis: #7c97a6;
+  --color-label-dim: #647683;
+  --color-label-faint: #596b78;
+  --color-connector: #0e7490;
+  --color-number: #546975;
+  --color-diagram-label: #3d515d;
+  --color-accent-hover: #0b5d73;
+  --color-button-hover: #0b5d73;
+  --fn-map-node-green: #15803d;
+}
