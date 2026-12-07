@@ -70,7 +70,7 @@ export function AuthGateProvider({ navigate, children }: { navigate: Navigate; c
       onCreateAccount={() => goTo('/signup')}
       onLogIn={() => goTo('/login')}
     />
-    {saveError && <div className="user-data-toast" role="alert">
+    {saveError && <div className="user-data-toast" role="alert" data-ink-ignore>
       <LockKeyhole size={15} aria-hidden="true" />
       <span>{saveError}</span>
       <button type="button" aria-label="Dismiss save error" onClick={() => setSaveError(null)}><X size={14} /></button>
@@ -139,7 +139,7 @@ function AuthRequiredModal({ open, action, onClose, onCreateAccount, onLogIn }: 
 
   if (!open) return null
 
-  return <div className="auth-gate-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose() }}>
+  return <div className="auth-gate-backdrop" data-ink-ignore onMouseDown={(event) => { if (event.target === event.currentTarget) onClose() }}>
     <div
       ref={dialogRef}
       className="auth-gate-dialog"

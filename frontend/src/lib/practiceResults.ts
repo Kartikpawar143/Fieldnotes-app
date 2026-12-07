@@ -22,12 +22,12 @@ function isSummary(value: unknown): value is PracticeResultSummary {
     && typeof item.submittedAt === 'string'
 }
 
-function parseResults(value: unknown): PracticeResultSummary[] {
+export function parsePracticeResults(value: unknown): PracticeResultSummary[] {
   return Array.isArray(value) ? value.filter(isSummary) : []
 }
 
 export function readPracticeResults(): PracticeResultSummary[] {
-  return readUserData(CATEGORY, [], parseResults)
+  return readUserData(CATEGORY, [], parsePracticeResults)
 }
 
 /** Persists a result for the signed-in user. Returns false for guests. */

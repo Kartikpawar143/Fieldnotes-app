@@ -619,3 +619,54 @@ html[data-theme='light'] .home-platform .fn-nav > a[aria-current="location"] {
   background: rgba(14,116,144,.08);
   box-shadow: inset 2px 0 rgba(14,116,144,.6);
 }
+
+/* Interaction polish: hero copy settles in sequence, controls respond on press. */
+.home-platform .fn-hero-lead { animation: fn-enter 520ms 120ms var(--fn-ease) both; }
+.home-platform .fn-hero-actions { animation: fn-enter 520ms 220ms var(--fn-ease) both; }
+.home-platform .fn-button-primary,
+.home-platform .fn-button-secondary {
+  transition: background-color var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out), border-color var(--motion-fast) var(--ease-out), transform var(--motion-fast) var(--ease-out);
+}
+.home-platform .fn-button-primary:active,
+.home-platform .fn-button-secondary:active { transform: translateY(1px) scale(.985); }
+.home-platform .fn-button-primary svg,
+.home-platform .fn-button-secondary svg { transition: transform var(--motion-fast) var(--ease-out); }
+.home-platform .fn-button-primary:hover svg,
+.home-platform .fn-button-secondary:hover svg { transform: translateX(2px); }
+
+.fn-toast {
+  position: fixed;
+  z-index: 400;
+  left: 50%;
+  bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  max-width: calc(100vw - 28px);
+  padding: 11px 14px;
+  border: 1px solid var(--color-rule-2, rgba(141, 178, 190, .16));
+  border-radius: 8px;
+  background: var(--fn-c-11181d, #11181d);
+  color: var(--color-ink, #e8ebef);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .3);
+  font-size: 12.5px;
+  line-height: 1.4;
+  animation: fn-home-toast 3.4s var(--ease-out) both;
+}
+.fn-toast svg { flex: 0 0 auto; color: var(--fn-c-71c8a6, #71c8a6); }
+
+@keyframes fn-home-toast {
+  0% { opacity: 0; transform: translate(-50%, 10px) scale(.97); }
+  8%, 84% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -4px) scale(.99); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-platform .fn-hero-lead,
+  .home-platform .fn-hero-actions { animation: none; }
+  .home-platform .fn-button-primary:active,
+  .home-platform .fn-button-secondary:active { transform: none; }
+  .home-platform .fn-button-primary:hover svg,
+  .home-platform .fn-button-secondary:hover svg { transform: none; }
+  .fn-toast { animation: none; opacity: 1; }
+}

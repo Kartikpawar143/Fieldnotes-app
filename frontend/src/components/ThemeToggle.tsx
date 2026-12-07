@@ -1,5 +1,6 @@
 import { Moon, Sun } from 'lucide-react'
 import { useTheme } from '../lib/theme'
+import { inkOrigin } from '../lib/theme/ink/inkOrigin'
 import './theme-toggle.css'
 
 export function ThemeToggle({ className = '', tooltip }: { className?: string; tooltip?: string }) {
@@ -11,7 +12,7 @@ export function ThemeToggle({ className = '', tooltip }: { className?: string; t
     <button
       type="button"
       className={`fn-theme-toggle${isLight ? ' is-light' : ''}${className ? ` ${className}` : ''}`}
-      onClick={toggleTheme}
+      onClick={(event) => toggleTheme(inkOrigin(event, event.currentTarget))}
       aria-label={label}
       aria-pressed={isLight}
       title={label}

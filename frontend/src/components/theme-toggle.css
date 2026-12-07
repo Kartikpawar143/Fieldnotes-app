@@ -89,3 +89,11 @@ html[data-theme='light'] .fn-theme-toggle:focus-visible {
     transition: none;
   }
 }
+
+@media (pointer: coarse) {
+  .fn-theme-toggle { width: 44px; height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fn-theme-toggle:active { transform: none; }
+}

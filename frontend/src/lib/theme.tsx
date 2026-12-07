@@ -1,4 +1,6 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
+import { createThemeInkController, type ThemeInkController } from './theme/ink/themeAnimation'
+import type { Point } from './theme/ink/inkTypes'
 
 export type Theme = 'dark' | 'light'
 
@@ -10,8 +12,10 @@ const THEME_META_COLORS: Record<Theme, string> = {
 
 interface ThemeContextValue {
   theme: Theme
-  setTheme: (next: Theme) => void
-  toggleTheme: () => void
+  setTheme: (next: Theme, origin?: Point) => void
+  toggleTheme: (origin?: Point) => void
+  /** Re-captures the ink snapshots after a route or layout change. */
+  refreshThemeSnapshots: (delayMs?: number) => void
 }
 
 const ThemeContext = createContext<ThemeContextValue | null>(null)
@@ -31,6 +35,11 @@ function getInitialTheme(): Theme {
     if (attr === 'light' || attr === 'dark') return attr
   }
   return readSavedTheme() ?? 'dark'
+}
+
+function currentDocumentTheme(): Theme {
+  if (typeof document === 'undefined') return 'dark'
+  return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
 }
 
 let themeTransitionTimer: number | undefined
@@ -62,26 +71,52 @@ function applyThemeToDocument(theme: Theme, animate: boolean) {
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(getInitialTheme)
+  const inkRef = useRef<ThemeInkController | null>(null)
 
   useEffect(() => {
     applyThemeToDocument(theme, false)
+    // The initial application must run once; later changes go through commitTheme.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const setTheme = useCallback((next: Theme) => {
+  const commitTheme = useCallback((next: Theme, animate: boolean) => {
+    setThemeState(next)
+    applyThemeToDocument(next, animate)
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, next)
     } catch {
       /* Keep the theme for this session if storage is blocked. */
     }
-    setThemeState(next)
-    applyThemeToDocument(next, true)
   }, [])
 
-  const toggleTheme = useCallback(() => {
-    setTheme(theme === 'dark' ? 'light' : 'dark')
-  }, [setTheme, theme])
+  useEffect(() => {
+    const controller = createThemeInkController({
+      getTheme: currentDocumentTheme,
+      applyTheme: (next, animate) => commitTheme(next, animate),
+    })
+    inkRef.current = controller
 
-  return <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>{children}</ThemeContext.Provider>
+    return () => {
+      controller.destroy()
+      inkRef.current = null
+    }
+  }, [commitTheme])
+
+  const setTheme = useCallback((next: Theme, origin?: Point) => {
+    if (inkRef.current) inkRef.current.transitionTo(next, origin)
+    else commitTheme(next, true)
+  }, [commitTheme])
+
+  const toggleTheme = useCallback((origin?: Point) => {
+    if (inkRef.current) inkRef.current.toggle(origin)
+    else commitTheme(currentDocumentTheme() === 'dark' ? 'light' : 'dark', true)
+  }, [commitTheme])
+
+  const refreshThemeSnapshots = useCallback((delayMs = 0) => {
+    inkRef.current?.invalidate(delayMs)
+  }, [])
+
+  return <ThemeContext.Provider value={{ theme, setTheme, toggleTheme, refreshThemeSnapshots }}>{children}</ThemeContext.Provider>
 }
 
 export function useTheme(): ThemeContextValue {

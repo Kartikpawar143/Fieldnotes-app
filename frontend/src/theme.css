@@ -21,6 +21,24 @@
   --fn-accent-ink: #0d1519;
   --fn-focus-ring: #a8dce8;
   --fn-on-accent: #0d1519;
+
+  /* Shared motion language: fast feedback, calm transitions, gentle springs. */
+  --motion-fast: 140ms;
+  --motion-base: 220ms;
+  --motion-slow: 420ms;
+  --ease-standard: cubic-bezier(.2, .7, .2, 1);
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --ease-menu: cubic-bezier(.2, 1.16, .4, 1);
+
+  /* Pre-resolved alpha tints. Kept as plain rgba rather than color-mix() so
+   * canvas renderers (theme snapshots) can parse every computed colour. */
+  --fn-accent-soft: rgba(168, 220, 232, 0.08);
+  --fn-accent-line: rgba(168, 220, 232, 0.28);
+  --fn-accent-fill: rgba(168, 220, 232, 0.12);
+  --fn-ink-soft: rgba(232, 235, 239, 0.06);
+  --fn-surface-glass: rgba(17, 22, 28, 0.82);
+  --fn-surface-raised-glass: rgba(21, 28, 35, 0.72);
 }
 
 html[data-theme='light'] {
@@ -38,6 +56,13 @@ html[data-theme='light'] {
   --fn-accent-ink: #ffffff;
   --fn-focus-ring: #0e7490;
   --fn-on-accent: #ffffff;
+
+  --fn-accent-soft: rgba(14, 116, 144, 0.08);
+  --fn-accent-line: rgba(14, 116, 144, 0.26);
+  --fn-accent-fill: rgba(14, 116, 144, 0.12);
+  --fn-ink-soft: rgba(23, 34, 43, 0.05);
+  --fn-surface-glass: rgba(255, 255, 255, 0.9);
+  --fn-surface-raised-glass: rgba(255, 255, 255, 0.88);
 
   scrollbar-color: #a7b6c1 #eef2f5;
 }

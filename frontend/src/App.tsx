@@ -27,6 +27,7 @@ import { AuthRouteLoading } from './components/auth/AuthRouteLoading'
 import { AuthGateProvider } from './components/auth/AuthGate'
 import { StartupLoader } from './components/StartupLoader'
 import { useAuth } from './lib/auth-context'
+import { useTheme } from './lib/theme'
 import { safeRedirectPath } from './lib/auth-validation'
 
 const STARTUP_SEEN_KEY = 'fieldnotes.startup-loader-seen.v1'
@@ -37,6 +38,7 @@ function hasSeenStartupLoader() {
 
 function App() {
   const { loading: authLoading, user } = useAuth()
+  const { refreshThemeSnapshots } = useTheme()
   const [startupState, setStartupState] = useState<'loading' | 'exiting' | 'ready'>(() => hasSeenStartupLoader() ? 'ready' : 'loading')
   const [route, setRoute] = useState(() => `${window.location.pathname}${window.location.search}`)
 
@@ -82,6 +84,15 @@ function App() {
 
   const isAuthRoute = ['/login', '/signup', '/forgot-password', '/reset-password', '/verify-email'].includes(pathname)
   const isAuthExperience = isAuthRoute || pathname === '/account' || pathname === '/progress' || pathname === '/dashboard'
+
+  // Pre-capture the ink snapshots once the route content is stable. The
+  // controller debounces and skips capturing while the startup loader is up.
+  const inkCaptureKey = (startupState === 'ready' || isAuthExperience || user) ? pathname : null
+  useEffect(() => {
+    if (!inkCaptureKey) return
+    refreshThemeSnapshots(700)
+  }, [inkCaptureKey, refreshThemeSnapshots])
+
   let page
   if (pathname === '/dashboard') page = <RequireAuth navigate={navigate}><DashboardPage navigate={navigate} /></RequireAuth>
   if (pathname === '/login') page = <RedirectIfAuthenticated navigate={navigate} nextPath={nextPath}><LoginPage navigate={navigate} search={search} nextPath={nextPath} /></RedirectIfAuthenticated>

@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { Bookmark, ChevronDown, LogOut, Moon, Sun, TrendingUp, UserRound } from 'lucide-react'
 import { useAuth } from '../lib/auth-context'
+import { flagSignedOutNotice } from '../lib/authNotice'
 import { useTheme } from '../lib/theme'
+import { inkOrigin } from '../lib/theme/ink/inkOrigin'
 import type { Navigate } from '../lib/navigation'
 import './user-menu.css'
 
@@ -54,6 +56,7 @@ export function UserProfileMenu({ navigate, className = '', placement = 'down' }
     close()
     await signOut()
     setSigningOut(false)
+    flagSignedOutNotice()
     // Navigate after the session is cleared so the final destination is the
     // public landing page, not the login page a route guard may briefly show.
     if (navigate) navigate('/')
@@ -130,7 +133,7 @@ export function UserProfileMenu({ navigate, className = '', placement = 'down' }
       <ChevronDown className="user-menu-chevron" size={13} aria-hidden="true" />
     </button>
 
-    <div id="user-profile-menu" className={`user-menu-dropdown${open ? ' is-open' : ''}`} role="menu" aria-label="Account menu" aria-hidden={!open} onKeyDown={moveFocus}>
+    <div id="user-profile-menu" className={`user-menu-dropdown${open ? ' is-open' : ''}`} role="menu" aria-label="Account menu" aria-hidden={!open} data-ink-ignore onKeyDown={moveFocus}>
       <div className="user-menu-identity">
         <span className="user-menu-identity-avatar" aria-hidden="true">
           {showAvatar ? <img src={avatarUrl ?? ''} alt="" onError={() => setAvatarFailed(true)} /> : initialsFor(name)}
@@ -162,9 +165,15 @@ export function UserProfileMenu({ navigate, className = '', placement = 'down' }
         role="menuitem"
         className="user-menu-item user-menu-theme"
         aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-        onClick={toggleTheme}
+        onClick={(event) => {
+          const origin = inkOrigin(event, event.currentTarget)
+          close()
+          toggleTheme(origin)
+        }}
       >
-        {theme === 'dark' ? <Moon size={15} aria-hidden="true" /> : <Sun size={15} aria-hidden="true" />}
+        <span key={theme} className="user-menu-theme-icon" aria-hidden="true">
+          {theme === 'dark' ? <Moon size={15} /> : <Sun size={15} />}
+        </span>
         <span>Theme</span>
         <small className="user-menu-item-state">{theme === 'dark' ? 'Dark' : 'Light'}</small>
       </button>

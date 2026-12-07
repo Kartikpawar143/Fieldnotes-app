@@ -141,6 +141,12 @@ cd ../backend && source .venv/bin/activate && pytest tests/test_auth.py
 
 Registration, login, logout, password reset, and session restoration require a configured Supabase project and have not been exercised against a live project in this repository's automated tests.
 
+## Theme transition
+
+Theme changes use a WebGL2/GLSL ink-bleed reveal adapted from Codemure's MIT-licensed [ink-bleed-theme-changer](https://github.com/codemure-official/ink-bleed-theme-changer). The engine lives in `frontend/src/lib/theme/ink/`, is driven by the existing `ThemeProvider` and GSAP, and falls back to the existing CSS colour transition when WebGL2 is unavailable or reduced motion is requested. The attribution and MIT license notice are preserved in `frontend/src/lib/theme/ink/LICENSE` and `NOTICE.md`.
+
+Interaction motion follows the shared tokens and principle notes in [docs/design-principles.md](docs/design-principles.md).
+
 ## Verify
 
 ```bash

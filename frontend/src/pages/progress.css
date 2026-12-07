@@ -39,7 +39,7 @@
   padding: 15px;
   border: 1px solid var(--fn-border, #202830);
   border-radius: 7px;
-  background: color-mix(in srgb, var(--fn-surface-raised, #151c23) 72%, transparent);
+  background: var(--fn-surface-raised-glass);
 }
 
 .progress-block-head h2 {
@@ -68,7 +68,7 @@
   transition: border-color 160ms ease, background-color 160ms ease;
 }
 
-.progress-department:hover { border-color: var(--fn-accent, #a8dce8); background: color-mix(in srgb, var(--fn-accent, #a8dce8) 5%, var(--fn-surface, #11161c)); }
+.progress-department:hover { border-color: var(--fn-accent, #a8dce8); background: var(--fn-accent-soft); }
 .progress-department-icon { display: grid; width: 30px; height: 30px; flex: 0 0 auto; place-items: center; border: 1px solid var(--fn-border-strong, #2a363e); border-radius: 5px; color: var(--fn-accent, #a8dce8); }
 .progress-department-copy { display: grid; min-width: 0; gap: 2px; }
 .progress-department-copy b { font-size: 12.5px; font-weight: 600; }

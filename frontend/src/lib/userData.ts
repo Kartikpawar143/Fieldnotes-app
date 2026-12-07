@@ -8,6 +8,7 @@ export const USER_DATA_CATEGORIES = [
   'aws-troubleshooting',
   'azure-scenarios',
   'practice-results',
+  'learning-goals',
 ] as const
 
 export type UserDataCategory = typeof USER_DATA_CATEGORIES[number]
@@ -24,6 +25,7 @@ const LEGACY_KEYS: Record<UserDataCategory, string | null> = {
   'aws-troubleshooting': 'fieldnotes.aws.troubleshooting.v1',
   'azure-scenarios': 'fieldnotes.azure.scenarios.v1',
   'practice-results': null,
+  'learning-goals': null,
 }
 
 let ownerId: string | null = null

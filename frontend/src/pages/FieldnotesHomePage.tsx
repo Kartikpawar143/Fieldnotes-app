@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Check, Cloud, Github, Info, Layers, Network, Route, ShieldCheck, Terminal } from 'lucide-react'
 import { HomeVisualShowcase } from './HomeVisualShowcase'
 import { ThemeToggle } from '../components/ThemeToggle'
+import { consumeSignedOutNotice } from '../lib/authNotice'
 import './home-theme/home.css'
 
 const coursePaths = [
@@ -253,6 +254,15 @@ function HomeScrollCue() {
 
 export function FieldnotesHomePage() {
   const pageRef = useScrollReveals()
+  const [signedOutNotice, setSignedOutNotice] = useState(false)
+
+  useEffect(() => {
+    if (!consumeSignedOutNotice()) return
+    setSignedOutNotice(true)
+    const timer = window.setTimeout(() => setSignedOutNotice(false), 3400)
+    return () => window.clearTimeout(timer)
+  }, [])
+
   return <div className="home-platform" id="top" ref={pageRef}>
     <div className="fn-site-video-layer" aria-hidden="true"><video className="fn-site-video" autoPlay muted loop playsInline preload="metadata"><source src="/videos/motionsites-background-9c9750ac.mp4" type="video/mp4" /></video><div className="fn-site-video-overlay" /></div>
     <a className="fn-skip-link" href="#main-content">Skip to content</a>
@@ -325,5 +335,9 @@ export function FieldnotesHomePage() {
       </div>
       <div className="fn-container fn-footer-base"><span>© 2026 Fieldnotes</span><span className="fn-footer-credit" data-scroll-reveal>Created by Kartik Pawar</span><a href="#top">Back to top ↑</a></div>
     </footer>
+    {signedOutNotice && <div className="fn-toast" role="status">
+      <Check size={15} aria-hidden="true" />
+      Signed out. Your progress is saved.
+    </div>}
   </div>
 }

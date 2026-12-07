@@ -4,6 +4,7 @@ import { AuthShell, AuthLink } from '../components/auth/AuthShell'
 import { AuthRouteLoading } from '../components/auth/AuthRouteLoading'
 import { AuthField, FormAlert } from '../components/auth/AuthForm'
 import { useAuth } from '../lib/auth-context'
+import { flagSignedOutNotice } from '../lib/authNotice'
 import { validateFullName } from '../lib/auth-validation'
 import type { Navigate } from '../lib/navigation'
 
@@ -43,6 +44,7 @@ export function AccountPage({ navigate }: { navigate: Navigate }) {
     setSigningOut(true)
     await signOut()
     setSigningOut(false)
+    flagSignedOutNotice()
     navigate('/')
   }
 

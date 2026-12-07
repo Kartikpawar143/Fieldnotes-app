@@ -34,3 +34,27 @@
  .topic-completion-actions>button{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.question-progression-track span,.topic-completion-track span,.question-progression-secondary{transition:none}}
+
+/* Completion feedback: the milestone should land, not just appear. */
+.question-progression-track span,
+.topic-completion-track span { transition-timing-function: var(--ease-out); }
+
+.question-completion-action button {
+  transition: color var(--motion-fast) var(--ease-out), transform var(--motion-fast) var(--ease-out);
+}
+.question-completion-action button:hover { transform: translateY(-1px); }
+.question-completion-action button:active { transform: translateY(0) scale(.98); }
+
+.question-completed-label { animation: fn-rise-in 260ms var(--ease-out) both; }
+.question-completed-label svg { animation: fn-pop 320ms var(--ease-spring); }
+
+.topic-completion { animation: fn-rise-in 420ms var(--ease-out) both; }
+.topic-completion-mark { animation: fn-check-pop 520ms var(--ease-spring) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .question-completed-label,
+  .question-completed-label svg,
+  .topic-completion,
+  .topic-completion-mark { animation: none; }
+  .question-completion-action button:hover { transform: none; }
+}

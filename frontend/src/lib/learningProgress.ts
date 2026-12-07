@@ -37,7 +37,7 @@ function parseDepartmentProgress(value: unknown): DepartmentLearningProgress {
   }
 }
 
-function parseLearningProgress(value: unknown): LearningProgress {
+export function parseLearningProgress(value: unknown): LearningProgress {
   if (!value || typeof value !== 'object' || Array.isArray(value) || !('departments' in value)) return { departments: {} }
   const departments = (value as { departments: unknown }).departments
   if (!departments || typeof departments !== 'object' || Array.isArray(departments)) return { departments: {} }

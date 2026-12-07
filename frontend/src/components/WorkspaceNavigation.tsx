@@ -15,6 +15,8 @@ export interface WorkspaceItem {
   href?: string
   active?: boolean
   count?: number
+  badge?: string
+  disabled?: boolean
   onSelect?: () => void
 }
 
@@ -188,6 +190,7 @@ export function WorkspaceNavigation({ department, subtitle, navigate, groups, ch
   }] : []
   const displayedGroups = [...railGroup, ...groups]
   const run = (item: WorkspaceItem) => {
+    if (item.disabled) return
     if (item.onSelect) {
       if (window.matchMedia('(max-width: 1024px)').matches) setSidebarOpen(false)
       item.onSelect()
@@ -232,7 +235,7 @@ export function WorkspaceNavigation({ department, subtitle, navigate, groups, ch
           <button className="workspace-group-toggle" type="button" aria-expanded={expanded} onClick={() => setOpenGroups((current) => ({ ...current, [group.id]: !expanded }))}><span className="workspace-group-label">{group.label}</span>{expanded ? <ChevronDown size={13} /> : <ChevronRight size={13} />}</button>
           {expanded && <nav aria-label={group.label}>{group.items.map((item) => {
             const Icon = item.icon ?? BookOpen
-            return <button type="button" key={item.id} className={`workspace-nav-item${item.active ? ' is-active' : ''}`} aria-current={item.active ? 'page' : undefined} onClick={() => run(item)}><Icon size={16} strokeWidth={1.7} /><span>{item.label}</span>{typeof item.count === 'number' && item.count > 0 && <small>{item.count}</small>}</button>
+            return <button type="button" key={item.id} className={`workspace-nav-item${item.active ? ' is-active' : ''}${item.disabled ? ' is-disabled' : ''}`} aria-current={item.active ? 'page' : undefined} aria-disabled={item.disabled || undefined} disabled={item.disabled} onClick={() => run(item)}><Icon size={16} strokeWidth={1.7} /><span>{item.label}</span>{typeof item.count === 'number' && item.count > 0 ? <small>{item.count}</small> : item.badge ? <small className="workspace-nav-badge">{item.badge}</small> : null}</button>
           })}</nav>}
         </section>
       })}</div>

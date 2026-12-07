@@ -147,3 +147,83 @@
 @media(max-width:760px){.mcq-page{padding:22px 18px 44px}.mcq-heading,.mcq-result-heading{align-items:flex-start}.mcq-department-grid{grid-template-columns:1fr}.mcq-department-card{min-height:0}.mcq-config-layout{grid-template-columns:1fr}.mcq-config-summary{grid-template-columns:1fr}.mcq-exam-layout{grid-template-columns:1fr}.mcq-question-navigation{order:-1}.mcq-question-grid{grid-template-columns:repeat(8,minmax(0,1fr))}.mcq-question-grid button{aspect-ratio:1.15}.mcq-map-legend{display:flex;gap:14px}.mcq-submit-link{max-width:210px}.mcq-result-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.mcq-result-stats>div:nth-child(4){padding-left:0}.mcq-topic-result{grid-template-columns:minmax(120px,1fr) minmax(80px,1fr) 38px;gap:8px}}
 @media(max-width:520px){.mcq-heading,.mcq-result-heading,.mcq-exam-top{gap:12px}.mcq-heading h1,.mcq-result-heading h1,.mcq-exam-top h1{font-size:29px;letter-spacing:-1px}.mcq-heading-mark{display:none}.mcq-config-form{grid-template-columns:1fr;padding:15px}.mcq-start-button{width:100%}.mcq-count-stamp{padding-left:10px}.mcq-count-stamp b{font-size:25px}.mcq-count-stamp small{font-size:7px}.mcq-timer{min-width:0;padding:8px}.mcq-timer>span{font-size:14px}.mcq-timer small{font-size:7px}.mcq-question-panel{min-height:0;padding:17px}.mcq-question-panel h2{font-size:19px}.mcq-answer-option{grid-template-columns:26px minmax(0,1fr) 14px;gap:8px;padding:9px}.mcq-question-actions{align-items:stretch;flex-direction:column}.mcq-question-actions>div{display:grid;grid-template-columns:1fr 1fr}.mcq-question-actions .mcq-primary,.mcq-question-actions .mcq-secondary{width:100%}.mcq-question-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.mcq-result-heading{align-items:center}.mcq-score-ring{width:75px;height:75px;box-shadow:inset 0 0 0 4px var(--fn-c-142027, #142027)}.mcq-score-ring strong{font-size:21px}.mcq-result-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.mcq-result-stats>div:nth-child(odd){padding-left:0}.mcq-result-stats>div:nth-child(4){padding-left:12px}.mcq-topic-result{grid-template-columns:minmax(0,1fr) 44px;gap:7px}.mcq-topic-track{grid-column:1;grid-row:2}.mcq-topic-result>strong{grid-column:2;grid-row:1/3}.mcq-result-actions{display:grid;grid-template-columns:1fr}.mcq-result-actions>*{width:100%}.mcq-review-card{padding:13px}.mcq-review-card-head{font-size:8px}.mcq-dialog{padding:19px}.mcq-dialog-actions{display:grid;grid-template-columns:1fr}.mcq-dialog-actions>*{width:100%}}
 @media(prefers-reduced-motion:reduce){.mcq-page *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Motion polish for assessment interactions. */
+.mcq-answer-option {
+  transition: border-color var(--motion-fast) var(--ease-out), background-color var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out), transform var(--motion-fast) var(--ease-out);
+}
+.mcq-answer-option:active { transform: scale(.995); }
+.mcq-answer-option.is-selected .mcq-option-letter { animation: mcq-letter-pop 280ms var(--ease-spring); }
+.mcq-answer-option.is-selected > svg { animation: fn-pop 280ms var(--ease-spring); }
+
+.mcq-timer.is-urgent { animation: mcq-timer-pulse 1.8s ease-in-out infinite; }
+
+.mcq-question-grid button { transition: border-color var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out), background-color var(--motion-fast) var(--ease-out), transform var(--motion-fast) var(--ease-out); }
+.mcq-question-grid button:active { transform: scale(.94); }
+.mcq-question-grid button.is-answered { animation: mcq-map-pop 240ms var(--ease-spring); }
+
+.mcq-review-toggle .mcq-review-dot { transition: background-color var(--motion-fast) ease, border-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease; }
+.mcq-review-toggle.is-marked .mcq-review-dot { animation: fn-pop 300ms var(--ease-spring); }
+
+.mcq-score-ring { animation: mcq-ring-in 520ms var(--ease-spring) both; }
+.mcq-result-stats > div { animation: fn-rise-in 360ms var(--ease-out) both; }
+.mcq-result-stats > div:nth-child(2) { animation-delay: 45ms; }
+.mcq-result-stats > div:nth-child(3) { animation-delay: 90ms; }
+.mcq-result-stats > div:nth-child(4) { animation-delay: 135ms; }
+.mcq-result-stats > div:nth-child(5) { animation-delay: 180ms; }
+.mcq-topic-result { animation: fn-rise-in 320ms var(--ease-out) both; }
+.mcq-topic-result:nth-child(2) { animation-delay: 40ms; }
+.mcq-topic-result:nth-child(3) { animation-delay: 80ms; }
+.mcq-topic-result:nth-child(4) { animation-delay: 120ms; }
+.mcq-topic-result:nth-child(5) { animation-delay: 160ms; }
+.mcq-topic-result:nth-child(6) { animation-delay: 200ms; }
+.mcq-review-card { animation: fn-rise-in 280ms var(--ease-out) both; }
+.mcq-review-card:nth-child(2) { animation-delay: 35ms; }
+.mcq-review-card:nth-child(3) { animation-delay: 70ms; }
+.mcq-review-card:nth-child(4) { animation-delay: 105ms; }
+.mcq-review-card:nth-child(5) { animation-delay: 140ms; }
+
+@keyframes mcq-letter-pop {
+  0% { transform: scale(.7); }
+  55% { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}
+@keyframes mcq-map-pop {
+  0% { transform: scale(.82); }
+  60% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+@keyframes mcq-timer-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(190, 95, 95, 0); }
+  50% { box-shadow: 0 0 0 3px rgba(190, 95, 95, .22); }
+}
+@keyframes mcq-ring-in {
+  0% { opacity: 0; transform: scale(.82); }
+  65% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mcq-timer.is-urgent,
+  .mcq-answer-option.is-selected .mcq-option-letter,
+  .mcq-answer-option.is-selected > svg,
+  .mcq-question-grid button.is-answered,
+  .mcq-review-toggle.is-marked .mcq-review-dot,
+  .mcq-score-ring,
+  .mcq-result-stats > div,
+  .mcq-topic-result,
+  .mcq-review-card { animation: none; }
+  .mcq-answer-option:active,
+  .mcq-question-grid button:active { transform: none; }
+}
+
+/* Submission confirmation: quick, connected to the action, never blocking. */
+.mcq-dialog-scrim { animation: mcq-scrim-in 140ms ease both; }
+.mcq-dialog { animation: mcq-dialog-in 240ms var(--ease-spring) both; }
+@keyframes mcq-scrim-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mcq-dialog-in { from { opacity: 0; transform: translateY(6px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mcq-dialog-scrim,
+  .mcq-dialog { animation: none; }
+}

@@ -169,3 +169,25 @@
 @media(prefers-reduced-motion:reduce) {
   .department-overview *, .department-overview *::before, .department-overview *::after { scroll-behavior:auto !important; transition-duration:.01ms !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; }
 }
+
+/* Department entries arrive in reading order. */
+.department-overview-topic,
+.department-overview-feature { animation: fn-rise-in 340ms var(--ease-out) both; }
+.department-overview-topic:nth-child(2),
+.department-overview-feature:nth-child(2) { animation-delay: 30ms; }
+.department-overview-topic:nth-child(3),
+.department-overview-feature:nth-child(3) { animation-delay: 60ms; }
+.department-overview-topic:nth-child(4),
+.department-overview-feature:nth-child(4) { animation-delay: 90ms; }
+.department-overview-topic:nth-child(5) { animation-delay: 120ms; }
+.department-overview-topic:nth-child(6) { animation-delay: 150ms; }
+.department-overview-topic:nth-child(7) { animation-delay: 180ms; }
+.department-overview-topic:nth-child(8) { animation-delay: 210ms; }
+.department-overview-topic { transition: background-color .2s ease, transform var(--motion-fast) var(--ease-out); }
+.department-overview-topic:active { transform: scale(.995); }
+
+@media (prefers-reduced-motion: reduce) {
+  .department-overview-topic,
+  .department-overview-feature { animation: none; }
+  .department-overview-topic:active { transform: none; }
+}

@@ -64,3 +64,28 @@
 @media(prefers-reduced-motion:reduce) {
   .saved-question-open strong,.saved-question-remove,.question-bookmark-control { transition:none; }
 }
+
+/* Bookmark completion feedback: quick pop, then settle. */
+.question-bookmark-control > svg {
+  transition: transform var(--motion-fast) var(--ease-out);
+}
+.question-bookmark-control:hover > svg { transform: translateY(-1px) scale(1.06); }
+.question-bookmark-control.is-just-saved { box-shadow: 0 0 0 3px var(--fn-accent-soft); }
+.question-bookmark-control.is-just-saved > svg { animation: bookmark-pop 520ms var(--ease-spring); }
+
+@keyframes bookmark-pop {
+  0% { transform: scale(1) rotate(0); }
+  30% { transform: scale(1.32) rotate(-7deg); }
+  62% { transform: scale(.92) rotate(3deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+@media (pointer: coarse) {
+  .question-bookmark-control.is-compact { width: 44px; min-width: 44px; height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .question-bookmark-control > svg { transition: none; }
+  .question-bookmark-control:hover > svg { transform: none; }
+  .question-bookmark-control.is-just-saved > svg { animation: none; }
+}

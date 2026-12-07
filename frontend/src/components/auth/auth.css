@@ -951,3 +951,21 @@ html[data-theme='light'] .auth-route-mark { border-color: rgba(14, 116, 144, 0.2
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Auth feedback: errors arrive, success lands. */
+.auth-field-error { animation: fn-rise-in 180ms var(--ease-out); }
+.auth-field-hint { animation: fn-rise-in 180ms var(--ease-out); }
+.auth-alert { animation: fn-rise-in 220ms var(--ease-out); }
+.auth-state-icon { animation: fn-pop 420ms var(--ease-spring); }
+.auth-password-checks li svg { transition: transform var(--motion-fast) var(--ease-spring); }
+.auth-password-checks li.is-met svg { animation: fn-pop 260ms var(--ease-spring); }
+.auth-submit svg.auth-spin { animation: auth-spin 900ms linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-field-error,
+  .auth-field-hint,
+  .auth-alert,
+  .auth-state-icon,
+  .auth-password-checks li.is-met svg { animation: none; }
+  .auth-password-checks li svg { transition: none; }
+}

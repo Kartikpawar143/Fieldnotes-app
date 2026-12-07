@@ -60,7 +60,7 @@ html[data-theme='light'] .auth-gate-dialog {
 
 .auth-gate-close:hover {
   border-color: var(--fn-border, #202830);
-  background: color-mix(in srgb, var(--fn-ink, #e8ebef) 5%, transparent);
+  background: var(--fn-ink-soft);
   color: var(--fn-ink, #e8ebef);
 }
 
@@ -72,7 +72,7 @@ html[data-theme='light'] .auth-gate-dialog {
   place-items: center;
   border: 1px solid var(--fn-border-strong, #2a363e);
   border-radius: 10px;
-  background: color-mix(in srgb, var(--fn-accent, #a8dce8) 8%, transparent);
+  background: var(--fn-accent-soft);
   color: var(--fn-accent, #a8dce8);
 }
 
@@ -101,7 +101,7 @@ html[data-theme='light'] .auth-gate-dialog {
   padding: 8px 10px;
   border: 1px solid var(--fn-border, #202830);
   border-radius: 5px;
-  background: color-mix(in srgb, var(--fn-accent, #a8dce8) 5%, transparent);
+  background: var(--fn-accent-soft);
   color: var(--fn-ink-muted, #89939f);
   font-size: 11.5px;
 }
@@ -209,7 +209,7 @@ html[data-theme='light'] .auth-gate-dialog {
   cursor: pointer;
 }
 
-.user-data-toast button:hover { background: color-mix(in srgb, var(--fn-ink, #e8ebef) 8%, transparent); color: var(--fn-ink, #e8ebef); }
+.user-data-toast button:hover { background: var(--fn-ink-soft); color: var(--fn-ink, #e8ebef); }
 
 @keyframes auth-gate-fade {
   from { opacity: 0; }

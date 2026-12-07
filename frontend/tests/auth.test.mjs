@@ -129,7 +129,10 @@ test('authenticated visitors skip the landing page and get Dashboard navigation 
   assert.match(profileMenu, /toggleTheme/)
   assert.match(profileMenu, /Switch to \$\{theme === 'dark' \? 'light' : 'dark'\} theme/)
   assert.match(authShell, /\{user \? <UserProfileMenu \/> : <ThemeToggle/)
-  assert.match(dashboard, /navigation placeholder/i)
+  assert.match(dashboard, /Your Learning Overview/)
+  assert.match(dashboard, /Learning Activity/)
+  assert.match(dashboard, /Practice Performance/)
+  assert.match(dashboard, /Fieldnotes AI Assistant/)
 })
 
 test('save actions require auth and personal data goes through Supabase RLS', async () => {
