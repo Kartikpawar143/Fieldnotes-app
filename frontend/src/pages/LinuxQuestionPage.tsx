@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight, Check, ChevronRight, Clock3, Command, CornerDownRight, LoaderCircle } from 'lucide-react'
 import { LinuxLayout } from '../components/linux/LinuxLayout'
+import { QuestionBookmarkButton } from '../components/QuestionBookmarkButton'
+import { QuestionProgression } from '../components/QuestionProgression'
 import { getLinuxQuestion, getLinuxQuestions, getLinuxTopics } from '../lib/api'
 import type { LinuxQuestion, LinuxTopic } from '../types/linux'
 import type { Navigate } from '../lib/navigation'
@@ -8,6 +10,7 @@ import type { Navigate } from '../lib/navigation'
 export function LinuxQuestionPage({ slug, navigate }: { slug: string; navigate: Navigate }) {
   const [question, setQuestion] = useState<LinuxQuestion | null>(null)
   const [related, setRelated] = useState<LinuxQuestion[]>([])
+  const [progressionQuestions, setProgressionQuestions] = useState<LinuxQuestion[]>([])
   const [topics, setTopics] = useState<LinuxTopic[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -18,8 +21,9 @@ export function LinuxQuestionPage({ slug, navigate }: { slug: string; navigate: 
     Promise.all([getLinuxQuestion(slug, controller.signal), getLinuxTopics(controller.signal)])
       .then(async ([data, topicData]) => {
         setQuestion(data); setTopics(topicData)
-        const siblings = await getLinuxQuestions({ topic: data.topic_id }, controller.signal)
-        setRelated(siblings.filter((item) => item.slug !== data.slug).slice(0, 4))
+        const siblings = await getLinuxQuestions({}, controller.signal)
+        setProgressionQuestions(siblings)
+        setRelated(siblings.filter((item) => item.topic_id === data.topic_id && item.slug !== data.slug).slice(0, 4))
       })
       .catch((reason: unknown) => { if (!controller.signal.aborted) setError(reason instanceof Error ? reason.message : 'Unable to load this question.') })
       .finally(() => { if (!controller.signal.aborted) setLoading(false) })
@@ -31,7 +35,7 @@ export function LinuxQuestionPage({ slug, navigate }: { slug: string; navigate: 
     <div className="learn-content detail-content"><div className="learn-breadcrumb"><button onClick={() => navigate('/linux')}>LINUX</button><ChevronRight size={12} /><button onClick={() => question && navigate(`/linux/topics/${encodeURIComponent(question.topic_id)}`)}>{question?.topic.toUpperCase() ?? 'QUESTION'}</button><ChevronRight size={12} /><span>DETAIL</span></div>
       {loading ? <div className="detail-state" role="status"><LoaderCircle size={18} className="spin" /> Loading question…</div> : error || !question ? <div className="detail-state detail-error" role="alert"><b>Question unavailable</b><span>{error || 'This question could not be found.'}</span><button className="button-primary" onClick={() => navigate('/linux')}>Back to Linux questions <ArrowRight size={15} /></button></div> : <>
         <button className="back-to-questions" onClick={() => navigate(`/linux/topics/${encodeURIComponent(question.topic_id)}`)}><ArrowLeft size={14} /> Back to {question.topic}</button>
-        <article className="question-detail"><header className="detail-heading"><div className="detail-meta"><span>LINUX / {String(topicIndex + 1).padStart(2,'0')}</span><span className="meta-divider">/</span><span>{question.topic}</span><span className={`difficulty-badge difficulty-${question.difficulty}`}>{question.difficulty}</span></div><h1>{question.question}</h1><div className="detail-submeta"><span><Clock3 size={13} /> {question.experience_level}</span><span>QUESTION {question.id.toUpperCase()}</span></div></header>
+        <article className="question-detail"><header className="detail-heading"><div className="detail-meta"><span>LINUX / {String(topicIndex + 1).padStart(2,'0')}</span><span className="meta-divider">/</span><span>{question.topic}</span><span className={`difficulty-badge difficulty-${question.difficulty}`}>{question.difficulty}</span></div><h1>{question.question}</h1><div className="detail-submeta"><span><Clock3 size={13} /> {question.experience_level}</span><span>QUESTION {question.id.toUpperCase()}</span><QuestionBookmarkButton department="linux" questionId={question.id} question={question.question} topic={question.topic} href={`/linux/questions/${encodeURIComponent(question.slug)}`} /></div></header>
           <section className="answer-summary"><div className="answer-label"><Check size={14} /> THE SHORT ANSWER</div><p>{question.short_answer}</p></section>
           <section className="detail-section"><div className="detail-section-title"><span>01</span><h2>Technical explanation</h2></div><div className="prose-block"><p>{question.detailed_explanation}</p></div></section>
           <section className="detail-section"><div className="detail-section-title"><span>02</span><h2>Commands &amp; output</h2></div><div className="code-examples">{question.commands.map((command,index) => <div className="code-example" key={`${index}-${command}`}><div className="code-title"><Command size={13} /> COMMAND LINE</div><pre><code><span className="code-prompt">$</span> {command}</code></pre>{question.sample_output && <pre className="code-output"><code>{question.sample_output}</code></pre>}</div>)}</div></section>
@@ -41,6 +45,7 @@ export function LinuxQuestionPage({ slug, navigate }: { slug: string; navigate: 
           <section className="followup-section"><div className="section-overline">KEEP GOING / FOLLOW-UP QUESTIONS</div>{question.follow_up_questions.map((followup,index) => <div className="followup-row" key={index}><span>{String(index+1).padStart(2,'0')}</span><p>{followup}</p></div>)}</section>
         </article>
         {related.length > 0 && <section className="related-section"><div className="list-section-heading"><div><span className="section-overline">CONTINUE IN THIS TOPIC</span><h2>Related questions</h2></div><button onClick={() => navigate(`/linux/topics/${encodeURIComponent(question.topic_id)}`)}>View all <ArrowRight size={14} /></button></div><div className="related-list">{related.map((item) => <button key={item.id} onClick={() => navigate(`/linux/questions/${encodeURIComponent(item.slug)}`)}><span className={`difficulty-indicator indicator-${item.difficulty}`} /><span>{item.question}</span><ArrowRight size={14} /></button>)}</div></section>}
+        <QuestionProgression department="linux" topics={[...topics].sort((a, b) => a.order - b.order).map((topic) => ({ id: topic.id, slug: topic.slug, name: topic.name }))} questions={progressionQuestions} currentSlug={question.slug} topicPath={(topic) => `/linux/topics/${encodeURIComponent(topic.slug)}`} questionPath={(item) => `/linux/questions/${encodeURIComponent(item.slug)}`} navigate={navigate} />
       </>}
     </div>
   </LinuxLayout>

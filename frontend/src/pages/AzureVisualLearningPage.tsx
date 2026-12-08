@@ -4,13 +4,15 @@ import type { KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { animate, createScope, createTimeline, stagger, svg } from 'animejs'
 import { ArrowRight, BookOpen, Check, ChevronLeft, ChevronRight, ExternalLink, LoaderCircle, Network, Pause, Play, RotateCcw, ShieldCheck } from 'lucide-react'
 import { AzureAdministrationLayout } from '../components/azure/AzureAdministrationLayout'
-import { getAz900Questions, getAzureAdminQuestions, getAzureAdminTopics, getAzureScenarios, getAzureVisualDiagrams } from '../lib/api'
-import { getDiagramQuestions, getNodeQuestions, scoreAz900VisualQuiz } from '../lib/azureVisualLearning'
-import type { Az900PracticeQuestion, Az900VisualDiagram, Az900VisualNode } from '../types/azure'
+import { DiagramBookmarkButton } from '../components/DiagramBookmarkButton'
+import { VisualDiagramLibrary } from '../components/VisualDiagramLibrary'
+import { getAz900Questions, submitAz900Test, getAzureAdminQuestions, getAzureAdminTopics, getAzureScenarios, getAzureVisualDiagrams } from '../lib/api'
+import { getDiagramQuestions } from '../lib/azureVisualLearning'
+import type { Az900PracticeQuestion, Az900VisualDiagram, Az900VisualNode, MCQSubmissionResponse } from '../types/azure'
 import type { AzureAdminQuestion, AzureAdminScenario, AzureAdminTopic } from '../types/azureAdmin'
 import type { Navigate } from '../lib/navigation'
 
-type TimelineController = { add: (targets: string | Element | Element[], parameters: Record<string, unknown>, position?: number | string) => TimelineController; call: (callback: () => void, position?: number | string) => TimelineController; play: () => TimelineController; pause: () => TimelineController; restart: () => TimelineController; reset: () => TimelineController; cancel: () => TimelineController }
+type TimelineController = ReturnType<typeof createTimeline>
 type DiagramConnection = { nodeId: string; direction: 'incoming' | 'outgoing' }
 const NODE_W = 184
 const NODE_H = 84
@@ -51,7 +53,9 @@ export function AzureVisualLearningPage({ navigate, requestedDiagramId }: { navi
   const [adminQuestions, setAdminQuestions] = useState<AzureAdminQuestion[]>([])
   const [diagramId, setDiagramId] = useState('')
   const [selectedNodeId, setSelectedNodeId] = useState('')
-  const [answers, setAnswers] = useState<Record<string, number>>({})
+  const [answers, setAnswers] = useState<Record<string, string[]>>({})
+  const [quizGrade, setQuizGrade] = useState<MCQSubmissionResponse | null>(null)
+  const [quizSubmitting, setQuizSubmitting] = useState(false)
   const [practiceRevealed, setPracticeRevealed] = useState<Record<string, boolean>>({})
   const [sequenceStep, setSequenceStep] = useState(0)
   const [playing, setPlaying] = useState(false)
@@ -63,11 +67,11 @@ export function AzureVisualLearningPage({ navigate, requestedDiagramId }: { navi
   const scopeRef = useRef<ReturnType<typeof createScope> | null>(null)
   const timelineRef = useRef<TimelineController | null>(null)
   const selectionAnimationRef = useRef<ReturnType<typeof animate> | null>(null)
-  const diagram = useMemo(() => diagrams.find((item) => item.id === diagramId) ?? diagrams[0], [diagrams, diagramId])
+  const diagram = useMemo(() => diagrams.find((item) => item.id === diagramId), [diagrams, diagramId])
+  const diagramIndex = diagram ? diagrams.findIndex((item) => item.id === diagram.id) : -1
   const selectedNode = diagram?.nodes.find((node) => node.id === selectedNodeId) ?? diagram?.nodes[0]
   const quizQuestions = useMemo(() => diagram ? getDiagramQuestions(diagram, questions) : [], [diagram, questions])
-  const nodeQuestions = useMemo(() => diagram && selectedNode ? getNodeQuestions(diagram, selectedNode.id, questions) : [], [diagram, selectedNode, questions])
-  const score = diagram ? scoreAz900VisualQuiz(diagram, questions, answers) : 0
+  const score = quizGrade?.correct ?? 0
   const sequenceIds = diagram?.sequence ?? []
   const nodeConnections = useMemo<DiagramConnection[]>(() => diagram && selectedNode ? diagram.edges.flatMap(([fromId, toId]): DiagramConnection[] => fromId === selectedNode.id ? [{ nodeId: toId, direction: 'outgoing' }] : toId === selectedNode.id ? [{ nodeId: fromId, direction: 'incoming' }] : []) : [], [diagram, selectedNode])
   const selectedAdminTopic = selectedNode?.admin_topic_id ? topics.find((item) => item.id === selectedNode.admin_topic_id) : undefined
@@ -79,8 +83,13 @@ export function AzureVisualLearningPage({ navigate, requestedDiagramId }: { navi
       return node ? [{ question, node }] : []
     })
   }, [diagram, adminQuestions])
-  const answeredCount = quizQuestions.filter((question) => answers[`${diagram?.id}:${question.id}`] !== undefined).length
-  const quizComplete = quizQuestions.length > 0 && answeredCount === quizQuestions.length
+
+  const openNextDiagram = () => {
+    const nextDiagram = diagrams[diagramIndex + 1]
+    navigate(nextDiagram ? `/azure/visual-learning?diagram=${encodeURIComponent(nextDiagram.id)}` : '/azure/visual-learning')
+  }
+  const answeredCount = quizQuestions.filter((question) => (answers[`${diagram?.id}:${question.id}`] ?? []).length > 0).length
+  const quizComplete = quizGrade !== null
   const securityNotes = [...new Set([...nodeAdminQuestions.flatMap((item) => item.common_mistakes).filter((note) => /security|secure|permission|identity|access|encrypt|public|private|network|secret|credential/i.test(note)), ...scenarios.filter((item) => item.topic_id === selectedAdminTopic?.id).flatMap((item) => item.safety_notes)])].slice(0, 4)
 
   useEffect(() => {
@@ -100,7 +109,7 @@ export function AzureVisualLearningPage({ navigate, requestedDiagramId }: { navi
 
   useEffect(() => {
     if (!diagrams.length) return
-    setDiagramId(diagrams.find((item) => item.id === requestedDiagramId)?.id ?? diagrams[0].id)
+    setDiagramId(diagrams.find((item) => item.id === requestedDiagramId)?.id ?? '')
   }, [diagrams, requestedDiagramId])
 
   useEffect(() => {
@@ -115,6 +124,9 @@ export function AzureVisualLearningPage({ navigate, requestedDiagramId }: { navi
 
   useEffect(() => {
     if (!diagram) return
+    setAnswers({})
+    setQuizGrade(null)
+    setQuizSubmitting(false)
     setSelectedNodeId(diagram.nodes[0].id)
     setSequenceStep(0)
     setPlaying(false)
@@ -175,11 +187,13 @@ export function AzureVisualLearningPage({ navigate, requestedDiagramId }: { navi
   }
 
   return <AzureAdministrationLayout topics={topics} scenarios={scenarios} diagrams={diagrams} activeDiagramId={diagram?.id} activeTopic={selectedAdminTopic?.id} activeItem="visual" navigate={navigate} eyebrow="AZURE VISUAL LEARNING"><div className="learn-content az900-visual-page azure-visual-page">
-    <div className="learn-breadcrumb"><button onClick={() => navigate('/azure')}>AZURE ADMINISTRATION</button><ChevronRight size={12} /><span>VISUAL LEARNING</span></div>
+      <div className="learn-breadcrumb"><button onClick={() => navigate('/azure')}>AZURE ADMINISTRATION</button><ChevronRight size={12} />{diagram ? <button onClick={() => navigate('/azure/visual-learning')}>VISUAL LEARNING</button> : <span>VISUAL LEARNING</span>}</div>
     {loading && <div className="browser-state" role="status"><LoaderCircle size={17} className="spin" /> Loading interactive diagrams…</div>}
     {!loading && error && <div className="browser-state browser-error" role="alert"><b>Visual learning is unavailable</b><span>{error}</span><button onClick={() => window.location.reload()}>Try again</button></div>}
-    {!loading && !error && diagram && selectedNode && <>
+    {!loading && !error && <>
       <header className="visual-page-heading az900-visual-heading"><div><div className="eyebrow"><span className="eyebrow-line" /> AZURE ADMINISTRATION / VISUAL FIELD GUIDE</div><h1>See Azure systems.<br /><span>Follow the flow.</span></h1><p>Explore ten Azure diagrams, inspect their connections, and connect each design to existing administration questions and troubleshooting topics.</p></div><div className="visual-heading-mark"><ShieldCheck size={22} /><span>{diagrams.length}<br />DIAGRAMS</span></div></header>
+      {!diagram && diagrams.length > 0 && <VisualDiagramLibrary department="Microsoft Azure" items={diagrams.map((item) => ({ id: item.id, order: item.order, title: item.title, summary: item.summary, topic: topics.find((entry) => item.nodes.some((node) => node.admin_topic_id === entry.id))?.name ?? 'Azure administration' }))} onChoose={(id) => navigate(`/azure/visual-learning?diagram=${encodeURIComponent(id)}`)} />}
+      {diagram && selectedNode && <>
       <section key={diagram.id} className="azvisual-workspace" aria-label={`${diagram.title} interactive diagram`}>
         <div className="azvisual-workspace-heading"><div><span className="section-overline">INTERACTIVE DIAGRAM / {String(diagram.order).padStart(2, '0')}</span><h2>{diagram.title}</h2><p>{diagram.summary}</p></div><span className="azvisual-tag">AZURE FUNDAMENTALS</span></div>
         <div className="azvisual-viewport" role="group" aria-label="Diagram; select a node for details"><svg ref={svgRef} className={`az900-diagram-svg az900-diagram-${diagram.id}`} viewBox="0 0 1160 390" role="group" aria-labelledby="azvisual-title azvisual-description">
@@ -202,16 +216,14 @@ export function AzureVisualLearningPage({ navigate, requestedDiagramId }: { navi
         <section key={`${diagram.id}:${selectedNode.id}`} className="azvisual-explanation" aria-live="polite"><div className="section-overline">SELECTED COMPONENT / {selectedNode.label.toUpperCase()}</div><h2>{selectedNode.label}<span>.</span></h2><div className="azvisual-component-grid"><article><span>WHAT IS IT?</span><p>{selectedNode.description}</p></article><article><span>WHY IS IT NEEDED?</span><p>{selectedNode.purpose}</p></article><article><span>HOW DOES IT WORK?</span>{nodeConnections.length ? <ul>{nodeConnections.slice(0, 5).map(({ nodeId, direction }) => <li key={`${direction}:${nodeId}`}><b>{direction === 'incoming' ? 'Receives from' : 'Connects to'}</b> {diagram.nodes.find((node) => node.id === nodeId)?.label}</li>)}</ul> : <p>{selectedNode.description}</p>}</article><article><span>REAL-WORLD EXAMPLE</span><p>{selectedNode.example}</p></article></div><div className="azvisual-related"><div className="section-overline">RELATED AZURE SERVICES</div><div>{selectedNode.services.map((service) => <code key={service}>{service}</code>)}</div></div>
           {securityNotes.length > 0 && <section className="azvisual-security-notes"><h3>Security considerations and common mistakes</h3><ul>{securityNotes.map((note) => <li key={note}>{note}</li>)}</ul></section>}
           <section className="azvisual-connections" aria-label="Incoming and outgoing diagram connections"><h3>Connections</h3>{nodeConnections.length ? <ul>{nodeConnections.map(({ nodeId, direction }) => { const neighbor = diagram.nodes.find((node) => node.id === nodeId); return <li key={`${direction}:${nodeId}`}><span>{direction}</span><button type="button" onClick={() => chooseNode(nodeId)}>{neighbor?.label} <ArrowRight size={12} /></button></li> })}</ul> : <p>No connections are listed for this component.</p>}</section>
-          <div className="azvisual-links"><span className="section-overline">KEEP LEARNING</span>{selectedAdminTopic && <button className="azvisual-text-link" onClick={() => navigate(`/azure/topics/${encodeURIComponent(selectedAdminTopic.slug)}`)}><BookOpen size={14} /> {selectedAdminTopic.name} topic guide <ExternalLink size={12} /></button>}</div>
-          {nodeQuestions.length > 0 && <div className="azvisual-node-questions"><div className="section-overline">RELATED AZURE FUNDAMENTALS QUESTIONS</div>{nodeQuestions.map((question) => <details key={question.id}><summary>{question.prompt}</summary><p><b>Answer:</b> {question.choices[question.answer]}</p><p>{question.explanation}</p></details>)}</div>}
-          {nodeAdminQuestions.length > 0 && <div className="azvisual-node-questions"><div className="section-overline">RELATED AZURE ADMIN INTERVIEW QUESTIONS</div>{nodeAdminQuestions.slice(0, 4).map((question) => <details key={question.id}><summary>{question.question}</summary><p><b>Short answer:</b> {question.short_answer}</p><p>{question.detailed_explanation}</p><button className="azvisual-text-link" onClick={() => navigate(`/azure/questions/${encodeURIComponent(question.slug)}`)}>Open full interview answer <ExternalLink size={12} /></button></details>)}</div>}
         </section>
-        <section className="azvisual-quiz" aria-label={`${diagram.title} knowledge check`}><div className="azvisual-quiz-heading"><span><BookOpen size={15} /> KNOWLEDGE CHECK</span><b>{score} / {quizQuestions.length} CORRECT</b><button type="button" onClick={() => setAnswers({})} disabled={!answeredCount}>Restart quiz</button></div><p className="azvisual-quiz-note">Questions are reused from the existing Azure Fundamentals practice bank.</p>{quizQuestions.length > 0 && <div className="azvisual-quiz-progress"><span>{quizComplete ? 'Quiz complete' : `${answeredCount} of ${quizQuestions.length} answered`}</span><div role="progressbar" aria-label="Azure diagram quiz progress" aria-valuemin={0} aria-valuemax={quizQuestions.length} aria-valuenow={answeredCount}><i style={{ width: `${answeredCount / quizQuestions.length * 100}%` }} /></div><b>{quizComplete ? `Final score ${score} / ${quizQuestions.length}` : 'Answer every question to see your result.'}</b></div>}{quizQuestions.map((question, index) => { const key = `${diagram.id}:${question.id}`; const answer = answers[key]; const relatedNode = diagram.nodes.find((node) => node.question_ids.includes(question.id)) ?? diagram.nodes[0]; return <article className="azvisual-quiz-question" key={question.id}><h3><span>{String(index + 1).padStart(2, '0')}</span>{question.prompt}</h3><div className="azvisual-quiz-options">{question.choices.map((choice, choiceIndex) => <button key={choice} type="button" disabled={answer !== undefined} aria-pressed={answer === choiceIndex} className={answer === choiceIndex ? choiceIndex === question.answer ? 'correct' : 'incorrect' : answer !== undefined && choiceIndex === question.answer ? 'correct-answer' : ''} onClick={() => setAnswers((old) => ({ ...old, [key]: choiceIndex }))}>{choice}{answer !== undefined && choiceIndex === question.answer && <Check size={14} />}</button>)}</div>{answer !== undefined && <div className={`azvisual-feedback ${answer === question.answer ? 'is-correct' : 'is-incorrect'}`} role="status"><b>{answer === question.answer ? 'Correct' : 'Review this concept'}</b><p>{question.explanation}</p><button type="button" onClick={() => { setSelectedNodeId(relatedNode.id); document.getElementById(`azvisual-node-${diagram.id}-${relatedNode.id}`)?.focus() }}>View {relatedNode.label} <Network size={12} /></button></div>}</article> })}{quizComplete && <section className="azvisual-quiz-review" aria-label="Quiz answer review"><div className="section-overline">ANSWER REVIEW</div><h3>{score === quizQuestions.length ? 'All correct. Nice work.' : 'Review the concepts you missed.'}</h3>{quizQuestions.filter((question) => answers[`${diagram.id}:${question.id}`] !== question.answer).map((question) => { const node = diagram.nodes.find((item) => item.question_ids.includes(question.id)) ?? diagram.nodes[0]; return <article key={question.id}><div><b>{question.prompt}</b><p>{question.explanation}</p></div><button type="button" onClick={() => { setSelectedNodeId(node.id); document.getElementById(`azvisual-node-${diagram.id}-${node.id}`)?.focus() }}>Review {node.label} <Network size={12} /></button></article> })}</section>}</section>
+        <section className="azvisual-quiz" aria-label={`${diagram.title} knowledge check`}><div className="azvisual-quiz-heading"><span><BookOpen size={15} /> KNOWLEDGE CHECK</span><b>{quizGrade ? `${score} / ${quizQuestions.length} CORRECT` : `${answeredCount} / ${quizQuestions.length} ANSWERED`}</b><button type="button" onClick={() => { setAnswers({}); setQuizGrade(null) }} disabled={!answeredCount && !quizComplete}>Restart quiz</button></div><p className="azvisual-quiz-note">Questions are reused from the existing Azure Fundamentals practice bank. Correct answers are shown after submission.</p>{quizQuestions.length > 0 && <div className="azvisual-quiz-progress"><span>{quizComplete ? 'Quiz complete' : `${answeredCount} of ${quizQuestions.length} answered`}</span><div role="progressbar" aria-label="Azure diagram quiz progress" aria-valuemin={0} aria-valuemax={quizQuestions.length} aria-valuenow={answeredCount}><i style={{ width: `${answeredCount / quizQuestions.length * 100}%` }} /></div><b>{quizComplete ? `Final score ${score} / ${quizQuestions.length}` : 'Submit when you are ready to review.'}</b></div>}{quizQuestions.map((question, index) => { const key = `${diagram.id}:${question.id}`; const selected = answers[key] ?? []; const grade = quizGrade?.results.find((item) => item.id === question.id); const relatedNode = diagram.nodes.find((node) => node.question_ids.includes(question.id)) ?? diagram.nodes[0]; return <article className="azvisual-quiz-question" key={question.id}><h3><span>{String(index + 1).padStart(2, '0')}</span>{question.question}</h3>{question.question_type === 'multiple' && <p className="az900-question-instruction">Select all correct answers</p>}<div className="azvisual-quiz-options">{question.options.map((option) => <button key={option.id} type="button" disabled={quizComplete} aria-pressed={selected.includes(option.id)} className={grade ? grade.correct_answers.includes(option.id) ? 'correct' : selected.includes(option.id) ? 'incorrect' : '' : ''} onClick={() => setAnswers((old) => { const prior = old[key] ?? []; const next = question.question_type === 'single' ? [option.id] : prior.includes(option.id) ? prior.filter((id) => id !== option.id) : [...prior, option.id]; return { ...old, [key]: next } })}>{option.text}{grade?.correct_answers.includes(option.id) && <Check size={14} />}</button>)}</div>{grade && <div className={`azvisual-feedback ${grade.is_correct ? 'is-correct' : 'is-incorrect'}`} role="status"><b>{grade.is_correct ? 'Correct' : selected.length ? 'Review this concept' : 'Not answered'}</b><p>{grade.explanation}</p><button type="button" onClick={() => { setSelectedNodeId(relatedNode.id); document.getElementById(`azvisual-node-${diagram.id}-${relatedNode.id}`)?.focus() }}>View {relatedNode.label} <Network size={12} /></button></div>}</article>})}{!quizComplete && <button type="button" className="button-primary" disabled={quizSubmitting} onClick={async () => { setQuizSubmitting(true); try { const grade = await submitAz900Test(quizQuestions.map((question) => question.id), Object.fromEntries(quizQuestions.flatMap((question) => { const selected = answers[`${diagram.id}:${question.id}`]; return selected?.length ? [[question.id, selected]] : [] }))); setQuizGrade(grade) } catch (reason) { setError(reason instanceof Error ? reason.message : 'Unable to submit this knowledge check.') } finally { setQuizSubmitting(false) } }}>{quizSubmitting ? 'Submitting…' : 'Submit knowledge check'}</button>}{quizComplete && <section className="azvisual-quiz-review" aria-label="Quiz answer review"><div className="section-overline">ANSWER REVIEW</div><h3>{score === quizQuestions.length ? 'All correct. Nice work.' : 'Review the concepts you missed.'}</h3>{quizGrade?.results.filter((result) => !result.is_correct).map((result) => { const node = diagram.nodes.find((item) => item.question_ids.includes(result.id)) ?? diagram.nodes[0]; return <article key={result.id}><div><b>{result.question}</b><p>{result.explanation}</p></div><button type="button" onClick={() => { setSelectedNodeId(node.id); document.getElementById(`azvisual-node-${diagram.id}-${node.id}`)?.focus() }}>Review {node.label} <Network size={12} /></button></article> })}</section>}</section>
       </div>
       <section className="azvisual-practice"><div className="azvisual-practice-heading"><span className="section-overline">AZURE ADMIN INTERVIEW PRACTICE / {practiceQuestions.length} QUESTIONS</span><h2>Explain this architecture.</h2><p>Use existing administration interview questions; reveal an answer outline and jump to the related concept.</p></div>{practiceQuestions.length ? <div className="azvisual-practice-list">{practiceQuestions.map(({ question, node }, index) => <article key={question.id} className="azvisual-practice-card"><span className="azvisual-practice-number">{String(index + 1).padStart(2, '0')}</span><div><h3>{question.question}</h3>{practiceRevealed[question.id] && <div className="azvisual-practice-answer"><b>Answer outline</b><p>{question.detailed_explanation}</p><p>{question.real_world_example}</p></div>}<div className="azvisual-practice-actions"><button type="button" onClick={() => setPracticeRevealed((current) => ({ ...current, [question.id]: !current[question.id] }))}>{practiceRevealed[question.id] ? 'Hide answer' : 'Reveal answer'}</button><button type="button" onClick={() => { setSelectedNodeId(node.id); document.getElementById(`azvisual-node-${diagram.id}-${node.id}`)?.focus() }}>View {node.label} <Network size={12} /></button><button type="button" onClick={() => navigate(`/azure/questions/${encodeURIComponent(question.slug)}`)}>Full interview answer <ExternalLink size={12} /></button></div></div></article>)}</div> : <p>No Azure administration questions are linked to this diagram.</p>}</section>
-      <section className="azvisual-next-steps"><div><span className="section-overline">CONTINUE LEARNING</span><b>Connect this visual model to Azure Administration topics and interview practice.</b></div><button onClick={() => navigate('/azure')}>Azure administration <ArrowRight size={14} /></button><button onClick={() => navigate('/azure/questions')}>Browse interview questions <BookOpen size={14} /></button></section>
+      <section className="azvisual-next-steps"><div><span className="section-overline">KEEP LEARNING</span><b>{diagramIndex < diagrams.length - 1 ? 'Continue through the Azure diagram library.' : 'You have reached the end of the Azure diagram library.'}</b></div><button onClick={openNextDiagram}>{diagramIndex < diagrams.length - 1 ? 'Next Diagram' : 'Return to diagram library'} <ArrowRight size={14} /></button><DiagramBookmarkButton department="azure" diagramId={diagram.id} title={diagram.title} topic={selectedAdminTopic?.name ?? 'Azure fundamentals'} href={`/azure/visual-learning?diagram=${encodeURIComponent(diagram.id)}`} /></section>
       <footer className="learn-footer"><span>FIELDNOTES / AZURE VISUAL LEARNING</span><span>Interactive diagrams · Existing Azure learning content</span></footer>
+      </>}
+      {!diagrams.length && <div className="browser-state empty-state"><b>No diagrams are available</b><button onClick={() => navigate('/azure')}>Return to Azure Administration</button></div>}
     </>}
-    {!loading && !error && !diagram && <div className="browser-state empty-state"><b>No diagrams are available</b><button onClick={() => navigate('/azure')}>Return to Azure Administration</button></div>}
   </div></AzureAdministrationLayout>
 }

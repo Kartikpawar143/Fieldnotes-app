@@ -32,13 +32,40 @@ export interface Az900Course {
 
 export interface Az900PracticeQuestion {
   id: string
+  department: string
+  topic: string
+  question: string
+  question_type: 'single' | 'multiple'
+  options: { id: string; text: string }[]
+  marks: number
   section_id: string
-  type: string
-  prompt: string
-  choices: string[]
-  answer: number
-  explanation: string
   tags: string[]
+}
+
+export interface MCQQuestionResult {
+  id: string
+  question: string
+  question_type: 'single' | 'multiple'
+  options: { id: string; text: string }[]
+  selected_answers: string[]
+  correct_answers: string[]
+  is_correct: boolean
+  earned_marks: number
+  marks: number
+  explanation: string
+  section_id: string
+  topic: string
+}
+
+export interface MCQSubmissionResponse {
+  results: MCQQuestionResult[]
+  total: number
+  correct: number
+  incorrect: number
+  skipped: number
+  earned_marks: number
+  available_marks: number
+  percentage: number
 }
 
 export interface Az900VisualNode {

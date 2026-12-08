@@ -16,9 +16,11 @@ test('course data provides navigable sections and lessons with the required lear
   assert.equal(course.sections[0].lessons[0].id, 'az900-introduction-lesson-1')
 })
 
-test('all 100 original practice questions have valid answers and explanations', () => {
-  assert.equal(questions.length, 100)
-  assert.ok(questions.every((item) => item.choices.length === 4 && item.answer >= 0 && item.answer < 4 && item.explanation && item.tags.length))
+test('AZ-900 questions use the validated single/multiple-answer schema', () => {
+  assert.equal(questions.length, 101)
+  assert.ok(questions.every((item) => item.options.length >= 2 && item.correct_answers.length > 0 && item.explanation && item.tags.length && item.department && item.topic && item.marks > 0))
+  assert.ok(questions.some((item) => item.question_type === 'single'))
+  assert.ok(questions.some((item) => item.question_type === 'multiple' && item.correct_answers.length > 1))
 })
 
 test('progress parsing safely resets malformed and outdated browser data', () => {
@@ -35,27 +37,17 @@ test('progress parsing keeps valid completion, bookmark, resume, and quiz histor
   assert.equal(parsed.attempts.length, 1)
 })
 
-test('browser progress storage round-trips bookmarks and tolerates unavailable storage', () => {
-  const values = new Map()
-  globalThis.window = { localStorage: { getItem: (key) => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) } }
+test('AZ-900 progress round-trips through the validated parser', () => {
   const saved = { ...progress.emptyAz900Progress(), bookmarkedLessonIds: ['lesson-x'], completedLessonIds: ['lesson-y'] }
-  progress.writeAz900Progress(saved)
-  assert.deepEqual(progress.readAz900Progress().bookmarkedLessonIds, ['lesson-x'])
-  globalThis.window.localStorage.setItem = () => { throw new Error('storage disabled') }
-  assert.doesNotThrow(() => progress.writeAz900Progress(saved))
-  globalThis.window.localStorage.getItem = () => { throw new Error('storage disabled') }
-  assert.deepEqual(progress.readAz900Progress(), progress.emptyAz900Progress())
-})
-
-test('answer evaluation reports correct, incorrect, skipped, and percentage values', () => {
-  const sample = questions.slice(0, 4)
-  const result = progress.evaluateAz900Answers(sample, { [sample[0].id]: sample[0].answer, [sample[1].id]: (sample[1].answer + 1) % 4 })
-  assert.deepEqual(result, { correct: 1, incorrect: 1, skipped: 2, total: 4, percentage: 25 })
+  const parsed = progress.parseAz900Progress(JSON.stringify(saved))
+  assert.deepEqual(parsed.bookmarkedLessonIds, ['lesson-x'])
+  assert.deepEqual(parsed.completedLessonIds, ['lesson-y'])
+  assert.deepEqual(progress.parseAz900Progress(null), progress.emptyAz900Progress())
 })
 
 test('question picker honors bounds and timer formatting handles expiry', () => {
   assert.equal(progress.pickAz900Questions(questions, 12, () => 0.5).length, 12)
-  assert.equal(progress.pickAz900Questions(questions, 500).length, 100)
+  assert.equal(progress.pickAz900Questions(questions, 500).length, 101)
   assert.equal(progress.formatRemainingTime(3661), '61:01')
   assert.equal(progress.formatRemainingTime(-2), '00:00')
   assert.equal(progress.nextExamSecond(2), 1)
@@ -64,11 +56,13 @@ test('question picker honors bounds and timer formatting handles expiry', () => 
 })
 
 test('lesson navigation, knowledge check, submission confirmation, and review are exposed on the course route', async () => {
-  const [app, page, azureLayout, linuxLayout] = await Promise.all([
+  const [app, page, azureLayout, linuxLayout, styles, azureTopNavigation] = await Promise.all([
     readFile(new URL('../src/App.tsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/pages/Az900Page.tsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/components/azure/AzureLayout.tsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/components/linux/LinuxLayout.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('../src/styles.css', import.meta.url), 'utf8'),
+    readFile(new URL('../src/components/azure/AzureTopNavigation.tsx', import.meta.url), 'utf8'),
   ])
   assert.match(app, /az900Match = pathname\.match/)
   assert.match(app, /pathname === '\/azure\/az-900'/)
@@ -77,14 +71,16 @@ test('lesson navigation, knowledge check, submission confirmation, and review ar
   assert.match(page, /Submit exam/)
   assert.match(page, /role="dialog"/)
   assert.match(page, /Recommended revision/)
-  assert.match(page, /navigate\('\/azure\/az-900\/visual-learning'\)/)
-  assert.match(azureLayout, /navigate\('\/azure\/az-900\/visual-learning'\)/)
-  assert.match(azureLayout, /az900-course-sidebar/)
-  const styles = await readFile(new URL('../src/styles.css', import.meta.url), 'utf8')
-  assert.ok(styles.includes('.learn-sidebar.az900-course-sidebar'))
+  assert.match(page, /Az900TopicPicker/)
+  assert.match(page, /canOpenNextLesson/)
+  assert.doesNotMatch(page, /RELATED SECTIONS/)
+  assert.match(azureLayout, /az900-course-frame/)
+  assert.doesNotMatch(azureLayout, /learn-menu-toggle|az900-course-sidebar/)
+  assert.match(azureTopNavigation, /path: '\/azure\/visual-learning'/)
+  assert.ok(styles.includes('.az900-topic-picker'))
   assert.ok(styles.includes('height:calc(100dvh - 64px)'))
   assert.ok(styles.includes('overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain'))
-  for (const sharedClass of ['learn-app', 'learn-header', 'learn-frame', 'learn-sidebar', 'topic-nav']) {
+  for (const sharedClass of ['learn-app', 'learn-header', 'learn-frame']) {
     assert.ok(azureLayout.includes(sharedClass) && linuxLayout.includes(sharedClass), `${sharedClass} should be shared with the Linux learning layout`)
   }
 })

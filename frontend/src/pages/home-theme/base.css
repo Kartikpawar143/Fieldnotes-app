@@ -1,0 +1,21 @@
+.home-platform, .home-platform *, .home-platform *::before, .home-platform *::after { box-sizing:border-box; }
+html:has(.home-platform), body:has(.home-platform) { overflow-x:clip; }
+html:has(.home-platform) { scrollbar-color:var(--color-muted) var(--color-paper); scroll-padding-top:0; scroll-behavior:smooth; }
+.home-platform { min-height:100vh; margin:0; background:var(--color-paper); color:var(--color-ink); font-family:var(--fn-body); font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased; caret-color:var(--color-accent); }
+.home-platform::selection { background:rgba(151, 213, 226, 0.28); color:var(--color-ink); }
+.home-platform:focus-visible { outline:2px solid var(--color-focus); outline-offset:3px; }
+.home-platform a { color:inherit; text-decoration-thickness:1px; text-underline-offset:.18em; }
+.home-platform h1, .home-platform h2, .home-platform h3 { margin:0; font-family:var(--fn-display); font-weight:600; font-synthesis:none; letter-spacing:-.025em; line-height:1.05; overflow-wrap:break-word; min-width:0; text-wrap:balance; }
+.home-platform p { margin:0; text-wrap:pretty; }
+.home-platform img, .home-platform video { max-width:100%; height:auto; display:block; }
+.home-platform svg { display:block; }
+.home-platform [hidden] { display:none !important; }
+.home-platform button { color:inherit; font:inherit; }
+.home-platform .fn-visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+@media (max-width:60rem) { .home-platform { --gutter:24px; --section-gap-s:80px; --section-gap:96px; --section-gap-l:120px; } }
+@media (max-width:40rem) { .home-platform { --gutter:16px; --section-gap-s:56px; --section-gap:72px; --section-gap-l:96px; --gap-columns:16px; } }
+@media (prefers-reduced-motion:reduce) { html:has(.home-platform) { scroll-behavior:auto; } .home-platform *, .home-platform *::before, .home-platform *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; } }
+/* photographs:duotone paper-3 ink con=30 exp=-10 */
+.home-platform [data-slot]:has(> img) { isolation:isolate; background:var(--color-ink); outline:1px solid rgba(127, 160, 170, 0.14); outline-offset:-1px; }
+.home-platform [data-slot] > img { z-index:0; filter:grayscale(1) contrast(1.3) brightness(0.9); mix-blend-mode:multiply; }
+.home-platform [data-slot]:has(> img)::before { content:""; position:absolute; inset:0; z-index:1; background:var(--color-paper-3); mix-blend-mode:lighten; pointer-events:none; }

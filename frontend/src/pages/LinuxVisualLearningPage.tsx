@@ -2,16 +2,18 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react'
 // @ts-ignore Anime.js is installed from package.json; Vite uses a local API-compatible shim in offline workspaces.
 import { animate, createScope, createTimeline, stagger, svg } from 'animejs'
-import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronRight, CircleHelp, Command, ExternalLink, Lightbulb, Pause, Play, RotateCcw, Sparkles, Terminal } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronRight, CircleHelp, Command, Lightbulb, Pause, Play, RotateCcw, Sparkles } from 'lucide-react'
 import { LinuxLayout } from '../components/linux/LinuxLayout'
+import { DiagramBookmarkButton } from '../components/DiagramBookmarkButton'
+import { VisualDiagramLibrary } from '../components/VisualDiagramLibrary'
 import { diagramById, linuxDiagrams, scoreDiagramQuiz } from '../data/linuxDiagrams'
-import { getLinuxQuestions, getLinuxTopics } from '../lib/api'
+import { getLinuxTopics } from '../lib/api'
 import type { Navigate } from '../lib/navigation'
-import type { LinuxQuestion, LinuxTopic } from '../types/linux'
+import type { LinuxTopic } from '../types/linux'
 
 const NODE_W = 142
 const NODE_H = 64
-type TimelineController = { add: (targets: string | Element | Element[], parameters: Record<string, unknown>, position?: number | string) => TimelineController; call: (callback: () => void, position?: number | string) => TimelineController; play: () => TimelineController; pause: () => TimelineController; restart: () => TimelineController; reset: () => TimelineController; cancel: () => TimelineController }
+type TimelineController = ReturnType<typeof createTimeline>
 
 function edgePath(from: {x:number;y:number}, to: {x:number;y:number}) {
   const dx = to.x + NODE_W / 2 - (from.x + NODE_W / 2)
@@ -56,9 +58,8 @@ function edgeLabelY(from: {x:number;y:number}, to: {x:number;y:number}) {
   return Math.min(from.y, to.y) - 14
 }
 
-export function LinuxVisualLearningPage({ navigate }: { navigate: Navigate }) {
+export function LinuxVisualLearningPage({ navigate, requestedDiagramId }: { navigate: Navigate; requestedDiagramId?: string }) {
   const [topics, setTopics] = useState<LinuxTopic[]>([])
-  const [questions, setQuestions] = useState<LinuxQuestion[]>([])
   const [diagramId, setDiagramId] = useState(linuxDiagrams[0].id)
   const [selectedNodeId, setSelectedNodeId] = useState(linuxDiagrams[0].nodes[0].id)
   const [answers, setAnswers] = useState<Record<string, number>>({})
@@ -71,18 +72,24 @@ export function LinuxVisualLearningPage({ navigate }: { navigate: Navigate }) {
   const selectionAnimationRef = useRef<ReturnType<typeof animate> | null>(null)
   const diagram = useMemo(() => diagramById(diagramId), [diagramId])
   const selectedNode = diagram.nodes.find((node) => node.id === selectedNodeId) ?? diagram.nodes[0]
-  const selectedQuestion = questions.find((question) => question.slug === selectedNode.questionSlug)
   const topic = topics.find((item) => item.id === diagram.topicId)
+  const diagramIndex = linuxDiagrams.findIndex((item) => item.id === diagram.id)
+  const hasRequestedDiagram = Boolean(requestedDiagramId && linuxDiagrams.some((item) => item.id === requestedDiagramId))
   const sequenceIds = diagram.sequence
 
   useEffect(() => {
     const controller = new AbortController()
-    Promise.all([getLinuxTopics(controller.signal), getLinuxQuestions({}, controller.signal)])
-      .then(([topicData, questionData]) => { setTopics(topicData); setQuestions(questionData) })
+    getLinuxTopics(controller.signal)
+      .then(setTopics)
       .catch(() => { /* Diagrams remain usable when the content API is unavailable. */ })
     return () => controller.abort()
   }, [])
   useEffect(() => () => { selectionAnimationRef.current?.cancel() }, [])
+
+  useEffect(() => {
+    const requested = linuxDiagrams.find((item) => item.id === requestedDiagramId)
+    if (requested) setDiagramId(requested.id)
+  }, [requestedDiagramId])
 
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -119,7 +126,11 @@ export function LinuxVisualLearningPage({ navigate }: { navigate: Navigate }) {
     return () => { timelineRef.current?.cancel(); selectionAnimationRef.current?.cancel(); scope.revert(); timelineRef.current = null }
   }, [diagram, diagramId, reducedMotion, sequenceIds])
 
-  const chooseDiagram = (id: string) => { setDiagramId(id); setAnswers({}) }
+  const chooseDiagram = (id: string) => navigate(`/linux/visual-learning?diagram=${encodeURIComponent(id)}`)
+  const openNextDiagram = () => {
+    const nextDiagram = linuxDiagrams[diagramIndex + 1]
+    navigate(nextDiagram ? `/linux/visual-learning?diagram=${encodeURIComponent(nextDiagram.id)}` : '/linux/visual-learning')
+  }
   const chooseNode = (id: string, element?: SVGElement | null) => {
     setSelectedNodeId(id)
     if (!reducedMotion && element) { selectionAnimationRef.current?.cancel(); selectionAnimationRef.current = animate(element, { scale: [{ to: 1.035, duration: 130 }, { to: 1, duration: 240 }], ease: 'outCubic' }) }
@@ -157,10 +168,11 @@ export function LinuxVisualLearningPage({ navigate }: { navigate: Navigate }) {
   }
   const addAnswer = (quizIndex: number, optionIndex: number) => setAnswers((old) => ({ ...old, [`${diagram.id}:${quizIndex}`]: optionIndex }))
 
-  return <LinuxLayout topics={topics} diagrams={linuxDiagrams} activeDiagramId={diagram.id} onSelectDiagram={chooseDiagram} activeItem="visual" navigate={navigate} eyebrow="VISUAL LEARNING">
+  return <LinuxLayout topics={topics} diagrams={linuxDiagrams} activeDiagramId={hasRequestedDiagram ? diagram.id : undefined} onSelectDiagram={chooseDiagram} activeItem="visual" navigate={navigate} eyebrow="VISUAL LEARNING">
     <div className="learn-content visual-learning-page">
-      <div className="learn-breadcrumb"><button onClick={() => navigate('/linux')}>LINUX</button><ChevronRight size={12} /><span>VISUAL LEARNING</span></div>
+      <div className="learn-breadcrumb"><button onClick={() => navigate('/linux')}>LINUX</button><ChevronRight size={12} />{hasRequestedDiagram ? <button onClick={() => navigate('/linux/visual-learning')}>VISUAL LEARNING</button> : <span>VISUAL LEARNING</span>}</div>
       <header className="visual-page-heading"><div><div className="eyebrow"><span className="eyebrow-line" /> LINUX / VISUAL FIELD GUIDE</div><h1>See the system.<br /><span>Understand the flow.</span></h1><p>Explore 12 interactive Linux architectures, inspect each component, then check your understanding with a short quiz.</p></div><div className="visual-heading-mark"><Sparkles size={22} /><span>12<br />DIAGRAMS</span></div></header>
+      {!hasRequestedDiagram ? <VisualDiagramLibrary department="Linux systems" items={linuxDiagrams.map((item, index) => ({ id: item.id, order: index + 1, title: item.title, summary: item.summary, topic: topics.find((entry) => entry.id === item.topicId)?.name ?? 'Linux systems' }))} onChoose={chooseDiagram} /> : <>
       <section key={diagram.id} className="visual-workspace" aria-label={`${diagram.title} interactive diagram`}>
         <div className="visual-workspace-heading"><div><span className="section-overline">INTERACTIVE DIAGRAM / {String(linuxDiagrams.indexOf(diagram)+1).padStart(2,'0')}</span><h2>{diagram.title}</h2><p>{diagram.summary}</p></div><span className="visual-context-tag">{topic?.name ?? 'LINUX SYSTEMS'}</span></div>
         <div className="diagram-viewport" role="group" aria-label="Diagram; select a node for details">
@@ -184,11 +196,12 @@ export function LinuxVisualLearningPage({ navigate }: { navigate: Navigate }) {
       </section>
 
       <div className="visual-details-grid">
-        <section key={selectedNode.id} className="visual-explanation" aria-live="polite"><div className="section-overline">COMPONENT / {selectedNode.label.toUpperCase()}</div><h2>{selectedNode.label}<span>.</span></h2><p className="visual-node-description">{selectedNode.description}</p><div className="visual-detail-block"><b><CircleHelp size={14}/> Why it matters</b><p>{selectedNode.purpose}</p></div><div className="visual-detail-block"><b><Lightbulb size={14}/> In practice</b><p>{selectedNode.example}</p></div><div className="visual-related"><div className="section-overline">RELATED COMMANDS</div><div>{selectedNode.commands.map((command)=><code key={command}>{command}</code>)}</div><button className="visual-text-link" onClick={()=>navigate('/linux/commands')}><Command size={14}/> Open command reference <ArrowRight size={13}/></button></div><div className="visual-related-question"><span className="section-overline">INTERVIEW CONNECTION</span>{selectedQuestion?<><b>{selectedQuestion.question}</b><button className="visual-text-link" onClick={()=>navigate(`/linux/questions/${selectedQuestion.slug}`)}>Open answer <ExternalLink size={13}/></button></>:<span>Explore the linked Linux question from the topic library.</span>}</div></section>
+        <section key={selectedNode.id} className="visual-explanation" aria-live="polite"><div className="section-overline">COMPONENT / {selectedNode.label.toUpperCase()}</div><h2>{selectedNode.label}<span>.</span></h2><p className="visual-node-description">{selectedNode.description}</p><div className="visual-detail-block"><b><CircleHelp size={14}/> Why it matters</b><p>{selectedNode.purpose}</p></div><div className="visual-detail-block"><b><Lightbulb size={14}/> In practice</b><p>{selectedNode.example}</p></div><div className="visual-related"><div className="section-overline">RELATED COMMANDS</div><div>{selectedNode.commands.map((command)=><code key={command}>{command}</code>)}</div><button className="visual-text-link" onClick={()=>navigate('/linux/commands')}><Command size={14}/> Open command reference <ArrowRight size={13}/></button></div></section>
         <section className="visual-quiz" aria-label={`${diagram.title} quiz`}><div className="visual-quiz-heading"><span><BookOpen size={15}/> CHECK YOUR UNDERSTANDING</span><b>{scoreDiagramQuiz(diagram.id,diagram.quiz,answers)} / {diagram.quiz.length} CORRECT</b></div>{diagram.quiz.map((quiz,index)=>{const answer=answers[`${diagram.id}:${index}`];return <article className="visual-quiz-question" key={`${diagram.id}-${index}`}><h3><span>{String(index+1).padStart(2,'0')}</span>{quiz.prompt}</h3><div className="visual-quiz-options">{quiz.options.map((option,optionIndex)=><button key={option} disabled={answer!==undefined} className={answer===optionIndex?(optionIndex===quiz.correct?'correct':'incorrect'):''} onClick={()=>addAnswer(index,optionIndex)}>{option}{answer===optionIndex&&<span>{optionIndex===quiz.correct?<Check size={14}/>:<span aria-hidden="true">×</span>}</span>}</button>)}</div>{answer!==undefined&&<p className={`quiz-feedback ${answer===quiz.correct?'is-correct':'is-incorrect'}`} role="status">{answer===quiz.correct?'Correct. ': 'Not quite. '}{quiz.feedback}</p>}</article>})}</section>
       </div>
-      <section className="visual-next-steps"><div><span className="section-overline">KEEP LEARNING</span><b>Practice this topic with existing questions.</b></div><button onClick={()=>navigate(`/linux/questions?topic=${encodeURIComponent(diagram.topicId)}`)}>Browse topic questions <ArrowRight size={14}/></button><button onClick={()=>window.dispatchEvent(new Event('linux-copilot:open'))}><Terminal size={14}/> Open Linux Copilot</button></section>
+      <section className="visual-next-steps"><div><span className="section-overline">KEEP LEARNING</span><b>{diagramIndex < linuxDiagrams.length - 1 ? 'Continue through the Linux diagram library.' : 'You have reached the end of the Linux diagram library.'}</b></div><button onClick={openNextDiagram}>{diagramIndex < linuxDiagrams.length - 1 ? 'Next Diagram' : 'Return to diagram library'} <ArrowRight size={14}/></button><DiagramBookmarkButton department="linux" diagramId={diagram.id} title={diagram.title} topic={topic?.name ?? 'Linux systems'} href={`/linux/visual-learning?diagram=${encodeURIComponent(diagram.id)}`} /></section>
       <footer className="learn-footer"><span>FIELDNOTES / LINUX VISUAL LEARNING</span><button onClick={()=>navigate('/linux')}><ArrowLeft size={13}/> Back to overview</button></footer>
+      </>}
     </div>
   </LinuxLayout>
 }

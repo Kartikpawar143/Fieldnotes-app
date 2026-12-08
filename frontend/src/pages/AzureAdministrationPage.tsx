@@ -1,24 +1,32 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
-import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronRight, CircleHelp, Clock3, ExternalLink, LoaderCircle, Network, RotateCcw, Search, ShieldAlert, ShieldCheck, Wrench, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookMarked, BookOpen, Check, ChevronRight, CircleHelp, Clock3, Cloud, ExternalLink, LoaderCircle, Network, RotateCcw, Search, ShieldAlert, ShieldCheck, Wrench, X } from 'lucide-react'
 import { AzureAdministrationLayout } from '../components/azure/AzureAdministrationLayout'
-import { getAzureAdminQuestion, getAzureAdminQuestions, getAzureAdminTopics, getAzureScenario, getAzureScenarios } from '../lib/api'
+import { DepartmentOverview, type DepartmentOverviewFeature, type DepartmentOverviewStep, type DepartmentOverviewStat, type DepartmentOverviewTopic } from '../components/DepartmentOverview'
+import { DepartmentTimedExam, type TimedExamQuestion } from '../components/DepartmentTimedExam'
+import { QuestionBookmarkButton } from '../components/QuestionBookmarkButton'
+import { QuestionProgression } from '../components/QuestionProgression'
+import { getAz900Course, getAz900Questions, getAzureAdminQuestion, getAzureAdminQuestions, getAzureAdminTopics, getAzureScenario, getAzureScenarios, getAzureVisualDiagrams } from '../lib/api'
+import type { Az900Course } from '../types/azure'
 import type { AzureAdminQuestion, AzureAdminScenario, AzureAdminTopic, AzureAdminDifficulty } from '../types/azureAdmin'
 import type { Navigate } from '../lib/navigation'
+import { useRequireAuth } from '../components/auth/AuthGate'
+import { readUserData, USER_DATA_CHANGE_EVENT, writeUserData } from '../lib/userData'
 
 type View = 'overview' | 'topic' | 'questions' | 'question' | 'scenarios' | 'scenario'
 const levels: AzureAdminDifficulty[] = ['beginner', 'intermediate', 'advanced']
-const SCENARIO_PROGRESS_KEY = 'fieldnotes.azure.scenarios.v1'
 type ScenarioProgress = Record<string, { bestScore: number; attempts: number; completed: boolean }>
 
+function parseScenarioProgress(value: unknown): ScenarioProgress {
+  return value && typeof value === 'object' && !Array.isArray(value) ? value as ScenarioProgress : {}
+}
+
 function readScenarioProgress(): ScenarioProgress {
-  try {
-    const value: unknown = JSON.parse(window.localStorage.getItem(SCENARIO_PROGRESS_KEY) ?? '{}')
-    return value && typeof value === 'object' && !Array.isArray(value) ? value as ScenarioProgress : {}
-  } catch { return {} }
+  return readUserData('azure-scenarios', {}, parseScenarioProgress)
 }
 
 export function AzureAdministrationPage({ navigate, view, slug }: { navigate: Navigate; view: View; slug?: string }) {
+  const { requireAuth } = useRequireAuth()
   const [topics, setTopics] = useState<AzureAdminTopic[]>([])
   const [questions, setQuestions] = useState<AzureAdminQuestion[]>([])
   const [scenarios, setScenarios] = useState<AzureAdminScenario[]>([])
@@ -31,8 +39,11 @@ export function AzureAdministrationPage({ navigate, view, slug }: { navigate: Na
   const [rootCauseRevealed, setRootCauseRevealed] = useState(false)
   const [runCompleted, setRunCompleted] = useState(false)
   const [scenarioProgress, setScenarioProgress] = useState<ScenarioProgress>(() => readScenarioProgress())
+  const [visualDiagramCount, setVisualDiagramCount] = useState<number | null>(null)
+  const [az900Summary, setAz900Summary] = useState<{ sections: number; lessons: number; questions: number } | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [practiceExamOpen, setPracticeExamOpen] = useState(false)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -42,6 +53,21 @@ export function AzureAdministrationPage({ navigate, view, slug }: { navigate: Na
       .finally(() => { if (!controller.signal.aborted) setLoading(false) })
     return () => controller.abort()
   }, [])
+
+  useEffect(() => {
+    if (view !== 'overview') return
+    const controller = new AbortController()
+    getAzureVisualDiagrams(controller.signal).then((items) => setVisualDiagramCount(items.length)).catch(() => { /* Diagram count is optional; the route remains available. */ })
+    Promise.allSettled([getAz900Course(controller.signal), getAz900Questions(undefined, controller.signal)]).then((results) => {
+      if (controller.signal.aborted) return
+      const courseResult = results[0]
+      const questionResult = results[1]
+      const course = courseResult.status === 'fulfilled' ? courseResult.value as Az900Course : undefined
+      const questionsCount = questionResult.status === 'fulfilled' ? questionResult.value.length : undefined
+      if (course || questionsCount !== undefined) setAz900Summary({ sections: course?.sections.length ?? 0, lessons: course?.sections.reduce((total, section) => total + section.lessons.length, 0) ?? 0, questions: questionsCount ?? 0 })
+    })
+    return () => controller.abort()
+  }, [view])
 
   useEffect(() => {
     if (view !== 'question' || !slug) { setQuestion(null); return }
@@ -61,8 +87,37 @@ export function AzureAdministrationPage({ navigate, view, slug }: { navigate: Na
 
   const activeTopic = view === 'topic' ? topics.find((item) => item.slug === slug || item.id === slug) : undefined
   const visibleQuestions = useMemo(() => questions.filter((item) => (!topicFilter || item.topic_id === topicFilter) && (!difficulty || item.difficulty === difficulty) && (!activeTopic || item.topic_id === activeTopic.id) && (!query.trim() || `${item.question} ${item.short_answer} ${item.topic} ${item.services.join(' ')}`.toLowerCase().includes(query.trim().toLowerCase()))), [questions, topicFilter, difficulty, activeTopic, query])
+  const timedExamQuestions = useMemo<TimedExamQuestion[]>(() => questions.map((item) => ({ id: item.id, topic: item.topic, prompt: item.question, referenceAnswer: item.short_answer, explanation: item.detailed_explanation, example: item.real_world_example })), [questions])
   const related = question ? questions.filter((item) => item.topic_id === question.topic_id && item.slug !== question.slug).slice(0, 4) : []
   const getTopic = (id: string) => topics.find((item) => item.id === id)
+  const routeFor = (terms: string[], fallback = '/azure/questions') => {
+    const match = topics.find((topic) => terms.some((term) => topic.name.toLowerCase().includes(term)))
+    return match ? `/azure/topics/${encodeURIComponent(match.slug)}` : fallback
+  }
+  const overviewTopics: DepartmentOverviewTopic[] = topics.map((topic) => {
+    const levelsForTopic = [...new Set(questions.filter((item) => item.topic_id === topic.id).map((item) => item.difficulty))]
+    return { id: topic.id, name: topic.name, description: topic.description, path: `/azure/topics/${encodeURIComponent(topic.slug)}`, questionCount: questions.filter((item) => item.topic_id === topic.id).length, levels: levelsForTopic }
+  })
+  const overviewStatistics: DepartmentOverviewStat[] = [
+    { label: 'ADMINISTRATION TOPICS', value: topics.length, note: 'hands-on learning areas' },
+    { label: 'INTERVIEW QUESTIONS', value: questions.length, note: 'original practice' },
+    { label: 'VISUAL DIAGRAMS', value: visualDiagramCount ?? '—', note: 'Azure architectures' },
+    { label: 'SIMULATED SCENARIOS', value: scenarios.length, note: 'incident practice' },
+  ]
+  const overviewFeatures: DepartmentOverviewFeature[] = [
+    { title: 'Administration question library', description: 'Practise original questions about services, operations, access, and troubleshooting.', icon: Search, path: '/azure/questions', action: 'Browse questions' },
+    { title: 'Azure architecture diagrams', description: 'Inspect service boundaries and trace traffic, identity, monitoring, and resource relationships.', icon: Network, path: '/azure/visual-learning', action: 'Explore diagrams' },
+    { title: 'Simulated troubleshooting scenarios', description: 'Review symptoms and diagnostic checks without running Azure commands or changing resources.', icon: Wrench, path: '/azure/scenarios', action: 'Open scenarios' },
+    { title: 'AZ-900 certification course', description: 'Use the separate fundamentals course, lessons, knowledge checks, and timed practice exam.', icon: BookMarked, path: '/azure/az-900', action: 'Open AZ-900' },
+  ]
+  const overviewWorkflow: DepartmentOverviewStep[] = [
+    { title: 'Choose an admin topic', description: 'Focus on a service or operational task.', path: routeFor(['architecture', 'resource management']), link: 'Choose a topic' },
+    { title: 'Study its responsibilities', description: 'Understand the service and configuration boundaries.', path: routeFor(['virtual machines', 'compute']), link: 'Study a topic' },
+    { title: 'Inspect a model', description: 'Follow resource, network, and identity relationships.', path: '/azure/visual-learning', link: 'Open diagrams' },
+    { title: 'Attempt questions', description: 'Practise clear, evidence-based explanations.', path: '/azure/questions', link: 'Try questions' },
+    { title: 'Work a simulated incident', description: 'Review checks and form a safe diagnosis.', path: '/azure/scenarios', link: 'Open a scenario' },
+    { title: 'Review your weak areas', description: 'Return to a topic guide or use the distinct AZ-900 course.', path: '/azure/az-900', link: 'Explore AZ-900' },
+  ]
   const activeScenario = view === 'scenario' ? scenarios.find((item) => item.slug === slug || item.id === slug) : undefined
   const checkedCount = scenario ? reviewedChecks.length : 0
   const scenarioScore = scenario ? Math.round(checkedCount / Math.max(1, scenario.diagnostic_steps.length) * 100) : 0
@@ -71,26 +126,32 @@ export function AzureAdministrationPage({ navigate, view, slug }: { navigate: Na
 
   useEffect(() => { setReviewedChecks([]); setRootCauseRevealed(false); setRunCompleted(false) }, [slug])
 
+  useEffect(() => {
+    const refresh = () => setScenarioProgress(readScenarioProgress())
+    window.addEventListener(USER_DATA_CHANGE_EVENT, refresh)
+    refresh()
+    return () => window.removeEventListener(USER_DATA_CHANGE_EVENT, refresh)
+  }, [])
+
   const finishScenario = () => {
     if (!scenario || reviewedChecks.length < scenario.diagnostic_steps.length) return
+    if (!requireAuth({ action: 'Saving Azure scenario progress' })) return
     const current = scenarioProgress[scenario.id]
     const next = { ...scenarioProgress, [scenario.id]: { bestScore: Math.max(current?.bestScore ?? 0, scenarioScore), attempts: (current?.attempts ?? 0) + 1, completed: true } }
+    if (!writeUserData('azure-scenarios', next)) return
     setScenarioProgress(next)
     setRunCompleted(true)
-    try { window.localStorage.setItem(SCENARIO_PROGRESS_KEY, JSON.stringify(next)) } catch { /* Keep this scenario usable when storage is unavailable. */ }
   }
   const resetScenario = () => { setReviewedChecks([]); setRootCauseRevealed(false); setRunCompleted(false) }
 
-  return <AzureAdministrationLayout topics={topics} scenarios={scenarios} activeScenarioId={activeScenario?.id} activeTopic={activeTopic?.id} activeItem={view === 'questions' || view === 'question' ? 'questions' : view === 'scenarios' || view === 'scenario' ? 'scenarios' : 'overview'} navigate={navigate} eyebrow={view === 'questions' || view === 'question' ? 'QUESTION LIBRARY' : view === 'scenarios' || view === 'scenario' ? 'TROUBLESHOOTING LABS' : 'AZURE ADMINISTRATION'}>
+  return <AzureAdministrationLayout topics={topics} scenarios={scenarios} activeScenarioId={activeScenario?.id} activeTopic={activeTopic?.id} activeItem={view === 'questions' || view === 'question' ? 'questions' : view === 'scenarios' || view === 'scenario' ? 'scenarios' : 'overview'} navigate={navigate} practiceAction={() => setPracticeExamOpen(true)} eyebrow={view === 'questions' || view === 'question' ? 'QUESTION LIBRARY' : view === 'scenarios' || view === 'scenario' ? 'TROUBLESHOOTING LABS' : 'AZURE ADMINISTRATION'}>
     <div className="learn-content azure-admin-content">
       <div className="learn-breadcrumb"><button onClick={() => navigate('/')}>FIELDNOTES</button><ChevronRight size={12} /><button onClick={() => navigate('/azure')}>AZURE</button>{view !== 'overview' && <><ChevronRight size={12} /><span>{view === 'question' || view === 'questions' ? 'QUESTION LIBRARY' : view === 'scenario' || view === 'scenarios' ? 'TROUBLESHOOTING' : activeTopic?.name.toUpperCase() ?? 'TOPIC'}</span></>}</div>
+      {!loading && view === 'question' && question && <div className="question-detail-actions"><QuestionBookmarkButton department="azure" questionId={question.id} question={question.question} topic={question.topic} href={`/azure/questions/${encodeURIComponent(question.slug)}`} /></div>}
       {loading && <div className="browser-state" role="status"><LoaderCircle size={17} className="spin" /> Loading Azure administration content…</div>}
       {!loading && error && <div className="browser-state browser-error" role="alert"><span>{error}</span><button onClick={() => window.location.reload()}>Try again</button></div>}
       {!loading && !error && view === 'overview' && <>
-        <section className="dashboard-heading"><div><div className="eyebrow"><ShieldCheck size={14} /> AZURE / ADMINISTRATION &amp; INTERVIEW PREP</div><h1>Operate Azure<br /><span>with confidence.</span></h1><p>Practical administration concepts, original interview questions, and simulated troubleshooting guides. This learning area is separate from the AZ-900 certification course.</p></div><div className="question-total"><strong>{questions.length}</strong><span>ORIGINAL<br />QUESTIONS</span></div></section>
-        <section className="azure-admin-cert-banner"><div><span className="section-overline">A SEPARATE LEARNING PATH</span><h2>Preparing for the AZ-900 exam?</h2><p>Open the dedicated certification course for lessons, knowledge checks, progress tracking, and timed mock exams.</p></div><button className="button-primary" onClick={() => navigate('/azure/az-900')}>AZ-900 Certification Preparation <ArrowRight size={15} /></button></section>
-        <section className="topic-section"><div className="list-section-heading"><div><span className="section-overline">ADMINISTRATION FIELD GUIDE</span><h2>Explore Azure topics<span>.</span></h2></div><span className="section-count">{topics.length} TOPICS</span></div><div className="topic-cards">{topics.map((item) => <button className="topic-card" key={item.id} onClick={() => navigate(`/azure/topics/${encodeURIComponent(item.slug)}`)}><span className="topic-card-index">{String(item.order).padStart(2, '0')}</span><span className="topic-card-copy"><b>{item.name}</b><small>{item.description}</small></span><span className="topic-card-count"><small>QUESTIONS</small>{questions.filter((q) => q.topic_id === item.id).length}</span></button>)}</div></section>
-        <section className="topic-section"><div className="list-section-heading"><div><span className="section-overline">PRACTICE INCIDENT RESPONSE</span><h2>Guided troubleshooting scenarios</h2></div><button className="azure-admin-text-link" onClick={() => navigate('/azure/scenarios')}>View all <ArrowRight size={14} /></button></div><div className="azure-admin-scenario-grid">{scenarios.slice(0, 4).map((item) => <button key={item.id} className="topic-card" onClick={() => navigate(`/azure/scenarios/${encodeURIComponent(item.slug)}`)}><span className="topic-card-index"><Wrench size={15} /></span><span className="topic-card-copy"><b>{item.title}</b><small>{item.symptoms[0]}</small></span><ChevronRight size={16} /></button>)}</div></section>
+        {topics.length ? <DepartmentOverview department="Microsoft Azure Administration" eyebrow="AZURE / ADMINISTRATION & INTERVIEW PREPARATION" title="Operate Azure with a clear model" description="Learn to organize resources, configure identity and networking, operate services, and troubleshoot common Azure problems. This area prepares you for administration work and technical interviews." learningLevel="Foundations to operations practice" audience="Azure admins, cloud engineers, and support teams" objective="Explain where Azure resources live, how services connect, and which checks can safely narrow an operational problem." icon={Cloud} statistics={overviewStatistics} topics={overviewTopics} features={overviewFeatures} workflow={overviewWorkflow} primaryPath={routeFor(['architecture', 'resource management'])} questionPath="/azure/questions" finalTitle="Start with Azure resource architecture." finalDescription="Build an administration model through topic guides, visual diagrams, original questions, and simulated incident practice." navigate={navigate} onStartTimedExam={() => setPracticeExamOpen(true)} notice="This page is Azure administration and interview preparation. AZ-900 certification preparation is a separate course." progressDepartment="azure" showHeroMeta={false} showHeroIdentity={false} showTopicQuestionCount={false} secondaryPath={{ eyebrow: 'Separate certification pathway', title: 'Microsoft Azure Fundamentals · AZ-900', description: 'A dedicated course for foundational Azure concepts, with structured lessons, knowledge checks, progress tracking, and timed practice exams.', path: '/azure/az-900', action: 'Open AZ-900 course', facts: az900Summary ? [`${az900Summary.sections} sections`, `${az900Summary.lessons} lessons`, `${az900Summary.questions} knowledge-check questions`, 'Timed practice exam'] : ['Course lessons', 'Knowledge checks', 'Study progress', 'Timed practice exam'] }} /> : <div className="browser-state empty-state"><b>No Azure administration topics are available</b></div>}
       </>}
       {!loading && !error && (view === 'questions' || view === 'topic') && <>
         <section className="dashboard-heading"><div><div className="eyebrow">AZURE ADMINISTRATION / ORIGINAL INTERVIEW MATERIAL</div><h1>{view === 'topic' ? activeTopic?.name ?? 'Topic not found' : 'Browse questions'}<span>.</span></h1><p>{view === 'topic' ? activeTopic?.description : 'Search and filter practical questions across Azure administration and operations.'}</p></div><div className="question-total"><strong>{visibleQuestions.length}</strong><span>QUESTIONS<br />MATCHED</span></div></section>
@@ -109,6 +170,7 @@ export function AzureAdministrationPage({ navigate, view, slug }: { navigate: Na
           <section className="followup-section"><div className="section-overline">KEEP GOING / FOLLOW-UP QUESTIONS</div>{question.follow_up_questions.map((item, i) => <div className="followup-row" key={item}><span>{String(i + 1).padStart(2, '0')}</span><p>{item}</p></div>)}</section>
         </article><section className="related-section"><div className="list-section-heading"><div><span className="section-overline">CONTINUE IN THIS TOPIC</span><h2>Related questions</h2></div><button onClick={() => navigate(`/azure/topics/${encodeURIComponent(question.topic_id)}`)}>View all <ArrowRight size={14} /></button></div><div className="related-list">{related.map((item) => <button key={item.id} onClick={() => navigate(`/azure/questions/${encodeURIComponent(item.slug)}`)}><span>{item.id.slice(-2)}</span><b>{item.question}</b><small>{item.difficulty}</small><ChevronRight size={15} /></button>)}</div></section>
       </>}
+      {!loading && !error && view === 'question' && question && <QuestionProgression department="azure" topics={[...topics].sort((a, b) => a.order - b.order).map((topic) => ({ id: topic.id, slug: topic.slug, name: topic.name }))} questions={questions} currentSlug={question.slug} topicPath={(topic) => `/azure/topics/${encodeURIComponent(topic.slug)}`} questionPath={(item) => `/azure/questions/${encodeURIComponent(item.slug)}`} navigate={navigate} />}
       {!loading && !error && (view === 'scenarios' || view === 'scenario') && <>
         <div className="azure-labs-simulated-banner"><ShieldAlert size={16} /><span><b>SIMULATED LAB ENVIRONMENT</b> Checks are training content. No Azure command or resource operation is executed.</span></div>
         {view === 'scenarios' && <>
@@ -138,7 +200,8 @@ export function AzureAdministrationPage({ navigate, view, slug }: { navigate: Na
       {!loading && !error && view === 'question' && !question && <div className="browser-state empty-state"><b>Question not found</b><button onClick={() => navigate('/azure/questions')}>Browse questions</button></div>}
       {!loading && !error && view === 'scenario' && !scenario && <div className="browser-state empty-state"><b>Scenario not found</b><button onClick={() => navigate('/azure/scenarios')}>Browse scenarios</button></div>}
       {!loading && !error && view === 'topic' && !activeTopic && <div className="browser-state empty-state"><b>Topic not found</b><button onClick={() => navigate('/azure')}>Azure overview</button></div>}
-      <footer className="learn-footer"><span>FIELDNOTES / AZURE ADMINISTRATION</span><span>Simulated learning · No resource deployments</span><a href="https://learn.microsoft.com/azure/" target="_blank" rel="noreferrer">Microsoft Azure documentation</a></footer>
+      <DepartmentTimedExam department="Microsoft Azure Administration" questions={timedExamQuestions} loading={loading} open={practiceExamOpen} onClose={() => setPracticeExamOpen(false)} />
+      {view !== 'overview' && <footer className="learn-footer"><span>FIELDNOTES / AZURE ADMINISTRATION</span><span>Simulated learning · No resource deployments</span><a href="https://learn.microsoft.com/azure/" target="_blank" rel="noreferrer">Microsoft Azure documentation</a></footer>}
     </div>
   </AzureAdministrationLayout>
 }

@@ -1,6 +1,6 @@
 # Fieldnotes — Technical Interview Preparation
 
-A dark, focused technical learning platform built with React, Vite, TypeScript, Tailwind CSS, Anime.js 4, and FastAPI. Department metadata and learning content are stored in JSON. Linux is the completed systems learning path; AWS Cloud is available at `/aws` with 14 topic guides and a question-library entry point; Azure administration is available at `/azure`, and the independent AZ-900 certification course is available separately at `/azure/az-900`. No database is used.
+A dark, focused technical learning platform built with React, Vite, TypeScript, Tailwind CSS, Anime.js 4, FastAPI, and Supabase. Department metadata and learning content are stored in JSON. Linux is the completed systems learning path; AWS Cloud is available at `/aws` with 14 topic guides and a question-library entry point; Azure administration is available at `/azure`, and the independent AZ-900 certification course is available separately at `/azure/az-900`. Supabase provides email/password authentication and user profiles; the learning content itself remains JSON-backed.
 
 ## Requirements
 
@@ -47,6 +47,106 @@ Open <http://localhost:3000>. Vite proxies `/api` requests to `http://127.0.0.1:
 
 For remote access or production, configure a web server or reverse proxy to expose the built frontend and API securely.
 
+## Authentication setup
+
+Fieldnotes uses Supabase Auth for email/password accounts and Supabase tables for profile and saved learning data. The frontend routes are `/login`, `/signup`, `/forgot-password`, `/reset-password`, `/verify-email`, and the protected `/account` and `/progress` pages. Learning content stays public: guests browse everything, and an account is only requested when they try to save something.
+
+### 1. Configure the frontend environment
+
+```bash
+cp frontend/.env.example frontend/.env
+```
+
+Set the public Supabase project values:
+
+```dotenv
+VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+VITE_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY
+```
+
+`VITE_SUPABASE_PUBLISHABLE_KEY` is also accepted in place of `VITE_SUPABASE_ANON_KEY`. These are public browser values. Never put the database password, `service_role` key, or any Supabase secret key in a `VITE_*` variable or in frontend code.
+
+### 2. Configure Supabase Auth
+
+In the Supabase dashboard:
+
+1. Enable the Email provider under **Authentication → Providers**.
+2. Set **Site URL** to `http://localhost:3000` for local development.
+3. Add these **Redirect URLs** (and the production equivalents when deploying):
+   - `http://localhost:3000/verify-email`
+   - `http://localhost:3000/reset-password`
+4. Configure the email templates/sender. The default Supabase mailer is rate-limited and intended for testing; connect a real SMTP provider before production.
+5. Decide whether email confirmation is required. If it is enabled, new users see the email verification state before they can sign in. Fieldnotes handles both modes, and never assumes a session exists before verification.
+
+### 3. Create the profile table and policies
+
+Apply the SQL migrations in [`supabase/migrations/`](supabase/migrations) in order in the Supabase SQL editor (or with the Supabase CLI):
+
+- `0001_user_profiles.sql` creates `public.user_profiles` for a new project, enables row-level security, adds owner-only select/insert/update policies, and keeps profile rows in sync with new Auth users.
+- `0002_align_user_profiles.sql` upgrades a `user_profiles` table created earlier from the dashboard: it adds the missing `email` column, table grants, INSERT policy, length guard, and the hardened sign-up trigger. It is idempotent and never drops data.
+- `0003_user_learning_data.sql` creates `public.user_learning_data`, a per-user JSONB store for bookmarks, learning progress, AZ-900 progress, AWS lab progress, Azure scenario progress, and saved practice results, with owner-only RLS policies.
+
+The frontend only ever sends the user ID from the verified Supabase session. The RLS policies independently enforce `auth.uid() = id` for profiles and `auth.uid() = user_id` for learning data, so a tampered client cannot read or write another user's data.
+
+Personal data is written to `user_learning_data` per category. On sign-in it is restored from Supabase, and on the first sign-in of a browser it can claim data left by the earlier localStorage-only version instead of losing it. Guests never write account data: save actions open the sign-up prompt, and UI preferences such as theme and sidebar state stay in localStorage.
+
+If the table already existed from an earlier setup, confirm the migration is fully applied. The `authenticated` role needs table privileges as well as RLS policies:
+
+```sql
+select has_table_privilege('authenticated', 'public.user_profiles', 'SELECT') as can_select,
+       has_table_privilege('authenticated', 'public.user_profiles', 'INSERT') as can_insert,
+       has_table_privilege('authenticated', 'public.user_profiles', 'UPDATE') as can_update;
+```
+
+All three must return `true`. If they don't, re-run the migrations in the SQL editor. The account page still lets you sign in when profile access is unavailable, but it will show a profile notice instead of your saved details.
+
+### 4. Configure the backend for token verification
+
+Add the Supabase keys to your existing `backend/.env` (see `backend/.env.example` for the full list). Do not overwrite an existing `.env` that already contains your database connection.
+
+Set `SUPABASE_URL` and keep `SUPABASE_JWT_AUDIENCE=authenticated`. Asymmetric Supabase projects are verified automatically against the project's public JWKS (`/auth/v1/.well-known/jwks.json`) with key-rotation support. Legacy HS256 projects can also set `SUPABASE_JWT_SECRET`; never set it on a project that uses asymmetric signing. The backend dependency in `backend/app/core/auth.py` verifies the signature, issuer, audience, expiry, and signing algorithm before returning a user; `GET /api/auth/me` demonstrates it. Existing public learning endpoints remain public.
+
+The currently configured Supabase project signs access tokens with **ES256** and exposes a JWKS key, so no JWT secret is required in `backend/.env`.
+
+### Auth behavior
+
+- Sessions are restored after a refresh, and an auth state listener keeps the UI in sync.
+- “Remember me” keeps the session in `localStorage`; unchecking it uses `sessionStorage` so closing the tab ends the session.
+- Authenticated visitors who open `/` are sent directly to `/dashboard`; the landing page is never painted first. Guests continue to see the landing page.
+- `/dashboard` is a protected navigation placeholder. The authenticated workspace navigation shows **Dashboard** instead of **Home**, while guests keep **Home**.
+- The standalone theme toggle is shown to guests. Signed-in users find the same theme toggle inside their profile menu, so there is only one theme state and provider.
+- Unauthenticated visits to `/account`, `/progress`, or `/dashboard` redirect to `/login` with a `next` path; authenticated visits to login/signup redirect to the dashboard or a safe `next` path.
+- Password reset links open `/reset-password`, and sign-up confirmation links open `/verify-email`.
+- Profile reads and updates are scoped to the signed-in user; the account page lets you edit your display name.
+- Public learning pages, topics, questions, diagrams, lessons, and scenarios need no account. Bookmarking, marking progress, saving lab/scenario results, and saving practice results require one.
+- Signed-in users see a profile menu beside the theme toggle with My Profile, My Learning Progress, My Bookmarks, and Sign Out. Signing out returns to the public homepage.
+- Guests attempting a save action see one reusable prompt with Create Free Account, Log In, and Continue Exploring. The intended page is preserved through sign-up or login.
+
+### Security considerations
+
+- **HTTPS is required before production.** The current AWS EC2 HTTP deployment on ports 3000/8000 is for development and testing only. Passwords, access tokens, refresh tokens, and reset links must never travel over plain HTTP outside localhost. Terminate TLS at a reverse proxy (or use a managed HTTPS frontend/API) and update `CORS_ORIGINS`, Supabase **Site URL**, and redirect URLs to the HTTPS origins.
+- Only public Supabase values (`VITE_SUPABASE_URL`, the anon/publishable key) reach the browser. The database URL, database password, JWT secret, and `service_role` key stay in the backend environment.
+- The FastAPI auth dependency derives the user ID exclusively from a verified JWT `sub` claim. Ownership checks never trust a user ID from a request body.
+- Supabase row-level security stays enabled on every application table. Policies require `auth.uid() = user_id` (or `id` for profiles); do not disable RLS to make a client query work.
+- CORS is an explicit origin allowlist from `CORS_ORIGINS`, and only `Accept`, `Authorization`, and `Content-Type` request headers are allowed.
+- Passwords are handled entirely by Supabase Auth and are never stored by Fieldnotes. Access tokens are kept by the Supabase client in browser storage; they are never logged.
+- Email verification is never bypassed. Rate-limit and invalid-credential errors are surfaced to the user without revealing whether an account exists beyond what Supabase itself returns.
+
+### Verify authentication changes
+
+```bash
+cd frontend && npm run test:auth && npm run build
+cd ../backend && source .venv/bin/activate && pytest tests/test_auth.py
+```
+
+Registration, login, logout, password reset, and session restoration require a configured Supabase project and have not been exercised against a live project in this repository's automated tests.
+
+## Theme transition
+
+Theme changes use a WebGL2/GLSL ink-bleed reveal adapted from Codemure's MIT-licensed [ink-bleed-theme-changer](https://github.com/codemure-official/ink-bleed-theme-changer). The engine lives in `frontend/src/lib/theme/ink/`, is driven by the existing `ThemeProvider` and GSAP, and falls back to the existing CSS colour transition when WebGL2 is unavailable or reduced motion is requested. The attribution and MIT license notice are preserved in `frontend/src/lib/theme/ink/LICENSE` and `NOTICE.md`.
+
+Interaction motion follows the shared tokens and principle notes in [docs/design-principles.md](docs/design-principles.md).
+
 ## Verify
 
 ```bash
@@ -60,22 +160,29 @@ cd ../backend && source .venv/bin/activate && pytest
 backend/
   app/
     content/departments.json   # Structured department metadata
-    routes/                    # Health and department endpoints
+    core/auth.py               # Supabase JWT verification dependency
+    routes/                    # Health, auth, and learning endpoints
     schemas/                   # Typed API response models
     services/                  # JSON content access
     main.py                    # FastAPI application and CORS
-  tests/test_api.py
+  tests/                       # API, content, and auth tests
   requirements.txt
 frontend/
   src/
     components/                # Shared brand, navigation, cards, terminal art
-    lib/api.ts                 # Typed API client
+    components/auth/           # Auth shell, form controls, route guards
+    lib/api.ts                 # Typed API client (attaches Supabase bearer token)
+    lib/auth-context.tsx       # AuthProvider and session/profile state
+    lib/supabase.ts            # Supabase client and remember-me storage
+    pages/auth/                # Login, sign up, recovery, verification
     types/                     # Frontend data models
     App.tsx
     styles.css                 # Tailwind base and custom design system
   package.json
   vite.config.ts
- docs/
+supabase/
+  migrations/                  # User profile table, RLS policies, Auth trigger
+docs/
   architecture.md
   api.md
 ```
@@ -83,6 +190,7 @@ frontend/
 ## API
 
 - `GET /api/health` — `{ "status": "ok" }`
+- `GET /api/auth/me` — verified Supabase identity (requires `Authorization: Bearer ACCESS_TOKEN`)
 - `GET /api/departments` — department metadata from `backend/app/content/departments.json`
 
 See [docs/api.md](docs/api.md) and [docs/architecture.md](docs/architecture.md).

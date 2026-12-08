@@ -1,13 +1,35 @@
 import type { Department } from '../types/department'
+import type { TestAttemptResponse, TestDepartmentSummary, TestResultResponse, TestStartRequest, TestSubmission } from '../types/departmentTests'
 import type { LinuxCommand, LinuxQuestion, LinuxTopic, QuestionFilters } from '../types/linux'
-import type { Az900Course, Az900PracticeQuestion, Az900VisualDiagram } from '../types/azure'
+import type { Az900Course, Az900PracticeQuestion, Az900VisualDiagram, MCQSubmissionResponse } from '../types/azure'
 import type { AzureAdminQuestion, AzureAdminScenario, AzureAdminTopic, AzureAdminDifficulty } from '../types/azureAdmin'
 import type { AwsQuestion, AwsTopic, AwsDifficulty, AwsTroubleshootingLab, AwsVisualDiagram } from '../types/aws'
+import { getAccessToken, refreshAccessToken } from './supabase'
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? ''
 
-async function request<T>(path: string, signal?: AbortSignal): Promise<T> {
-  const response = await fetch(`${API_BASE}${path}`, { headers: { Accept: 'application/json' }, signal })
+async function request<T>(path: string, signal?: AbortSignal, init: RequestInit = {}): Promise<T> {
+  const send = (accessToken: string | null) => {
+    const headers = new Headers(init.headers)
+    headers.set('Accept', 'application/json')
+    if (init.body && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json')
+
+    // The FastAPI service verifies this Supabase access token independently
+    // before any protected database operation. It is never logged.
+    if (accessToken) headers.set('Authorization', `Bearer ${accessToken}`)
+    return fetch(`${API_BASE}${path}`, { ...init, headers, signal })
+  }
+
+  let accessToken = await getAccessToken()
+  let response = await send(accessToken)
+
+  // A 401 can mean the token expired between reading the session and sending
+  // the request. Refresh once and retry; a second 401 is surfaced to the UI.
+  if (response.status === 401 && accessToken && !signal?.aborted) {
+    accessToken = await refreshAccessToken()
+    if (accessToken) response = await send(accessToken)
+  }
+
   if (!response.ok) {
     let message = `Request failed (${response.status})`
     try {
@@ -27,6 +49,11 @@ function queryString(values: { q?: string; topic?: string; difficulty?: string }
 }
 
 export const getDepartments = () => request<Department[]>('/api/departments')
+export const getTestDepartments = (signal?: AbortSignal) => request<TestDepartmentSummary[]>('/api/tests/departments', signal)
+export const startDepartmentTest = (configuration: TestStartRequest) => request<TestAttemptResponse>('/api/tests/start', undefined, { method: 'POST', body: JSON.stringify(configuration) })
+export const getDepartmentTestAttempt = (attemptId: string, signal?: AbortSignal) => request<TestAttemptResponse>(`/api/tests/attempts/${encodeURIComponent(attemptId)}`, signal)
+export const submitDepartmentTest = (attemptId: string, submission: TestSubmission) => request<TestResultResponse>(`/api/tests/attempts/${encodeURIComponent(attemptId)}/submit`, undefined, { method: 'POST', body: JSON.stringify(submission) })
+export const getDepartmentTestResult = (attemptId: string, signal?: AbortSignal) => request<TestResultResponse>(`/api/tests/attempts/${encodeURIComponent(attemptId)}/result`, signal)
 export const getLinuxTopics = (signal?: AbortSignal) => request<LinuxTopic[]>('/api/linux/topics', signal)
 export const getLinuxQuestions = (filters: QuestionFilters = {}, signal?: AbortSignal) => request<LinuxQuestion[]>(`/api/linux/questions${queryString(filters)}`, signal)
 export const searchLinuxQuestions = (q: string, filters: QuestionFilters = {}, signal?: AbortSignal) => request<LinuxQuestion[]>(`/api/linux/search${queryString({ q, ...filters })}`, signal)
@@ -35,6 +62,7 @@ export const getLinuxCommands = (signal?: AbortSignal) => request<LinuxCommand[]
 export const getLinuxCopilotExercises = (signal?: AbortSignal) => request<LinuxCopilotExercise[]>('/api/linux/copilot/exercises', signal)
 export const getAz900Course = (signal?: AbortSignal) => request<Az900Course>('/api/azure/az-900/course', signal)
 export const getAz900Questions = (sectionId?: string, signal?: AbortSignal) => request<Az900PracticeQuestion[]>(`/api/azure/az-900/questions${sectionId ? `?section_id=${encodeURIComponent(sectionId)}` : ''}`, signal)
+export const submitAz900Test = (questionIds: string[], answers: Record<string, string[]>) => request<MCQSubmissionResponse>('/api/azure/az-900/tests/submit', undefined, { method: 'POST', body: JSON.stringify({ question_ids: questionIds, answers }) })
 export const getAzureVisualDiagrams = (signal?: AbortSignal) => request<Az900VisualDiagram[]>('/api/azure/administration/visual-learning/diagrams', signal)
 export const getAzureAdminTopics = (signal?: AbortSignal) => request<AzureAdminTopic[]>('/api/azure/administration/topics', signal)
 export const getAzureAdminQuestions = (filters: { q?: string; topic?: string; difficulty?: AzureAdminDifficulty } = {}, signal?: AbortSignal) => request<AzureAdminQuestion[]>(`/api/azure/administration/questions${queryString(filters)}`, signal)
