@@ -7,10 +7,13 @@
 @import url("./base.css");
 
 .home-platform { position:relative; isolation:isolate; --fn-gutter:clamp(20px, 5.2vw, 76px); --fn-anchor-offset:88px; --fn-header-height:71px; --color-rule-2: rgba(141,178,190,.16); --color-rule:rgba(141,178,190,.23); background:var(--fn-c-08090d, #08090d); }
-.home-platform .fn-site-video-layer { position:fixed; z-index:-1; inset:0; overflow:hidden; background:var(--fn-c-08090d, #08090d); pointer-events:none; }
-.home-platform .fn-site-video, .home-platform .fn-site-video-overlay { position:absolute; inset:0; width:100%; height:100%; max-width:none; pointer-events:none; }
-.home-platform .fn-site-video { object-fit:cover; object-position:center; opacity:.84; filter:brightness(.88) saturate(.98) contrast(1.12); }
-.home-platform .fn-site-video-overlay { background:radial-gradient(ellipse at 50% 42%, rgba(8,9,13,.46) 20%, rgba(8,9,13,.22) 70%, rgba(8,9,13,.92) 100%), radial-gradient(ellipse at 88% 12%, rgba(8,9,13,.72), transparent 65%), linear-gradient(0deg, rgba(8,9,13,.78), rgba(8,9,13,.28) 55%, rgba(8,9,13,.82)); }
+.home-platform .fn-dotted-glow-layer { position:fixed; z-index:-1; inset:0; overflow:hidden; pointer-events:none; }
+html[data-theme='dark'] .home-platform .fn-dotted-glow-layer::after { position:absolute; inset:0; background:linear-gradient(90deg, rgba(8,9,13,.62), rgba(8,9,13,.48) 52%, rgba(8,9,13,.76)), linear-gradient(180deg, rgba(8,9,13,.3), transparent 38%, rgba(8,9,13,.46)); content:""; pointer-events:none; }
+.home-platform .fn-dotted-glow-canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.home-platform .fn-dotted-glow-canvas { opacity:.55; }
+.home-platform .fn-dotted-glow-static { opacity:.5; background-image:radial-gradient(circle, var(--fn-dotted-dot-light) 1.1px, transparent 1.5px), radial-gradient(circle, var(--fn-dotted-dot-light) .8px, transparent 1.2px); background-size:14px 14px, 26px 26px; background-position:0 0, 7px 9px; mask-image:radial-gradient(ellipse 60% 40% at 50% 42%, transparent 0%, transparent 48%, #000 78%); -webkit-mask-image:radial-gradient(ellipse 60% 40% at 50% 42%, transparent 0%, transparent 48%, #000 78%); }
+html[data-theme='dark'] .home-platform .fn-dotted-glow-canvas { opacity:1; }
+html[data-theme='dark'] .home-platform .fn-dotted-glow-static { opacity:.7; background-image:radial-gradient(circle, var(--fn-dotted-dot-dark) 1.1px, transparent 1.5px), radial-gradient(circle, var(--fn-dotted-dot-dark) .8px, transparent 1.2px); background-size:14px 14px, 26px 26px; background-position:0 0, 7px 9px; }
 .home-platform .fn-container { width:min(100% - (var(--fn-gutter) * 2), var(--fn-content)); margin-inline:auto; }
 .home-platform [id]:not(#top) { scroll-margin-block-start:var(--fn-anchor-offset); }
 .home-platform main > section { min-height:calc(100vh - var(--fn-header-height)); min-height:calc(100svh - var(--fn-header-height)); }
@@ -49,9 +52,6 @@
 
 .home-platform .fn-hero { position:relative; isolation:isolate; overflow:hidden; padding:clamp(var(--space-2xl), 6vw, 80px) 0 var(--space-sm); background:transparent; color:var(--color-ink); }
 .home-platform .fn-hero::before { position:absolute; z-index:1; inset:0; background:linear-gradient(90deg, rgba(8,9,13,.62), rgba(8,9,13,.48) 52%, rgba(8,9,13,.76)), linear-gradient(180deg, rgba(8,9,13,.3), transparent 38%, rgba(8,9,13,.46)); content:""; pointer-events:none; }
-.home-platform .fn-hero-video, .home-platform .fn-hero-video-overlay { position:absolute; z-index:-1; inset:0; width:100%; height:100%; pointer-events:none; }
-.home-platform .fn-hero-video { object-fit:cover; object-position:center; opacity:.86; filter:brightness(.84) saturate(1.04) contrast(1.18); }
-.home-platform .fn-hero-video-overlay { background:radial-gradient(ellipse at 50% 42%, transparent 24%, rgba(8,9,13,.42) 68%, rgba(8,9,13,.78) 100%), radial-gradient(ellipse at 88% 12%, rgba(8,9,13,.58), transparent 65%), linear-gradient(90deg, rgba(8,9,13,.58), rgba(8,9,13,.5) 52%, rgba(8,9,13,.68)), linear-gradient(0deg, var(--fn-c-08090d, #08090d) 0%, rgba(8,9,13,.12) 42%, rgba(8,9,13,.24)); }
 .home-platform .fn-hero-grid, .home-platform .fn-hero-index { position:relative; z-index:2; }
 .home-platform .fn-hero-grid { min-height:calc(100svh - var(--fn-header-height) - 220px); display:grid; grid-template-columns:minmax(0, 1fr); align-content:center; justify-items:center; gap:clamp(var(--space-xl), 5vw, var(--space-2xl)); }
 .home-platform .fn-hero-copy { max-width:690px; animation:fn-enter 500ms var(--fn-ease) both; }
@@ -183,7 +183,6 @@
   .home-platform .fn-department-card-copy small { margin-top:0; }
 }
 @media (prefers-reduced-motion:reduce) {
-  .home-platform .fn-site-video { display:none; }
   .home-platform .fn-department-card, .home-platform .fn-department-art svg, .home-platform .fn-department-card-arrow { transition:none; }
 }
 .home-platform .fn-domain-summary { min-height:88px; display:grid; grid-template-columns:40px 24px 150px minmax(0,1fr) 24px; align-items:center; gap:var(--space-md); color:var(--color-ink); cursor:pointer; list-style:none; }
@@ -534,14 +533,15 @@
 }
 
 /* ---- Light theme: landing page -----------------------------------------
- * The cinematic video stays a dark-theme signature. On the light canvas we
- * swap it for a calm, paper-like gradient so type and cards stay crisp.
+ * The dotted glow is intentionally quieter on the light canvas so the paper
+ * surface, type, and cards stay crisp.
  */
+/* One viewport-wide veil keeps the particle field equally quiet in every section. */
+html[data-theme='dark'] .home-platform .fn-hero::before,
+html[data-theme='dark'] .home-platform .fn-departments::before,
+html[data-theme='dark'] .home-platform .fn-pathways::before { background:none; }
 html[data-theme='light'] .home-platform { background: var(--color-paper); color: var(--color-ink); }
-html[data-theme='light'] .home-platform .fn-site-video-layer { display: none; }
 html[data-theme='light'] .home-platform .fn-header { background: var(--color-paper); }
-html[data-theme='light'] .home-platform .fn-hero-video,
-html[data-theme='light'] .home-platform .fn-hero-video-overlay { display: none; }
 html[data-theme='light'] .home-platform .fn-hero::before {
   background: radial-gradient(ellipse at 50% 18%, rgba(14,116,144,.08), transparent 60%), linear-gradient(180deg, rgba(255,255,255,.7), transparent 46%);
 }

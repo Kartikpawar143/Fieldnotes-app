@@ -38,6 +38,8 @@
   --color-number: #89a0aa; --color-diagram-label: #96aab4;
   --color-accent-hover: #d2f4fa; --color-button-hover: #d1f2f8;
   --fn-map-node-green: #8ad6a2;
+  --fn-dotted-dot-light: #64748b; --fn-dotted-glow-light: #475569;
+  --fn-dotted-dot-dark: #c2d2d8; --fn-dotted-glow-dark: #3aa7ba;
 }
 
 html[data-theme='light'] .home-platform {

@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Check, Cloud, Github, Info, Layers, Network, Route, ShieldCheck, Terminal } from 'lucide-react'
 import { HomeVisualShowcase } from './HomeVisualShowcase'
+import { LandingDottedGlowBackground } from '../components/LandingDottedGlowBackground'
 import { ThemeToggle } from '../components/ThemeToggle'
 import { consumeSignedOutNotice } from '../lib/authNotice'
 import './home-theme/home.css'
@@ -264,7 +265,7 @@ export function FieldnotesHomePage() {
   }, [])
 
   return <div className="home-platform" id="top" ref={pageRef}>
-    <div className="fn-site-video-layer" aria-hidden="true"><video className="fn-site-video" autoPlay muted loop playsInline preload="metadata"><source src="/videos/motionsites-background-9c9750ac.mp4" type="video/mp4" /></video><div className="fn-site-video-overlay" /></div>
+    <LandingDottedGlowBackground />
     <a className="fn-skip-link" href="#main-content">Skip to content</a>
     <HomeHeader />
     <main id="main-content">
