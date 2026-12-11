@@ -141,7 +141,14 @@ html[data-theme='dark'] .home-platform .fn-dotted-glow-static { opacity:.7; back
 .home-platform .fn-departments > .fn-section-head, .home-platform .fn-departments > .fn-department-gallery { position:relative; z-index:1; }
 .home-platform .fn-pathways { position:relative; isolation:isolate; padding-block:clamp(64px, 6vw, 88px); background:transparent; }
 .home-platform .fn-pathways::before { position:absolute; z-index:0; inset:0 auto 0 50%; width:100vw; transform:translateX(-50%); background:linear-gradient(90deg, rgba(8,9,13,.62), rgba(8,9,13,.48) 52%, rgba(8,9,13,.76)), linear-gradient(180deg, rgba(8,9,13,.3), transparent 38%, rgba(8,9,13,.46)); content:""; pointer-events:none; }
-.home-platform .fn-pathways > .fn-section-head, .home-platform .fn-pathways > .fn-pathway-list { position:relative; z-index:1; }
+.home-platform .fn-pathways > .fn-section-head, .home-platform .fn-pathways > .fn-learning-gallery-stage { position:relative; z-index:1; }
+.home-platform .fn-learning-gallery-stage { height:clamp(280px, 35vw, 450px); margin-top:0; }
+.home-platform .fn-learning-gallery-stage > .circular-gallery { outline:none; }
+.home-platform .fn-learning-gallery-fallback { display:flex; height:100%; gap:var(--space-md); overflow-x:auto; margin:0; padding:8px 2px 18px; list-style:none; overscroll-behavior-inline:contain; scroll-snap-type:x mandatory; scrollbar-color:var(--fn-line-strong) transparent; }
+.home-platform .fn-learning-gallery-fallback li { flex:0 0 min(28%, 320px); min-width:220px; scroll-snap-align:center; }
+.home-platform .fn-learning-gallery-fallback figure { height:100%; display:flex; flex-direction:column; gap:var(--space-sm); margin:0; }
+.home-platform .fn-learning-gallery-fallback img { width:100%; min-height:0; flex:1; object-fit:cover; border-radius:10px; }
+.home-platform .fn-learning-gallery-fallback figcaption { color:var(--color-ink); font:600 18px/1.25 var(--fn-display); }
 .home-platform .fn-department-gallery { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); align-items:start; gap:clamp(18px, 2.5vw, 36px); margin-top:var(--fn-space-6); }
 .home-platform .fn-department-card { position:relative; display:flex; min-width:0; flex-direction:column; overflow:visible; border:1px solid var(--color-rule-2); border-radius:20px; background:linear-gradient(145deg, rgba(18,32,41,.9), rgba(10,17,23,.96)); color:var(--color-ink); text-decoration:none; transition:border-color 220ms var(--fn-ease), transform 220ms var(--fn-ease), background-color 220ms var(--fn-ease); }
 .home-platform .fn-department-card::before { position:absolute; z-index:3; top:-22px; right:-22px; width:68px; height:68px; border-radius:50%; background:var(--color-paper); content:''; pointer-events:none; }
@@ -390,6 +397,9 @@ html[data-theme='dark'] .home-platform .fn-dotted-glow-static { opacity:.7; back
   .home-platform .fn-hero-visual { max-width:900px; }
 }
 @media (max-width:820px) {
+  .home-platform .fn-learning-gallery-stage { height:clamp(260px, 42vw, 360px); }
+  .home-platform .fn-learning-gallery-fallback li { flex-basis:min(62%, 290px); min-width:210px; }
+  .home-platform .fn-learning-gallery-fallback figcaption { font-size:16px; }
   .home-platform { --fn-anchor-offset:82px; --fn-header-height:65px; }
   .home-platform .fn-header-inner { min-height:64px; }
   .home-platform .fn-menu-toggle { display:flex; }
@@ -474,6 +484,9 @@ html[data-theme='dark'] .home-platform .fn-dotted-glow-static { opacity:.7; back
   .home-platform .fn-hero-visual-footer { font-size:8px; }
   .home-platform .fn-hero-index { margin-top:var(--space-lg); }
   .home-platform .fn-departments, .home-platform .fn-pathways, .home-platform .fn-process { padding-top:76px; padding-bottom:76px; }
+  .home-platform .fn-learning-gallery-stage { height:clamp(320px, 92vw, 390px); }
+  .home-platform .fn-learning-gallery-fallback li { flex-basis:78%; min-width:0; }
+  .home-platform .fn-learning-gallery-fallback img { border-radius:8px; }
   .home-platform .fn-section-head { display:block; margin-bottom:28px; }
   .home-platform .fn-section-meta { margin-bottom:var(--space-md); }
   .home-platform .fn-section-head h2, .home-platform .fn-about h2 { font-size:clamp(32px, 8.8vw, 42px); }
