@@ -1,5 +1,6 @@
 import { Bookmark, CheckCircle2, ClipboardCheck, Cloud, GraduationCap, Server, Shield, TerminalSquare, Wrench } from 'lucide-react'
 import { AuthShell, AuthLink } from '../components/auth/AuthShell'
+import { WorkspaceNavigation } from '../components/WorkspaceNavigation'
 import { useAuth } from '../lib/auth-context'
 import type { Navigate } from '../lib/navigation'
 import { useUserData } from '../lib/userData'
@@ -47,7 +48,8 @@ export function ProgressPage({ navigate }: { navigate: Navigate }) {
   const totalBookmarks = bookmarks.length
   const bestPractice = practiceResults.length ? Math.max(...practiceResults.map((item) => item.percentage)) : null
 
-  return <AuthShell
+  return <WorkspaceNavigation department="Learning Progress" subtitle="LEARNING WORKSPACE" navigate={navigate} groups={[]} visualPath="" questionsPath="">
+    <AuthShell
     eyebrow="YOUR LEARNING PROGRESS"
     title={<>Your progress, <span>{name.split(' ')[0]}.</span></>}
     description="Everything you have saved is tied to your Fieldnotes account and follows you across devices."
@@ -115,5 +117,6 @@ export function ProgressPage({ navigate }: { navigate: Navigate }) {
         <button type="button" className="progress-link" onClick={() => navigate('/tests')}>Start a practice test <span aria-hidden="true">→</span></button>
       </section>
     </div>
-  </AuthShell>
+    </AuthShell>
+  </WorkspaceNavigation>
 }
