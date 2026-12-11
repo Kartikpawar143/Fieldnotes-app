@@ -69,12 +69,21 @@ test('Azure visual learning is part of administration and keeps diagram interact
   assert.ok(!az900.includes('Visual learning'))
 })
 
-test('homepage presents Linux, AWS, Azure administration, and AZ-900 learning pathways', async () => {
-  const [home, visual] = await Promise.all([
+test('homepage presents all six learning paths in the gallery and keeps visual learning routes', async () => {
+  const [home, galleryData, visual] = await Promise.all([
     readFile(new URL('../src/pages/FieldnotesHomePage.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('../src/data/learningPaths.ts', import.meta.url), 'utf8'),
     readFile(new URL('../src/pages/HomeVisualShowcase.tsx', import.meta.url), 'utf8'),
   ])
-  for (const link of ["href: '/linux'", "href: '/aws'", "href: '/azure/az-900'", "href: '/azure'"]) assert.ok(home.includes(link))
-  for (const title of ['Linux administration and interview preparation', 'AWS Cloud architecture and operations', 'Microsoft Azure Fundamentals', 'Azure administration and technical interviews']) assert.ok(home.includes(title))
-  for (const route of ["linux: '/linux/visual-learning'", "aws: '/aws/visual-learning'", "azure: '/azure/visual-learning'"]) assert.ok(visual.includes(route))
+  assert.ok(home.includes('title="Explore Your Learning Paths"'))
+  assert.ok(home.includes("Discover the technologies, infrastructure, and practical skills you'll need for your next technical interview."))
+  for (const item of [
+    "image: '/images/learning-paths/linux.webp', text: 'Linux Administration'",
+    "image: '/images/learning-paths/aws.webp', text: 'AWS Cloud'",
+    "image: '/images/learning-paths/azure.webp', text: 'Microsoft Azure'",
+    "image: '/images/learning-paths/az900.webp', text: 'Azure AZ-900'",
+    "image: '/images/learning-paths/devops.webp', text: 'DevOps Engineering'",
+    "image: '/images/learning-paths/kubernetes.webp', text: 'Containers & Kubernetes'",
+  ]) assert.ok(galleryData.includes(item))
+  for (const route of ["destination: '/linux/visual-learning'", "destination: '/aws/visual-learning'", "destination: '/azure/visual-learning'"]) assert.ok(visual.includes(route))
 })

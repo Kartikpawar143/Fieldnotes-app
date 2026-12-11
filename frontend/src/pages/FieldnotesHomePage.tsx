@@ -1,17 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Check, Cloud, Github, Info, Layers, Network, Route, ShieldCheck, Terminal } from 'lucide-react'
 import { HomeVisualShowcase } from './HomeVisualShowcase'
+import { LearningPathGallery } from '../components/LearningPathGallery'
 import { LandingDottedGlowBackground } from '../components/LandingDottedGlowBackground'
 import { ThemeToggle } from '../components/ThemeToggle'
 import { consumeSignedOutNotice } from '../lib/authNotice'
 import './home-theme/home.css'
-
-const coursePaths = [
-  { number: '01', icon: Terminal, label: 'Linux · systems', title: 'Linux administration and interview preparation', description: 'Build core systems knowledge across 11 topics, then practise with technical questions and a safe terminal simulator.', facts: ['11 topics', '66 questions', 'Command reference'], href: '/linux', action: 'Explore Linux' },
-  { number: '02', icon: Cloud, label: 'AWS Cloud · infrastructure', title: 'AWS Cloud architecture and operations', description: 'Study cloud foundations, architecture, security, networking, and operations with diagrams and guided troubleshooting.', facts: ['14 topics', '112 questions', '12 visual diagrams'], href: '/aws', action: 'Explore AWS Cloud' },
-  { number: '03', icon: ShieldCheck, label: 'AZ-900 · certification', title: 'Microsoft Azure Fundamentals', description: 'Follow the AZ-900 course through structured sections and original lessons, questions, and timed mock exams.', facts: ['20 sections', '40 lessons', '100 questions'], href: '/azure/az-900', action: 'Open AZ-900 course' },
-  { number: '04', icon: Cloud, label: 'Azure · administration', title: 'Azure administration and technical interviews', description: 'Connect Azure services to real administration work through topic guides, visual models, interview practice, and scenarios.', facts: ['14 topics', '84 questions', '8 scenarios'], href: '/azure', action: 'Explore Azure administration' },
-]
 
 const departments = [
   { id: '01', type: 'Systems', name: 'Linux Administration', description: 'Understand the operating system beneath modern infrastructure, from processes and permissions to networking and services.', details: ['11 topics', '66 interview questions', 'Commands and terminal practice'], href: '/linux', icon: Terminal },
@@ -118,7 +112,7 @@ function HomeHeader() {
           <a href="#learning-paths" aria-label="Learning paths" aria-current={activeSection === '#learning-paths' ? 'location' : undefined} onClick={close}><Route size={17} aria-hidden="true" /><span>Learning paths</span></a>
           <a href="#visual-learning" aria-label="Visual learning" aria-current={activeSection === '#visual-learning' ? 'location' : undefined} onClick={close}><Network size={17} aria-hidden="true" /><span>Visual learning</span></a>
           <a href="#about" aria-label="About" aria-current={activeSection === '#about' ? 'location' : undefined} onClick={close}><Info size={17} aria-hidden="true" /><span>About</span></a>
-          <a className="fn-nav-action" href="#learning-paths" onClick={close}>Explore learning <ArrowUpRight size={15} /></a>
+          <a className="fn-nav-action" href="/linux" onClick={close}>Explore learning <ArrowUpRight size={15} /></a>
           <section className="fn-mobile-explore" aria-label="Explore Fieldnotes">
             <div className="fn-mobile-explore-copy">
               <span className="fn-mobile-menu-label">EXPLORE</span>
@@ -275,7 +269,7 @@ export function FieldnotesHomePage() {
             <p className="fn-eyebrow fn-hero-eyebrow"><span className="fn-eyebrow-mark" aria-hidden="true" />Fieldnotes / Technical learning</p>
             <h1 aria-label={`${heroLines.first} ${heroLines.second}`}><TypewriterLine text={heroLines.first} className="fn-hero-line" /><TypewriterLine text={heroLines.second} className="fn-hero-line-emphasis" delayMs={secondLineDelayMs} cursor /></h1>
             <p className="fn-hero-lead">Study real systems through clear concepts, architecture diagrams, and practical interview work.</p>
-            <div className="fn-hero-actions"><a className="fn-button-primary" href="#learning-paths">Explore learning <ArrowRight size={16} /></a><a className="fn-button-secondary" href="#visual-learning">Explore visual learning <ArrowDown size={15} /></a></div>
+            <div className="fn-hero-actions"><a className="fn-button-primary" href="/linux">Explore learning <ArrowRight size={16} /></a><a className="fn-button-secondary" href="#visual-learning">Explore visual learning <ArrowDown size={15} /></a></div>
             <p className="fn-hero-note"><Check size={15} /> Linux, AWS Cloud, and Microsoft Azure learning paths</p>
           </div>
         </div>
@@ -297,13 +291,9 @@ export function FieldnotesHomePage() {
       </section>
 
       <section className="fn-pathways fn-container" id="learning-paths" aria-labelledby="paths-title">
-        <SectionHeading number="02" label="Learning paths" title="Follow the question you came with." description="Each path connects study, diagrams, and practice in the place where they belong." headingId="paths-title" />
-        <div className="fn-pathway-list">
-          {coursePaths.map(({ number, icon: Icon, label, title, description, facts, href, action }) => <article className="fn-pathway-row" data-scroll-reveal key={number}>
-            <div className="fn-pathway-marker" aria-hidden="true"><Icon size={21} strokeWidth={1.5} /><span>{number}</span></div>
-            <div className="fn-pathway-copy"><p className="fn-overline">{label}</p><h3>{title}</h3><p>{description}</p><ul>{facts.map((fact) => <li key={fact}>{fact}</li>)}</ul></div>
-            <a className="fn-pathway-link" href={href}>{action} <ArrowRight size={15} /></a>
-          </article>)}
+        <SectionHeading number="02" label="Learning paths" title="Explore Your Learning Paths" description="Discover the technologies, infrastructure, and practical skills you'll need for your next technical interview." headingId="paths-title" />
+        <div className="fn-learning-gallery-stage" data-scroll-reveal>
+          <LearningPathGallery />
         </div>
       </section>
 

@@ -26,6 +26,8 @@ services:
       - "3000:3000"
     env_file:
       - frontend/.env
+    environment:
+      VITE_API_PROXY: http://backend:8000
     volumes:
       - ./frontend:/app
     depends_on:
