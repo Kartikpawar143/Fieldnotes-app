@@ -6,6 +6,7 @@ import type { Navigate } from '../lib/navigation'
 import { useAuth } from '../lib/auth-context'
 import { ThemeToggle } from './ThemeToggle'
 import { UserProfileMenu } from './UserProfileMenu'
+import { WorkspaceBranchedMenu } from './WorkspaceBranchedMenu'
 import './workspace.css'
 
 export interface WorkspaceItem {
@@ -38,6 +39,7 @@ const COLLAPSED_KEY = 'fieldnotes.workspace.sidebar-collapsed.v1'
 
 export function WorkspaceNavigation({ department, subtitle, navigate, groups, children, visualPath, questionsPath, practiceAction, hideMobileToggle = false }: WorkspaceNavigationProps) {
   const { user } = useAuth()
+  const [isDesktopNavigation, setIsDesktopNavigation] = useState(() => window.matchMedia('(min-width: 1025px)').matches)
   const [collapsed, setCollapsed] = useState(() => {
     if (window.location.pathname.startsWith('/bookmarks')) return false
     try { return window.localStorage.getItem(COLLAPSED_KEY) === 'true' } catch { return false }
@@ -48,6 +50,14 @@ export function WorkspaceNavigation({ department, subtitle, navigate, groups, ch
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(() => Object.fromEntries(groups.map((group) => [group.id, true])))
   const sidebarScrollRef = useRef<HTMLDivElement>(null)
   const currentPath = `${window.location.pathname}${window.location.search}`
+
+  useEffect(() => {
+    const desktopQuery = window.matchMedia('(min-width: 1025px)')
+    const updateDesktopNavigation = () => setIsDesktopNavigation(desktopQuery.matches)
+    updateDesktopNavigation()
+    desktopQuery.addEventListener('change', updateDesktopNavigation)
+    return () => desktopQuery.removeEventListener('change', updateDesktopNavigation)
+  }, [])
 
   useEffect(() => {
     setSelectedRailSection(null)
@@ -200,6 +210,7 @@ export function WorkspaceNavigation({ department, subtitle, navigate, groups, ch
   }
 
   return <div className={`workspace-shell${collapsed ? ' is-collapsed' : ''}${sidebarOpen ? ' is-sidebar-open' : ''}${mobilePicker ? ' has-mobile-picker' : ''}${isDepartmentOverview ? ' is-department-overview' : ''}${isTestRoute ? ' is-test-route' : ''}${isVisualRoute ? ' is-visual-route' : ''}${isBookmarksRoute ? ' is-bookmarks-route' : ''}`}>
+    {isDesktopNavigation && <WorkspaceBranchedMenu navigate={navigate} groups={groups} isAuthenticated={Boolean(user)} />}
     <nav className="workspace-rail" aria-label="Workspace shortcuts">
       <a className="workspace-mark" href="/" aria-label="Fieldnotes home" onClick={(event) => { event.preventDefault(); go('/') }}><FieldnotesBrandMark /></a>
       <button className="workspace-mobile-brand" type="button" onClick={() => go('/')} aria-label="Fieldnotes home"><img src="/images/fieldnotes-logo.png" alt="" aria-hidden="true" /></button>

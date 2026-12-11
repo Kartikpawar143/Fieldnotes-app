@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { ArrowUpRight, Bookmark, CalendarDays, ClipboardCheck, LogOut, MailCheck, RefreshCw, ShieldCheck, UserRound } from 'lucide-react'
 import { AuthShell, AuthLink } from '../components/auth/AuthShell'
+import { WorkspaceNavigation } from '../components/WorkspaceNavigation'
 import { AuthRouteLoading } from '../components/auth/AuthRouteLoading'
 import { AuthField, FormAlert } from '../components/auth/AuthForm'
 import { useAuth } from '../lib/auth-context'
@@ -72,7 +73,8 @@ export function AccountPage({ navigate }: { navigate: Navigate }) {
     setNameSaved(true)
   }
 
-  return <AuthShell
+  return <WorkspaceNavigation department="Settings" subtitle="LEARNING WORKSPACE" navigate={navigate} groups={[]} visualPath="" questionsPath="">
+    <AuthShell
     eyebrow="YOUR ACCOUNT"
     title={<>Hello, <span>{fullName.split(' ')[0]}.</span></>}
     description="Manage your Fieldnotes account and jump back into learning."
@@ -165,5 +167,6 @@ export function AccountPage({ navigate }: { navigate: Navigate }) {
         <LogOut size={15} aria-hidden="true" /> {signingOut ? 'Signing out…' : 'Sign out'}
       </button>
     </div>
-  </AuthShell>
+    </AuthShell>
+  </WorkspaceNavigation>
 }
