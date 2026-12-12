@@ -5,8 +5,8 @@ WORKDIR /app
 # Copy package files first for caching (works on both Linux and Windows Docker)
 COPY package.json package-lock.json ./
 
-# Install dependencies
-RUN npm install --frozen-lockfile
+# Install exactly the dependencies recorded in package-lock.json
+RUN npm ci
 
 # Copy application code
 COPY . .

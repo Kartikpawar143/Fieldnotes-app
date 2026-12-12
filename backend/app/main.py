@@ -19,9 +19,6 @@ DEFAULT_CORS_ORIGINS = [
     "http://127.0.0.1:3000",
     "http://localhost:5173",
     "http://127.0.0.1:5173",
-    "http://13.201.7.199:3000",
-    "http://13.201.7.199:5173",
-    "https://fieldnoteskp.netlify.app",
 ]
 
 cors_origins = [

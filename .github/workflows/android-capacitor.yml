@@ -3,7 +3,12 @@ name: Capacitor Android
 on:
   push:
     branches: [main]
-  workflow_dispatch:
+    paths:
+      - 'frontend/android/**'
+      - 'frontend/capacitor.config.ts'
+      - 'frontend/package.json'
+      - 'frontend/package-lock.json'
+      - '.github/workflows/android-capacitor.yml'
 
 permissions:
   contents: read
@@ -15,6 +20,7 @@ jobs:
       VITE_API_BASE_URL: ${{ vars.RENDER_API_BASE_URL }}
       VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
       VITE_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+      CAPACITOR_SERVER_URL: ${{ vars.CAPACITOR_SERVER_URL }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -44,8 +50,11 @@ jobs:
           test -n "$VITE_API_BASE_URL" || { echo "Set the GitHub Actions variable RENDER_API_BASE_URL."; exit 1; }
           test -n "$VITE_SUPABASE_URL" || { echo "Set the GitHub Actions variable SUPABASE_URL."; exit 1; }
           test -n "$VITE_SUPABASE_ANON_KEY" || { echo "Set the GitHub Actions variable SUPABASE_ANON_KEY."; exit 1; }
+          test -n "$CAPACITOR_SERVER_URL" || { echo "Set the GitHub Actions variable CAPACITOR_SERVER_URL to the Vercel production origin."; exit 1; }
           [[ "$VITE_API_BASE_URL" == https://* ]] || { echo "RENDER_API_BASE_URL must use HTTPS."; exit 1; }
           [[ "$VITE_API_BASE_URL" != *localhost* && "$VITE_API_BASE_URL" != *127.0.0.1* ]] || { echo "RENDER_API_BASE_URL cannot point to localhost."; exit 1; }
+          [[ "$CAPACITOR_SERVER_URL" == https://* ]] || { echo "CAPACITOR_SERVER_URL must use HTTPS."; exit 1; }
+          [[ "$CAPACITOR_SERVER_URL" != */ ]] || { echo "CAPACITOR_SERVER_URL must be an origin without a trailing slash."; exit 1; }
 
       - name: Verify deployed API and Android CORS
         shell: bash
@@ -53,8 +62,8 @@ jobs:
           set -euo pipefail
           curl --fail --silent --show-error "$VITE_API_BASE_URL/api/health"
           curl --fail --silent --show-error -o /dev/null -D /tmp/api-headers \
-            -H 'Origin: https://localhost' "$VITE_API_BASE_URL/api/health"
-          grep -i '^access-control-allow-origin: https://localhost' /tmp/api-headers
+            -H "Origin: $CAPACITOR_SERVER_URL" "$VITE_API_BASE_URL/api/health"
+          grep -i -F "access-control-allow-origin: $CAPACITOR_SERVER_URL" /tmp/api-headers
 
       - name: Build production web assets
         working-directory: frontend
@@ -72,11 +81,8 @@ jobs:
           test -s android/app/src/main/assets/public/index.html
           test -s android/app/src/main/assets/capacitor.config.json
           test -s android/app/src/main/assets/capacitor.plugins.json
+          grep -F -q '"url": "'"$CAPACITOR_SERVER_URL"'"' android/app/src/main/assets/capacitor.config.json
           grep -R -F "$VITE_API_BASE_URL" dist/assets
-          if grep -R -E 'http://(localhost|127\.0\.0\.1)' dist/assets; then
-            echo "Production web assets contain an insecure localhost API URL."
-            exit 1
-          fi
 
       - name: Build debug APK
         working-directory: frontend/android

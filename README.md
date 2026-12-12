@@ -49,13 +49,15 @@ For remote access or production, configure a web server or reverse proxy to expo
 
 ## Android app with Capacitor
 
-The frontend includes Capacitor 8 and a generated Android project at `frontend/android`. It uses the same React app bundled into a native Android shell. Install Android Studio with its Android SDK, then configure the deployed backend URL before building the app. For example, create `frontend/.env.production` with:
+The frontend includes Capacitor 8 and a generated Android project at `frontend/android`. Android builds keep the bundled web assets as a fallback. When `CAPACITOR_SERVER_URL` is set to the HTTPS Vercel production origin during `cap sync`, Capacitor configures the Android WebView to load that live site. The app ID (`com.fieldnotes.app`), display name, native project, and plugin registration stay unchanged. Capacitor documents `server.url` as a live-reload setting that is not intended for production, so this remote-content model trusts every production Vercel deployment with the app's WebView context. Existing data stored under the old local WebView origin may require signing in again after installing the first remote-content APK.
+
+Download the Android APK from [Fieldnotes.apk](https://github.com/Kartikpawar143/Fieldnotes-app/raw/refs/heads/main/frontend/public/downloads/Fieldnotes.apk). On Android, open the downloaded file and approve installation if prompted.
 
 ```dotenv
-VITE_API_BASE_URL=https://YOUR-RENDER-BACKEND.example.com
+VITE_API_BASE_URL=https://fieldnotes-swr1.onrender.com
 ```
 
-Use the backend's public HTTPS URL. Add `https://localhost` to the backend's `CORS_ORIGINS` setting so Android WebView requests are accepted. Then build and sync the Android project:
+Use the backend's public HTTPS URL. Since the remote WebView origin is the Vercel site, allow that exact HTTPS origin in the Render `CORS_ORIGINS` setting. `https://localhost` is needed only for an Android build that uses bundled local WebView assets. Build and sync the Android project with both production URLs set:
 
 ```bash
 cd frontend
@@ -64,17 +66,19 @@ npm run cap:sync
 npm run cap:android
 ```
 
+Set `CAPACITOR_SERVER_URL=https://YOUR_VERCEL_PRODUCTION_HOST` before `npm run cap:sync` to put the production URL into the native Android configuration. Leave it unset for local development. The GitHub Actions native-build workflow reads this from the repository Actions variable of the same name.
+
 In Android Studio, run the app on a connected device/emulator or use **Build → Generate Signed Bundle / APK** to prepare a release. The application ID is `com.fieldnotes.app`.
 
-Git pushes can trigger Vercel/Render deployments for services connected to the pushed branch. That updates the hosted website/API. The Android app contains a bundled copy of the frontend, so an installed copy needs a new Android release to receive frontend changes; Capacitor does not automatically publish a new Play Store version when code is pushed.
+Git pushes can trigger Vercel/Render deployments for services connected to the `main` branch. With the remote WebView setting installed, the Android shell loads the current Vercel site after relaunch; the Render API URL is shared with web. Capacitor does not automatically publish native Android releases when native code or plugin configuration changes.
 
 ## Production branch workflow
 
-Use `main` for web production and Android builds. Configure the Vercel project with this repository, **Root Directory** `frontend`, and **Production Branch** `main`. Set these Vercel Production environment variables: `VITE_API_BASE_URL` (the Render API HTTPS URL), `VITE_SUPABASE_URL`, and `VITE_SUPABASE_ANON_KEY`. Vercel creates production deployments when commits reach its configured production branch, including pull requests merged into `main`.
+Use `main` as the production source branch. Configure the Vercel project with this repository, **Root Directory** `frontend`, and **Production Branch** `main`. `frontend/vercel.json` sets the Vite framework, `npm ci`, `npm run build`, `dist`, an `/api/*` reverse proxy to the existing Render API, and the SPA fallback. This proxy lets the frontend use `/api` without a browser CORS dependency. Set these Vercel Production environment variables: `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. The Vercel Git integration deploys commits merged or pushed to `main`. Add the final Vercel production origin to the Supabase Auth Site URL and the `/verify-email` and `/reset-password` redirect allowlist.
 
-In Render, set the API service's connected branch to `main` and Auto-Deploy to **On Commit**. Configure `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_JWT_AUDIENCE=authenticated`, and `CORS_ORIGINS` with the Vercel production domain and `https://localhost` (Android's WebView origin). Only set `SUPABASE_JWT_SECRET` for a legacy HS256 Supabase project. Render auto-deploys commits and merges that reach the linked branch.
+In Render, set the existing API service's connected branch to `main` and Auto-Deploy to **On Commit**. The root-level `render.yaml` records the backend root, Python build/start commands, dynamic `$PORT`, health endpoint, and required environment keys. Preserve the existing `DATABASE_URL`; set `SUPABASE_URL`, `SUPABASE_JWT_AUDIENCE=authenticated`, and `CORS_ORIGINS` to the exact Vercel production origin (comma-separated with any other required web origins). Only set `SUPABASE_JWT_SECRET` for a legacy HS256 Supabase project. The existing service URL is `https://fieldnotes-swr1.onrender.com`.
 
-The GitHub Actions workflow `.github/workflows/android-capacitor.yml` runs on pushes to `main` (or manual dispatch), builds and syncs Android, smoke-tests the APK in an emulator, and uploads the debug APK as an artifact. Configure these repository Actions variables for the Android build: `RENDER_API_BASE_URL`, `SUPABASE_URL`, and `SUPABASE_ANON_KEY`. It checks that the Render health endpoint responds and allows the Android origin. This workflow does not publish a Play Store release. The local `capacitor` branch is preserved but is not used by either production workflow.
+The single GitHub Actions workflow `.github/workflows/android-capacitor.yml` builds and smoke-tests a debug APK only when Android/native configuration or Capacitor dependencies change on `main`. Ordinary React/frontend updates deploy through Vercel and load in the installed app on its next page load/restart; they do not build an APK. Backend changes deploy through Render. The native workflow needs repository Actions variables `CAPACITOR_SERVER_URL` (the Vercel production origin), `RENDER_API_BASE_URL` (`https://fieldnotes-swr1.onrender.com`), `SUPABASE_URL`, and `SUPABASE_ANON_KEY`. It validates the live API, CORS for the Vercel origin, production URLs, native sync, and an emulator launch. It uploads a debug APK artifact but does not publish a Play Store release. The first APK configured with `CAPACITOR_SERVER_URL` must be installed once to move an existing bundled-assets installation to the remote site. Native code or plugin changes still require a new APK; no automatic store release is configured.
 
 ## Authentication setup
 
@@ -153,7 +157,7 @@ The currently configured Supabase project signs access tokens with **ES256** and
 
 ### Security considerations
 
-- **HTTPS is required before production.** The current AWS EC2 HTTP deployment on ports 3000/8000 is for development and testing only. Passwords, access tokens, refresh tokens, and reset links must never travel over plain HTTP outside localhost. Terminate TLS at a reverse proxy (or use a managed HTTPS frontend/API) and update `CORS_ORIGINS`, Supabase **Site URL**, and redirect URLs to the HTTPS origins.
+- **HTTPS is required in production.** The Vercel and Render production origins must use HTTPS. Passwords, access tokens, refresh tokens, and reset links must never travel over plain HTTP outside localhost. Update `CORS_ORIGINS`, Supabase **Site URL**, and redirect URLs to the HTTPS origins.
 - Only public Supabase values (`VITE_SUPABASE_URL`, the anon/publishable key) reach the browser. The database URL, database password, JWT secret, and `service_role` key stay in the backend environment.
 - The FastAPI auth dependency derives the user ID exclusively from a verified JWT `sub` claim. Ownership checks never trust a user ID from a request body.
 - Supabase row-level security stays enabled on every application table. Policies require `auth.uid() = user_id` (or `id` for profiles); do not disable RLS to make a client query work.
