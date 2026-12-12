@@ -2,7 +2,7 @@ name: Capacitor Android
 
 on:
   push:
-    branches: [capacitor]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: capacitor
+          ref: main
 
       - uses: actions/setup-node@v4
         with:

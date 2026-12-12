@@ -70,11 +70,11 @@ Git pushes can trigger Vercel/Render deployments for services connected to the p
 
 ## Production branch workflow
 
-Keep production web deployment on `main` and Android work on `capacitor`; do not merge either branch into the other automatically. Configure the Vercel project with this repository, **Root Directory** `frontend`, and **Production Branch** `main`. Set these Vercel Production environment variables: `VITE_API_BASE_URL` (the Render API HTTPS URL), `VITE_SUPABASE_URL`, and `VITE_SUPABASE_ANON_KEY`. Vercel creates production deployments when commits reach its configured production branch, including pull requests merged into `main`.
+Use `main` for web production and Android builds. Configure the Vercel project with this repository, **Root Directory** `frontend`, and **Production Branch** `main`. Set these Vercel Production environment variables: `VITE_API_BASE_URL` (the Render API HTTPS URL), `VITE_SUPABASE_URL`, and `VITE_SUPABASE_ANON_KEY`. Vercel creates production deployments when commits reach its configured production branch, including pull requests merged into `main`.
 
 In Render, set the API service's connected branch to `main` and Auto-Deploy to **On Commit**. Configure `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_JWT_AUDIENCE=authenticated`, and `CORS_ORIGINS` with the Vercel production domain and `https://localhost` (Android's WebView origin). Only set `SUPABASE_JWT_SECRET` for a legacy HS256 Supabase project. Render auto-deploys commits and merges that reach the linked branch.
 
-The GitHub Actions workflow `.github/workflows/android-capacitor.yml` runs only on pushes to `capacitor` (or manual dispatch), builds and syncs Android, smoke-tests the APK in an emulator, and uploads the debug APK as an artifact. Configure these repository Actions variables for the Android build: `RENDER_API_BASE_URL`, `SUPABASE_URL`, and `SUPABASE_ANON_KEY`. It checks that the Render health endpoint responds and allows the Android origin. This workflow does not publish a Play Store release.
+The GitHub Actions workflow `.github/workflows/android-capacitor.yml` runs on pushes to `main` (or manual dispatch), builds and syncs Android, smoke-tests the APK in an emulator, and uploads the debug APK as an artifact. Configure these repository Actions variables for the Android build: `RENDER_API_BASE_URL`, `SUPABASE_URL`, and `SUPABASE_ANON_KEY`. It checks that the Render health endpoint responds and allows the Android origin. This workflow does not publish a Play Store release. The local `capacitor` branch is preserved but is not used by either production workflow.
 
 ## Authentication setup
 
