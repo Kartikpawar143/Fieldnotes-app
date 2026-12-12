@@ -1,0 +1,102 @@
+name: Capacitor Android
+
+on:
+  push:
+    branches: [capacitor]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    env:
+      VITE_API_BASE_URL: ${{ vars.RENDER_API_BASE_URL }}
+      VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+      VITE_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: capacitor
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Validate production configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$VITE_API_BASE_URL" || { echo "Set the GitHub Actions variable RENDER_API_BASE_URL."; exit 1; }
+          test -n "$VITE_SUPABASE_URL" || { echo "Set the GitHub Actions variable SUPABASE_URL."; exit 1; }
+          test -n "$VITE_SUPABASE_ANON_KEY" || { echo "Set the GitHub Actions variable SUPABASE_ANON_KEY."; exit 1; }
+          [[ "$VITE_API_BASE_URL" == https://* ]] || { echo "RENDER_API_BASE_URL must use HTTPS."; exit 1; }
+          [[ "$VITE_API_BASE_URL" != *localhost* && "$VITE_API_BASE_URL" != *127.0.0.1* ]] || { echo "RENDER_API_BASE_URL cannot point to localhost."; exit 1; }
+
+      - name: Verify deployed API and Android CORS
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error "$VITE_API_BASE_URL/api/health"
+          curl --fail --silent --show-error -o /dev/null -D /tmp/api-headers \
+            -H 'Origin: https://localhost' "$VITE_API_BASE_URL/api/health"
+          grep -i '^access-control-allow-origin: https://localhost' /tmp/api-headers
+
+      - name: Build production web assets
+        working-directory: frontend
+        run: npm run build
+
+      - name: Sync Capacitor Android project
+        working-directory: frontend
+        run: npx cap sync android
+
+      - name: Verify bundled web assets and native plugin registration
+        working-directory: frontend
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s android/app/src/main/assets/public/index.html
+          test -s android/app/src/main/assets/capacitor.config.json
+          test -s android/app/src/main/assets/capacitor.plugins.json
+          grep -R -F "$VITE_API_BASE_URL" dist/assets
+          if grep -R -E 'http://(localhost|127\.0\.0\.1)' dist/assets; then
+            echo "Production web assets contain an insecure localhost API URL."
+            exit 1
+          fi
+
+      - name: Build debug APK
+        working-directory: frontend/android
+        run: ./gradlew --no-daemon assembleDebug
+
+      - name: Smoke test APK on Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          script: |
+            adb install frontend/android/app/build/outputs/apk/debug/app-debug.apk
+            adb shell monkey -p com.fieldnotes.app 1
+            sleep 20
+            adb shell pidof com.fieldnotes.app
+
+      - name: Upload debug APK artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fieldnotes-android-debug-${{ github.sha }}
+          path: frontend/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: warn
+          retention-days: 14

@@ -47,6 +47,35 @@ Open <http://localhost:3000>. Vite proxies `/api` requests to `http://127.0.0.1:
 
 For remote access or production, configure a web server or reverse proxy to expose the built frontend and API securely.
 
+## Android app with Capacitor
+
+The frontend includes Capacitor 8 and a generated Android project at `frontend/android`. It uses the same React app bundled into a native Android shell. Install Android Studio with its Android SDK, then configure the deployed backend URL before building the app. For example, create `frontend/.env.production` with:
+
+```dotenv
+VITE_API_BASE_URL=https://YOUR-RENDER-BACKEND.example.com
+```
+
+Use the backend's public HTTPS URL. Add `https://localhost` to the backend's `CORS_ORIGINS` setting so Android WebView requests are accepted. Then build and sync the Android project:
+
+```bash
+cd frontend
+npm install
+npm run cap:sync
+npm run cap:android
+```
+
+In Android Studio, run the app on a connected device/emulator or use **Build → Generate Signed Bundle / APK** to prepare a release. The application ID is `com.fieldnotes.app`.
+
+Git pushes can trigger Vercel/Render deployments for services connected to the pushed branch. That updates the hosted website/API. The Android app contains a bundled copy of the frontend, so an installed copy needs a new Android release to receive frontend changes; Capacitor does not automatically publish a new Play Store version when code is pushed.
+
+## Production branch workflow
+
+Keep production web deployment on `main` and Android work on `capacitor`; do not merge either branch into the other automatically. Configure the Vercel project with this repository, **Root Directory** `frontend`, and **Production Branch** `main`. Set these Vercel Production environment variables: `VITE_API_BASE_URL` (the Render API HTTPS URL), `VITE_SUPABASE_URL`, and `VITE_SUPABASE_ANON_KEY`. Vercel creates production deployments when commits reach its configured production branch, including pull requests merged into `main`.
+
+In Render, set the API service's connected branch to `main` and Auto-Deploy to **On Commit**. Configure `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_JWT_AUDIENCE=authenticated`, and `CORS_ORIGINS` with the Vercel production domain and `https://localhost` (Android's WebView origin). Only set `SUPABASE_JWT_SECRET` for a legacy HS256 Supabase project. Render auto-deploys commits and merges that reach the linked branch.
+
+The GitHub Actions workflow `.github/workflows/android-capacitor.yml` runs only on pushes to `capacitor` (or manual dispatch), builds and syncs Android, smoke-tests the APK in an emulator, and uploads the debug APK as an artifact. Configure these repository Actions variables for the Android build: `RENDER_API_BASE_URL`, `SUPABASE_URL`, and `SUPABASE_ANON_KEY`. It checks that the Render health endpoint responds and allows the Android origin. This workflow does not publish a Play Store release.
+
 ## Authentication setup
 
 Fieldnotes uses Supabase Auth for email/password accounts and Supabase tables for profile and saved learning data. The frontend routes are `/login`, `/signup`, `/forgot-password`, `/reset-password`, `/verify-email`, and the protected `/account` and `/progress` pages. Learning content stays public: guests browse everything, and an account is only requested when they try to save something.
