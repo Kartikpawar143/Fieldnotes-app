@@ -657,6 +657,9 @@ Registration, login, logout, password reset, and session restoration require a c
 <div style="border:1px solid #334155; border-radius:8px; padding:16px; width:280px; background:#0f172a;">
 <h4 style="margin:0 0 8px 0; color:#fff;">Android Application</h4>
 <p style="margin:0 0 10px 0; color:#94a3b8; font-size:14px;">Capacitor 8 WebView shell wrapping the production frontend for mobile access.</p>
+<p style="margin:0 0 10px 0; color:#94a3b8; font-size:14px;">
+  <a href="frontend/public/downloads/Fieldnotes.apk" style="color:#60a5fa; text-decoration:none; font-size:13px;">⬇ Download Fieldnotes.apk</a>
+</p>
 <a href="#features" style="color:#60a5fa; text-decoration:none; font-size:13px;">Capacitor · WebView · Android APK</a>
 </div>
 
@@ -763,7 +766,7 @@ The Android shell wraps the production frontend:
 - Ordinary frontend changes deploy through **Vercel** and load in the installed app on restart
 - Backend changes deploy through **Render**
 - Native Android configuration or plugin changes require a new native build and APK
-- No automatic Play Store publishing is configured
+- No automatic Play Store publishing is configured; download the APK directly below
 
 Android prerequisites:
 
@@ -797,6 +800,16 @@ The GitHub Actions workflow `.github/workflows/android-capacitor.yml` builds and
 - `SUPABASE_ANON_KEY`
 
 The workflow validates the live API, CORS for the Vercel origin, production URLs, native sync, and an emulator launch, then uploads a debug APK artifact (14-day retention).
+
+### Download the APK
+
+You can download the latest Fieldnotes Android APK directly and install it on any Android device:
+
+<a href="frontend/public/downloads/Fieldnotes.apk" style="display:inline-block; margin:8px 0; padding:10px 16px; background:#0f172a; color:#fff; text-decoration:none; border-radius:6px; border:1px solid #334155; font-size:14px;">⬇ Download Fieldnotes.apk</a>
+
+After downloading, open the file on your Android device and tap **Install**. You may need to enable **Install from unknown sources** in your device settings the first time.
+
+The APK wraps the production frontend (served from Vercel) in a Capacitor WebView, so it loads the live Fieldnotes app and requires an internet connection to run.
 
 ## API Documentation
 
